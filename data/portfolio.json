@@ -1,0 +1,603 @@
+{
+  "profile": {
+    "name": {
+      "en": "Amaanullah Sayyed",
+      "hi": "अमानुल्लाह सैय्यद",
+      "ur": "امان اللہ سید",
+      "ar": "أمان الله سيد"
+    },
+    "title": {
+      "en": "Software Developer",
+      "hi": "सॉफ्टवेयर डेवलपर",
+      "ur": "سافٹ ویئر ڈویلپر",
+      "ar": "مطور البرمجيات"
+    },
+    "email": "sayyedscholar@gmail.com",
+    "location": "Naigaon (W), Mumbai, India",
+    "image": "/profile.jpg",
+    "description": {
+      "en": "Experienced IT professional specializing in Full Stack Development with Java, PHP, and .NET. Passionate about building scalable web applications and delivering innovative solutions.",
+      "hi": "जावा, पीएचपी और .NET के साथ फुल स्टैक डेवलपमेंट में विशेषज्ञता रखने वाले अनुभवी आईटी पेशेवर। स्केलेबल वेब एप्लिकेशन बनाने और नवीन समाधान देने के लिए जुनूनी।",
+      "ur": "جاوا، پی ایچ پی اور . کے ساتھ فل اسٹیک ڈیولپمنٹ میں مہارت رکھنے والے تجربہ کار آئی ٹی پیشہ ور۔ اسکیل ایبل ویب ایپلی کیشنز بنانے اور جدید حل فراہم کرنے کے شوقین۔",
+      "ar": "محترف تكنولوجيا معلومات متخصص في تطوير الويب الكامل باستخدام Java وPHP و.NET. شغوف ببناء تطبيقات ويب قابلة للتطوير وتقديم حلول مبتكرة."
+    }
+  },
+  "social": {
+    "github": "https://github.com/sayyedscholar",
+    "linkedin": "https://in.linkedin.com/in/amaanullah-sayyed-aa320ab0",
+    "instagram": "https://instagram.com/amaanullah.sayyed",
+    "facebook": "https://www.facebook.com/share/14Mmvte9vDA/",
+    "email": "mailto:sayyedscholar@gmail.com"
+  },
+  "hero": {
+    "greeting": {
+      "en": "Hi, I'm",
+      "hi": "नमस्ते, मैं हूं",
+      "ur": "سلام، میں ہوں",
+      "ar": "مرحباً، أنا"
+    },
+    "ctaButtons": {
+      "primary": {
+        "en": "Get In Touch",
+        "hi": "संपर्क करें",
+        "ur": "رابطہ کریں",
+        "ar": "تواصل معي"
+      },
+      "secondary": {
+        "en": "View Projects",
+        "hi": "प्रोजेक्ट देखें",
+        "ur": "منصوبے دیکھیں",
+        "ar": "عرض المشاريع"
+      }
+    }
+  },
+  "technologies": [
+    { "name": "PHP", "position": "top-20 left-[10%]", "size": "text-3xl", "delay": 0, "color": "text-blue-600 dark:text-blue-400", "icon": "Code2" },
+    { "name": "Java", "position": "top-32 right-[15%]", "size": "text-3xl", "delay": 0.5, "color": "text-red-600 dark:text-red-400", "icon": "Coffee" },
+    { "name": "JavaScript", "position": "top-[45%] left-[8%]", "size": "text-2xl", "delay": 1, "color": "text-yellow-600 dark:text-yellow-400", "icon": "FileCode" },
+    { "name": "MySQL", "position": "bottom-32 right-[12%]", "size": "text-3xl", "delay": 1.5, "color": "text-blue-700 dark:text-blue-500", "icon": "Database" },
+    { "name": "Flutter", "position": "top-40 left-[20%]", "size": "text-2xl", "delay": 2, "color": "text-cyan-600 dark:text-cyan-400", "icon": "Smartphone" },
+    { "name": "React", "position": "bottom-40 left-[18%]", "size": "text-2xl", "delay": 2.5, "color": "text-cyan-500 dark:text-cyan-300", "icon": "Layers" },
+    { "name": "TypeScript", "position": "top-[35%] right-[10%]", "size": "text-2xl", "delay": 3, "color": "text-blue-600 dark:text-blue-400", "icon": "FileCode" },
+    { "name": "Node.js", "position": "bottom-[25%] left-[15%]", "size": "text-2xl", "delay": 3.5, "color": "text-green-600 dark:text-green-400", "icon": "Server" },
+    { "name": "MongoDB", "position": "top-[55%] right-[8%]", "size": "text-2xl", "delay": 4, "color": "text-green-700 dark:text-green-500", "icon": "Database" },
+    { "name": "C#", "position": "bottom-[35%] right-[20%]", "size": "text-3xl", "delay": 4.5, "color": "text-purple-600 dark:text-purple-400", "icon": "Code2" },
+    { "name": ".NET", "position": "top-[25%] left-[12%]", "size": "text-2xl", "delay": 5, "color": "text-purple-700 dark:text-purple-500", "icon": "Box" },
+    { "name": "Bootstrap", "position": "bottom-[45%] right-[15%]", "size": "text-xl", "delay": 5.5, "color": "text-purple-600 dark:text-purple-400", "icon": "Layout" },
+    { "name": "Tailwind", "position": "top-[60%] left-[10%]", "size": "text-xl", "delay": 6, "color": "text-teal-600 dark:text-teal-400", "icon": "Palette" },
+    { "name": "Git", "position": "bottom-28 left-[25%]", "size": "text-2xl", "delay": 6.5, "color": "text-orange-600 dark:text-orange-400", "icon": "GitBranch" },
+    { "name": "REST API", "position": "top-[70%] right-[18%]", "size": "text-xl", "delay": 7, "color": "text-indigo-600 dark:text-indigo-400", "icon": "Globe" },
+    { "name": "SQL", "position": "top-28 right-[25%]", "size": "text-2xl", "delay": 7.5, "color": "text-blue-800 dark:text-blue-600", "icon": "Database" },
+    { "name": "HTML5", "position": "bottom-[55%] left-[8%]", "size": "text-2xl", "delay": 8, "color": "text-orange-600 dark:text-orange-400", "icon": "FileCode" },
+    { "name": "CSS3", "position": "top-[50%] right-[22%]", "size": "text-2xl", "delay": 8.5, "color": "text-blue-500 dark:text-blue-300", "icon": "Palette" },
+    { "name": "jQuery", "position": "bottom-[20%] right-[8%]", "size": "text-xl", "delay": 9, "color": "text-blue-600 dark:text-blue-400", "icon": "Code2" },
+    { "name": "AJAX", "position": "top-[65%] left-[22%]", "size": "text-xl", "delay": 9.5, "color": "text-red-500 dark:text-red-300", "icon": "Server" },
+    { "name": "JSON", "position": "bottom-36 right-[28%]", "size": "text-xl", "delay": 10, "color": "text-gray-700 dark:text-gray-400", "icon": "FileJson" },
+    { "name": "XML", "position": "top-36 left-[28%]", "size": "text-xl", "delay": 10.5, "color": "text-orange-500 dark:text-orange-300", "icon": "FileText" },
+    { "name": "Docker", "position": "bottom-[60%] right-[25%]", "size": "text-2xl", "delay": 11, "color": "text-blue-600 dark:text-blue-400", "icon": "Box" },
+    { "name": "Linux", "position": "top-[40%] left-[25%]", "size": "text-xl", "delay": 11.5, "color": "text-yellow-700 dark:text-yellow-500", "icon": "Terminal" },
+    { "name": "VS Code", "position": "bottom-[50%] left-[20%]", "size": "text-xl", "delay": 12, "color": "text-blue-500 dark:text-blue-300", "icon": "Monitor" }
+  ],
+  "codeSymbols": [
+    { "symbol": "{}", "position": "top-24 left-[5%]", "size": "text-6xl", "rotation": "rotate-12" },
+    { "symbol": "</>", "position": "bottom-32 right-[5%]", "size": "text-5xl", "rotation": "-rotate-12" },
+    { "symbol": "[]", "position": "top-1/2 left-[3%]", "size": "text-4xl", "rotation": "rotate-45" },
+    { "symbol": "()...", "position": "top-1/3 right-[4%]", "size": "text-5xl", "rotation": "-rotate-6" },
+    { "symbol": "=>", "position": "bottom-1/4 left-[6%]", "size": "text-3xl", "rotation": "rotate-0" },
+    { "symbol": "{ }", "position": "top-[20%] right-[30%]", "size": "text-4xl", "rotation": "-rotate-45" },
+    { "symbol": "< >", "position": "bottom-[30%] left-[30%]", "size": "text-4xl", "rotation": "rotate-12" }
+  ],
+  "about": {
+    "subtitle": {
+      "en": "Passionate software developer with a drive for excellence",
+      "hi": "उत्कृष्टता के लिए जुनूनी सॉफ्टवेयर डेवलपर",
+      "ur": "عظمت کے لیے شوقین سافٹ ویئر ڈویلپر",
+      "ar": "مطور برمجيات شغوف بالتميز"
+    },
+    "journeyTitle": {
+      "en": "My Journey",
+      "hi": "मेरी यात्रा",
+      "ur": "میری journey",
+      "ar": "رحلتي"
+    },
+    "coreQualities": ["Adaptable", "Collaborative", "Quick Learner", "Problem Solver", "Team Player"],
+    "highlights": [
+      { 
+        "title": {
+          "en": "Full Stack Development",
+          "hi": "फुल स्टैक डेवलपमेंट",
+          "ur": "فل اسٹیک ڈیولپمنٹ",
+          "ar": "تطوير الويب الكامل"
+        },
+        "description": {
+          "en": "Expertise in Java, PHP, C#, and modern web frameworks",
+          "hi": "जावा, पीएचपी, सी# और आधुनिक वेब फ्रेमवर्क में विशेषज्ञता",
+          "ur": "جاوا، پی ایچ پی، سی# اور جدید ویب فریم ورک میں مہارت",
+          "ar": "خبرة في Java وPHP وC# وأطر الويب الحديثة"
+        },
+        "icon": "Code2" 
+      },
+      { 
+        "title": {
+          "en": "Database Design",
+          "hi": "डेटाबेस डिजाइन",
+          "ur": "ڈیٹا بیس ڈیزائن",
+          "ar": "تصميم قواعد البيانات"
+        },
+        "description": {
+          "en": "Proficient in MySQL, Oracle, MS SQL Server, and database optimization",
+          "hi": "MySQL, Oracle, MS SQL Server और डेटाबेस ऑप्टिमाइज़ेशन में प्रवीण",
+          "ur": "MySQL، Oracle، MS SQL Server اور ڈیٹا بیس آپٹمائزیشن میں ماہر",
+          "ar": "ماهر في MySQL وOracle وMS SQL Server وتحسين قواعد البيانات"
+        },
+        "icon": "Database" 
+      },
+      { 
+        "title": {
+          "en": "Web Technologies",
+          "hi": "वेब तकनीकें",
+          "ur": "ویب ٹیکنالوجیز",
+          "ar": "تقنيات الويب"
+        },
+        "description": {
+          "en": "HTML5, CSS3, JavaScript, jQuery, Bootstrap, and responsive design",
+          "hi": "HTML5, CSS3, JavaScript, jQuery, Bootstrap और रेस्पॉन्सिव डिजाइन",
+          "ur": "HTML5، CSS3، JavaScript، jQuery، Bootstrap اور ریسپانسو ڈیزائن",
+          "ar": "HTML5 وCSS3 وJavaScript وjQuery وBootstrap والتصميم المتجاوب"
+        },
+        "icon": "Globe" 
+      },
+      { 
+        "title": {
+          "en": "Enterprise Solutions",
+          "hi": "एंटरप्राइज़ सॉल्यूशंस",
+          "ur": "انٹرپرائز سلوشنز",
+          "ar": "حلول المؤسسات"
+        },
+        "description": {
+          "en": "Building ERP, CRM, and complex business management systems",
+          "hi": "ERP, CRM और जटिल व्यवसाय प्रबंधन प्रणालियों का निर्माण",
+          "ur": "ERP، CRM اور پیچیدہ کاروباری انتظامی نظاموں کی تعمیر",
+          "ar": "بناء أنظمة ERP وCRM وأنظمة إدارة الأعمال المعقدة"
+        },
+        "icon": "Laptop" 
+      }
+    ],
+    "descriptions": [
+      {
+        "en": "I'm an experienced IT Software Developer with a strong ability to multitask and deliver skilled IT solutions. Currently working with Tetra Infotech LLC (Dubai) in partnership with Asma Technology Pvt Ltd (Mumbai) since September 2013.",
+        "hi": "मैं एक अनुभवी आईटी सॉफ्टवेयर डेवलपर हूं जिसमें मल्टीटास्किंग और कुशल आईटी समाधान देने की क्षमता है। सितंबर 2013 से अस्मा टेक्नोलॉजी प्राइवेट लिमिटेड (मुंबई) के साथ साझेदारी में टेट्रा इन्फोटेक एलएलसी (दुबई) के साथ काम कर रहा हूं।",
+        "ur": "میں ایک تجربہ کار آئی ٹی سافٹ ویئر ڈویلپر ہوں جس میں ملٹی ٹاسکنگ اور ماہرانہ آئی ٹی حل فراہم کرنے کی صلاحیت ہے۔ ستمبر 2013 سے اسما ٹیکنالوجی پرائیویٹ لمیٹڈ (ممبئی) کے ساتھ شراکت داری میں ٹیٹرا انفوٹیک ایل ایل سی (دبئی) کے ساتھ کام کر رہا ہوں۔",
+        "ar": "أنا مطور برمجيات IT ذو خبرة مع القدرة على تعدد المهام وتقديم حلول IT ماهرة. أعمل حاليًا مع Tetra Infotech LLC (دبي) بالشراكة مع Asma Technology Pvt Ltd (مومباي) منذ سبتمبر 2013."
+      },
+      {
+        "en": "I hold a Bachelor's Degree in Information Technology from Mumbai University and have completed Web Component Developer certification in JSP and Servlets from NIIT.",
+        "hi": "मेरे पास मुंबई विश्वविद्यालय से सूचना प्रौद्योगिकी में स्नातक की डिग्री है और मैंने NIIT से JSP और Servlets में वेब कंपोनेंट डेवलपर प्रमाणन पूरा किया है।",
+        "ur": "میرے پاس ممبئی یونیورسٹی سے انفارمیشن ٹیکنالوجی میں بیچلر کی ڈگری ہے اور میں نے NIIT سے JSP اور Servlets میں ویب کمپوننٹ ڈویلپر سرٹیفیکیشن مکمل کیا ہے۔",
+        "ar": "أحمل درجة البكالوريوس في تكنولوجيا المعلومات من جامعة مومباي وقد أكملت شهادة مطور مكونات الويب في JSP وServlets من NIIT."
+      },
+      {
+        "en": "My core objective is to be committed to the success of any undertaking in an efficient and self-motivated manner, constantly improving through rigorous hard work and learning new skills.",
+        "hi": "मेरा मुख्य उद्देश्य किसी भी कार्य की सफलता के प्रति प्रतिबद्ध रहना है एक कुशल और स्व-प्रेरित तरीके से, कड़ी मेहनत और नए कौशल सीखकर लगातार सुधार करना।",
+        "ur": "میرا بنیادی مقصد کسی بھی کام کی کامیابی کے لیے وابستہ رہنا ہے ایک مؤثر اور خود motivated طریقے سے، سخت محنت اور نئی مہارتیں سیکھ کر مسلسل بہتری لانا۔",
+        "ar": "هدفي الأساسي هو الالتزام بنجاح أي مشروع بطريقة فعالة ومتحفزة ذاتيًا، والتحسن المستمر من خلال العمل الجاد والتعلم المهارات الجديدة."
+      }
+    ]
+  },
+  "journey": [
+    {
+      "year": "2022 - Present",
+      "type": "work",
+      "title": {
+        "en": "Software Developer",
+        "hi": "सॉफ्टवेयर डेवलपर",
+        "ur": "سافٹ ویئر ڈویلپر",
+        "ar": "مطور البرمجيات"
+      },
+      "organization": {
+        "en": "Afri ERP Investment Zambia Limited",
+        "hi": "अफ्री ईआरपी इन्वेस्टमेंट जाम्बिया लिमिटेड",
+        "ur": "افری ای آر پی انویسٹمنٹ زامبیا لمیٹڈ",
+        "ar": "أفري ERP إنفيستمنت زامبيا المحدودة"
+      },
+      "description": {
+        "en": "Leading development of enterprise solutions for African markets",
+        "hi": "अफ्रीकी बाजारों के लिए एंटरप्राइज़ समाधानों का विकास कर रहे हैं",
+        "ur": "افریقی مارکیٹوں کے لیے انٹرپرائز حل کی ترقی کی قیادت کر رہے ہیں",
+        "ar": "قيادة تطوير حلول المؤسسات للأسواق الأفريقية"
+      },
+      "website": "https://afrierp.com",
+      "ecomSite": "https://shop.afrierp.com",
+      "highlights": [
+        {
+          "en": "Built and deployed afrierp.com main website from scratch",
+          "hi": "afrierp.com मुख्य वेबसाइट शुरू से बनाई और डिप्लॉय की",
+          "ur": "afrierp.com مین ویب سائٹ سکریچ سے بنائی اور ڈپلائی کی",
+          "ar": "بناء ونشر موقع afrierp.com الرئيسي من الصفر"
+        },
+        {
+          "en": "Developed shop.afrierp.com e-commerce platform",
+          "hi": "shop.afrierp.com ई-कॉमर्स प्लेटफॉर्म विकसित किया",
+          "ur": "shop.afrierp.com ای کامرس پلیٹ فارم تیار کیا",
+          "ar": "تطوير منصة التجارة الإلكترونية shop.afrierp.com"
+        },
+        {
+          "en": "Created ZRA Smart Invoice API integration - Zambia Revenue Authority government e-invoicing system",
+          "hi": "ZRA स्मार्ट इनवॉइस API एकीकरण बनाया - जाम्बिया राजस्व प्राधिकरण सरकारी ई-इनवॉइसिंग प्रणाली",
+          "ur": "ZRA سمارٹ انوائس API انٹیگریشن بنایا - زامبیا ریوینیو اتھارٹی حکومت ای انوائسنگ سسٹم",
+          "ar": "إنشاء تكامل ZRA Smart Invoice API - نظام الفوترة الإلكترونية الحكومي لهيئة الإيرادات في زامبيا"
+        },
+        {
+          "en": "Designed and implemented complete ERP solution for inventory, sales, and accounting management",
+          "hi": "इन्वेंट्री, बिक्री और लेखा प्रबंधन के लिए पूर्ण ERP समाधान डिज़ाइन और कार्यान्वित किया",
+          "ur": "انوینٹری، سیلز اور اکاؤنٹنگ مینجمنٹ کے لیے مکمل ERP حل ڈیزائن اور نافذ کیا",
+          "ar": "تصميم وتنفيذ حل ERP كامل لإدارة المخزون والمبيعات والمحاسبة"
+        },
+        {
+          "en": "Developed real-time tax compliance and reporting features for Zambian market",
+          "hi": "जाम्बियाई बाजार के लिए वास्तविक समय कर अनुपालन और रिपोर्टिंग सुविधाएं विकसित कीं",
+          "ur": "زامبیائی مارکیٹ کے لیے ریئل ٹائم ٹیکس کمپلائنس اور رپورٹنگ فیچرز تیار کیے",
+          "ar": "تطوير ميزات الامتثال الضريبي والتقارير في الوقت الفعلي للسوق الزامبي"
+        }
+      ]
+    },
+    {
+      "year": "2017 - 2022",
+      "type": "work",
+      "title": {
+        "en": "Software Developer",
+        "hi": "सॉफ्टवेयर डेवलपर",
+        "ur": "سافٹ ویئر ڈویلپر",
+        "ar": "مطور البرمجيات"
+      },
+      "organization": {
+        "en": "Fahinds Solutions",
+        "hi": "फाहिंड्स सॉल्यूशंस",
+        "ur": "فاہندس سلوشنز",
+        "ar": "فاهيندز سوليوشنز"
+      },
+      "description": {
+        "en": "Full-stack development of enterprise management systems",
+        "hi": "एंटरप्राइज़ प्रबंधन प्रणालियों का फुल-स्टैक विकास",
+        "ur": "انٹرپرائز مینجمنٹ سسٹمز کا فل اسٹیک ڈیولپمنٹ",
+        "ar": "تطوير كامل لأنظمة إدارة المؤسسات"
+      },
+      "website": "https://fahinds.com",
+      "altWebsite": "https://fahinds.net",
+      "highlights": [
+        {
+          "en": "Built and launched fahinds.com and fahinds.net websites",
+          "hi": "fahinds.com और fahinds.net वेबसाइट बनाई और लॉन्च की",
+          "ur": "fahinds.com اور fahinds.net ویب سائٹس بنائیں اور لانچ کیں",
+          "ar": "بناء وإطلاق مواقع fahinds.com و fahinds.net"
+        },
+        {
+          "en": "Developed comprehensive ERP & CRM solutions for multiple platforms (PHP & Java)",
+          "hi": "कई प्लेटफॉर्मों (PHP और Java) के लिए व्यापक ERP और CRM समाधान विकसित किए",
+          "ur": "متعدد پلیٹ فارمز (PHP اور Java) کے لیے جامع ERP اور CRM حل تیار کیے",
+          "ar": "تطوير حلول ERP وCRM الشاملة لمنصات متعددة (PHP وJava)"
+        },
+        {
+          "en": "Created complete car dealership management system with inventory tracking",
+          "hi": "इन्वेंट्री ट्रैकिंग के साथ पूर्ण कार डीलरशिप प्रबंधन प्रणाली बनाई",
+          "ur": "انوینٹری ٹریکنگ کے ساتھ مکمل کار ڈیلرشپ مینجمنٹ سسٹم بنایا",
+          "ar": "إنشاء نظام إدارة متكامل لمعرض السيارات مع تتبع المخزون"
+        },
+        {
+          "en": "Built payroll and HR management modules with employee attendance system",
+          "hi": "कर्मचारी उपस्थिति प्रणाली के साथ पेरोल और HR प्रबंधन मॉड्यूल बनाए",
+          "ur": "امپلائی ایٹینڈنس سسٹم کے ساتھ پے رول اور HR مینجمنٹ ماڈیولز بنائے",
+          "ar": "بناء وحدات إدارة الرواتب والموارد البشرية مع نظام حضور الموظفين"
+        },
+        {
+          "en": "Designed and implemented custom reporting and analytics dashboards",
+          "hi": "कस्टम रिपोर्टिंग और एनालिटिक्स डैशबोर्ड डिज़ाइन और कार्यान्वित किए",
+          "ur": "کسٹم رپورٹنگ اور اینالیٹکس ڈیش بورڈز ڈیزائن اور نافذ کیے",
+          "ar": "تصميم وتنفيذ لوحات معلومات مخصصة للتقارير والتحليلات"
+        }
+      ]
+    },
+    {
+      "year": "2013 - 2017",
+      "type": "work",
+      "title": {
+        "en": "Software Developer",
+        "hi": "सॉफ्टवेयर डेवलपर",
+        "ur": "سافٹ ویئر ڈویلپر",
+        "ar": "مطور البرمجيات"
+      },
+      "organization": {
+        "en": "Tetrainfotech LLC - Dubai, UAE",
+        "hi": "टेट्राइनफोटेक LLC - दुबई, यूएई",
+        "ur": "ٹیٹرانفوٹیک LLC - دبئی، یو اے ای",
+        "ar": "تترا إنفوتيك LLC - دبي، الإمارات"
+      },
+      "description": {
+        "en": "Working with Associated Partner Asma Technology Pvt Ltd - Mumbai",
+        "hi": "सहयोगी साझेदार अस्मा टेक्नोलॉजी प्राइवेट लिमिटेड - मुंबई के साथ काम कर रहे हैं",
+        "ur": "ایسوسی ایٹڈ پارٹنر اسما ٹیکنالوجی پرائیویٹ لمیٹڈ - ممبئی کے ساتھ کام کر رہے ہیں",
+        "ar": "العمل مع الشريك المرتبط Asma Technology Pvt Ltd - مومباي"
+      },
+      "website": "https://tetrainfotech.com",
+      "highlights": [
+        {
+          "en": "Built and deployed tetrainfotech.com corporate website",
+          "hi": "tetrainfotech.com कॉर्पोरेट वेबसाइट बनाई और डिप्लॉय की",
+          "ur": "tetrainfotech.com کارپوریٹ ویب سائٹ بنائی اور ڈپلائی کی",
+          "ar": "بناء ونشر موقع tetrainfotech.com المؤسسي"
+        },
+        {
+          "en": "Developed enterprise web applications for UAE and Indian markets",
+          "hi": "यूएई और भारतीय बाजारों के लिए एंटरप्राइज़ वेब एप्लिकेशन विकसित किए",
+          "ur": "یو اے ای اور بھارتی مارکیٹوں کے لیے انٹرپرائز ویب ایپلی کیشنز تیار کیں",
+          "ar": "تطوير تطبيقات ويب المؤسسات لأسواق الإمارات والهند"
+        },
+        {
+          "en": "Collaborated with international teams across Dubai and Mumbai",
+          "hi": "दुबई और मुंबई में अंतरराष्ट्रीय टीमों के साथ सहयोग किया",
+          "ur": "دبئی اور ممبئی میں بین الاقوامی ٹیموں کے ساتھ تعاون کیا",
+          "ar": "التعاون مع فرق دولية عبر دبي ومومباي"
+        },
+        {
+          "en": "Created complex business management solutions from scratch",
+          "hi": "जटिल व्यवसाय प्रबंधन समाधान शुरू से बनाए",
+          "ur": "پیچیدہ کاروباری انتظامی حل سکریچ سے بنائے",
+          "ar": "إنشاء حلول إدارة الأعمال المعقدة من الصفر"
+        },
+        {
+          "en": "Led full project lifecycle from requirements gathering to deployment",
+          "hi": "आवश्यकताओं के संग्रह से डिप्लॉयमेंट तक पूर्ण परियोजना जीवनचक्र का नेतृत्व किया",
+          "ur": "ضروریات کے جمع سے ڈپلائمنٹ تک مکمل پروجیکٹ لائف سائیکل کی قیادت کی",
+          "ar": "قيادة دورة حياة المشروع الكاملة من جمع المتطلبات إلى النشر"
+        }
+      ]
+    },
+    {
+      "year": "2013",
+      "type": "certification",
+      "title": {
+        "en": "Web Component Developer Certification",
+        "hi": "वेब कंपोनेंट डेवलपर प्रमाणन",
+        "ur": "ویب کمپوننٹ ڈویلپر سرٹیفیکیشن",
+        "ar": "شهادة مطور مكونات الويب"
+      },
+      "organization": {
+        "en": "NIIT",
+        "hi": "एनआईआईटी",
+        "ur": "این آئی آئی ٹی",
+        "ar": "NIIT"
+      },
+      "description": {
+        "en": "JSP and Servlets - 6 Month Course",
+        "hi": "JSP और Servlets - 6 महीने का कोर्स",
+        "ur": "JSP اور Servlets - 6 ماہ کا کورس",
+        "ar": "JSP و Servlets - دورة 6 أشهر"
+      },
+      "highlights": []
+    },
+    {
+      "year": "2012",
+      "type": "education",
+      "title": {
+        "en": "Bachelor's Degree in Information Technology",
+        "hi": "सूचना प्रौद्योगिकी में स्नातक की डिग्री",
+        "ur": "انفارمیشن ٹیکنالوجی میں بیچلر کی ڈگری",
+        "ar": "بكالوريوس في تكنولوجيا المعلومات"
+      },
+      "organization": {
+        "en": "Mumbai University",
+        "hi": "मुंबई विश्वविद्यालय",
+        "ur": "ممبئی یونیورسٹی",
+        "ar": "جامعة مومباي"
+      },
+      "description": {
+        "en": "Completed undergraduate degree in IT",
+        "hi": "आईटी में स्नातक डिग्री पूरी की",
+        "ur": "آئی ٹی میں انڈر گریجویٹ ڈگری مکمل کی",
+        "ar": "أكملت درجة البكالوريوس في تكنولوجيا المعلومات"
+      },
+      "highlights": []
+    }
+  ],
+  "skills": {
+    "stats": [
+      { "value": "10+", "label": "Years Experience" },
+      { "value": "20+", "label": "Technologies" },
+      { "value": "5+", "label": "Major Projects" }
+    ],
+    "categories": [
+      {
+        "category": "Backend Development",
+        "skills": ["Java (J2SE, J2EE)", "PHP", "C#.NET", "JSP & Servlets", "RESTful APIs", "Node.js"]
+      },
+      {
+        "category": "Frontend Development",
+        "skills": ["JavaScript", "HTML5", "CSS3", "jQuery", "AJAX", "Bootstrap", "React", "Next.js", "Tailwind CSS"]
+      },
+      {
+        "category": "Database & Data",
+        "skills": ["MySQL", "MS SQL Server", "Oracle", "SQLite", "MS Access", "Database Design", "Query Optimization"]
+      },
+      {
+        "category": "AI & Machine Learning",
+        "skills": ["Claude (Anthropic)", "ChatGPT (OpenAI)", "AI-Assisted Development", "Prompt Engineering", "LLM Integration"]
+      },
+      {
+        "category": "Frameworks & CMS",
+        "skills": ["Magento", "WordPress", "WPF", "Crystal Reports", "JSON/XML"]
+      },
+      {
+        "category": "Development Tools & IDEs",
+        "skills": ["VS Code", "Visual Studio", "Windsurf", "Zed", "Eclipse", "NetBeans", "GitHub", "Git"]
+      },
+      {
+        "category": "DevOps & Deployment",
+        "skills": ["Apache Tomcat", "LAMP Stack", "XAMPP", "Linux (CentOS, Ubuntu)", "Windows Server", "Docker", "CI/CD"]
+      },
+      {
+        "category": "Software Methodologies",
+        "skills": ["Agile/Scrum", "Waterfall", "Test Driven Development", "Version Control"]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Afri Investment",
+      "platform": "PHP & Flutter Platform",
+      "teamSize": 2,
+      "description": "Senior Software Developer leading development of comprehensive business management system including eCommerce platform and ZRA (Zambia Revenue Authority) API integration. Developed eStore eCommerce site independently and initiated Flutter-based ERP system with API architecture.",
+      "demoUrl": null,
+      "githubUrl": null,
+      "features": [
+        "eStore eCommerce Platform (Solo Development)",
+        "ZRA API Integration & Implementation",
+        "Flutter ERP System (API-Based)",
+        "Real-time Business Analytics",
+        "Inventory Management System",
+        "Sales & Purchase Management",
+        "Customer Relationship Management",
+        "Financial Reporting & Integration",
+        "Multi-platform Support (Web & Mobile)",
+        "RESTful API Architecture"
+      ],
+      "technologies": ["PHP", "MySQL", "Flutter", "Dart", "REST API", "JSON", "ZRA API", "JavaScript", "HTML5", "CSS3", "Bootstrap"],
+      "role": "Senior Software Developer - Sole eCommerce Development, ZRA API Integration, Flutter ERP Initiation (Team of 2)"
+    },
+    {
+      "title": "Fahinds ERP & CRM Solution",
+      "platform": "PHP Platform",
+      "teamSize": 6,
+      "description": "Comprehensive enterprise resource planning and customer relationship management system built with PHP, MySQL, and modern web technologies. Handles complete business operations from lead management to payroll processing.",
+      "demoUrl": "https://fahinds.com",
+      "githubUrl": null,
+      "features": [
+        "Dashboard & Analytics",
+        "Accounts & Payroll Management",
+        "Lead & Customer Management",
+        "Sales & Purchase Management",
+        "Inventory & Document Management",
+        "Wages Protection System",
+        "Website Content Management",
+        "Service Report & AMC Management",
+        "Label & Cheque Printing Systems",
+        "Retail & Pharma POS Services",
+        "Student Management",
+        "Employee Attendance Management"
+      ],
+      "technologies": ["PHP 5.6", "MySQL", "JSON", "AJAX", "jQuery", "Bootstrap 3", "JavaScript", "HTML5", "CSS3"],
+      "role": "Software Developer - Requirement Gathering, Designing, and Coding"
+    },
+    {
+      "title": "Fahinds ERP & CRM Solution",
+      "platform": "Java Platform",
+      "teamSize": 5,
+      "description": "Java-based enterprise solution for business management using JSP, Servlets, and MySQL. Features robust architecture with comprehensive reporting and document management capabilities.",
+      "demoUrl": "https://fahinds.net",
+      "githubUrl": null,
+      "features": [
+        "Accounts Management",
+        "Payroll Management",
+        "Lead Management",
+        "Sales & Purchases",
+        "Document Management",
+        "Website Content Management",
+        "Inventory Control",
+        "Comprehensive Reports",
+        "Service Report & AMC Management"
+      ],
+      "technologies": ["JSP", "Servlet", "HTML5", "MySQL 5.5", "JSON", "AJAX", "jQuery", "JavaScript", "CSS3", "Bootstrap"],
+      "role": "Software Developer - Full project lifecycle"
+    },
+    {
+      "title": "Fahinds Car Mall Management",
+      "platform": ".NET Platform (Desktop)",
+      "teamSize": 3,
+      "description": "Desktop application with cloud support for car dealership management built with C# and WPF. Features automatic cloud synchronization, comprehensive reporting with Crystal Reports, and multi-database support.",
+      "demoUrl": null,
+      "githubUrl": null,
+      "features": [
+        "Customer Management",
+        "Old Car Sales Records",
+        "New Car Sales Record",
+        "Car Service History",
+        "Car AMC Management",
+        "Car Insurance Management",
+        "Comprehensive Reports",
+        "Automatic Cloud Synchronization"
+      ],
+      "technologies": ["C#", "WPF", "MS ACCESS 2010", "SQLite", "Crystal Reports"],
+      "role": "Software Developer - Team Management, Module Integration, Deployment & Maintenance"
+    },
+    {
+      "title": "Bansuri Utsav Online Ticketing System",
+      "platform": "PHP Platform",
+      "teamSize": 3,
+      "description": "Online ticket booking platform for resellers with real-time quota management and automated accounting. Built with PHP, MySQL, and Bootstrap for responsive design.",
+      "demoUrl": null,
+      "githubUrl": null,
+      "features": [
+        "Online Ticket Booking",
+        "Reseller Dashboard",
+        "Reseller Ticket Quota Management",
+        "Reseller Accounts Management",
+        "Detailed Reports"
+      ],
+      "technologies": ["PHP 5.6", "MySQL", "JSON", "AJAX", "jQuery", "Bootstrap 3", "JavaScript", "HTML5", "CSS3"],
+      "role": "Software Developer - Requirement Gathering, Designing, and Coding"
+    },
+    {
+      "title": "Accounting Software",
+      "platform": "Java Platform",
+      "teamSize": 3,
+      "description": "Comprehensive accounting management system with payroll processing and financial reporting. Built with JSP, Servlets, and MySQL with AJAX for dynamic updates.",
+      "demoUrl": null,
+      "githubUrl": null,
+      "features": [
+        "Accounts Management",
+        "Payroll Management",
+        "Document Management",
+        "Financial Reports"
+      ],
+      "technologies": ["JSP", "Servlet", "HTML5", "MySQL 5.6", "JSON", "AJAX", "jQuery", "JavaScript", "CSS3"],
+      "role": "Software Developer - Full development cycle"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Mubarak Patel",
+      "role": "Project Manager",
+      "company": "Itos Hardware",
+      "content": "Amaanullah delivered exceptional work on our e-commerce platform. His attention to detail and problem-solving skills are outstanding. The project was completed on time and exceeded our expectations.",
+      "rating": 5,
+      "image": "/testimonials/sarah.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Michael Chen",
+      "role": "CTO",
+      "company": "StartupXYZ",
+      "content": "Working with Amaanullah was a great experience. He built our mobile app from scratch using Flutter, and it performs beautifully on both iOS and Android. Highly recommended!",
+      "rating": 5,
+      "image": "/testimonials/michael.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Priya Patel",
+      "role": "Founder",
+      "company": "Digital Dreams",
+      "content": "The portfolio website Amaanullah created for us is stunning. His design sense combined with technical expertise resulted in a website that truly represents our brand.",
+      "rating": 5,
+      "image": "/testimonials/priya.jpg"
+    },
+    {
+      "id": 4,
+      "name": "David Kumar",
+      "role": "Product Owner",
+      "company": "InnovateTech",
+      "content": "Amaanullah's full-stack development skills are top-notch. He handled both frontend and backend development seamlessly, delivering a robust and scalable solution.",
+      "rating": 5,
+      "image": "/testimonials/david.jpg"
+    }
+  ]
+}

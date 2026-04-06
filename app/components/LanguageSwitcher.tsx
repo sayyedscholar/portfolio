@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '../lib/LanguageContext'
-import { Globe } from 'lucide-react'
+import { FiGlobe } from 'react-icons/fi'
 import { useState, useRef, useEffect } from 'react'
 
 export default function LanguageSwitcher() {
@@ -36,7 +36,7 @@ export default function LanguageSwitcher() {
         className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors"
         aria-label="Change language"
       >
-        <Globe className="w-5 h-5" />
+        <FiGlobe className="w-5 h-5" />
         <span className="text-sm font-medium">{currentLang.flag} {currentLang.name}</span>
       </button>
 

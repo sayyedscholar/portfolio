@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane } from "react-icons/fa";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { useLanguage } from "../lib/LanguageContext";
@@ -69,19 +69,19 @@ export default function Contact() {
 
   const contactInfo = [
     {
-      icon: Mail,
+      icon: FaEnvelope,
       label: t("contact.email"),
       value: "sayyedscholar@gmail.com",
       href: "mailto:sayyedscholar@gmail.com",
     },
     {
-      icon: Phone,
+      icon: FaPhone,
       label: t("contact.phone"),
       value: "+91 9503240195",
       href: "tel:+919503240195",
     },
     {
-      icon: MapPin,
+      icon: FaMapMarkerAlt,
       label: t("contact.location"),
       value: t("contact.locationValue"),
       href: null,
@@ -100,7 +100,7 @@ export default function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white">
             {t("contact.title")}{" "}
             <span className="gradient-text">{t("contact.titleHighlight")}</span>
           </h2>
@@ -117,7 +117,7 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h3 className="text-2xl font-bold mb-6">
+            <h3 className="text-2xl font-bold mb-6 dark:text-white">
               {t("contact.information")}
             </h3>
             <div className="space-y-6">
@@ -273,7 +273,7 @@ export default function Contact() {
                   </>
                 ) : (
                   <>
-                    <Send className="w-5 h-5" />
+                    <FaPaperPlane className="w-5 h-5" />
                     {t("contact.form.send")}
                   </>
                 )}

@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Moon, Sun, Menu, X } from 'lucide-react'
+import { WiMoonAltWaningCrescent4, WiDaySunny } from 'react-icons/wi'
+import { FiMenu, FiX } from 'react-icons/fi'
 import { useTheme } from './ThemeProvider'
 import { useLanguage } from '../lib/LanguageContext'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -26,7 +27,9 @@ export default function Header() {
     { href: '#journey', label: t('nav.journey') },
     { href: '#skills', label: t('nav.skills') },
     { href: '#projects', label: t('nav.projects') },
+    { href: '#tools', label: t('nav.tools') },
     { href: '#contact', label: t('nav.contact') },
+    { href: '#support', label: t('nav.support') },
   ]
 
   const scrollToSection = (href: string) => {
@@ -41,8 +44,8 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-lg'
-          : 'bg-transparent'
+          ? 'bg-white/95 dark:bg-gray-950/98 backdrop-blur-lg shadow-lg'
+          : 'bg-white/80 dark:bg-gray-950/90 backdrop-blur-md'
       }`}
     >
       <nav className="container mx-auto px-4 py-4">
@@ -85,9 +88,9 @@ export default function Header() {
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-yellow-500" />
+                <WiDaySunny className="w-5 h-5 text-yellow-500" />
               ) : (
-                <Moon className="w-5 h-5 text-gray-700" />
+                <WiMoonAltWaningCrescent4 className="w-5 h-5 text-gray-700" />
               )}
             </button>
           </div>
@@ -101,9 +104,9 @@ export default function Header() {
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-yellow-500" />
+                <WiDaySunny className="w-5 h-5 text-yellow-500" />
               ) : (
-                <Moon className="w-5 h-5 text-gray-700" />
+                <WiMoonAltWaningCrescent4 className="w-5 h-5 text-gray-700" />
               )}
             </button>
             <button
@@ -112,9 +115,9 @@ export default function Header() {
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6" />
+              <FiX className="w-6 h-6" />
               ) : (
-                <Menu className="w-6 h-6" />
+              <FiMenu className="w-6 h-6" />
               )}
             </button>
           </div>

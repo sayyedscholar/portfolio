@@ -31,16 +31,19 @@ A modern, responsive portfolio website built with Next.js, React, TypeScript, an
 - **Journey** - Interactive timeline of experience and education with company links
 - **Skills** - Technical expertise organized by category with hover effects
 - **Projects** - Featured projects including Afri Investment (Senior role), with live demos and tech stacks
+- **Testimonials** - Client feedback and reviews section
+- **Tools** - Interactive utilities (Password Generator, Color Picker, Quote Generator, Tic-Tac-Toe, Calculator)
+- **Payment** - Support/donation section with UPI and international options
 - **Contact** - Contact information and functional email form
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 14 (App Router)
-- **UI Library**: React 18
+- **Framework**: Next.js 16 (App Router)
+- **UI Library**: React 19
 - **Language**: TypeScript
-- **Styling**: TailwindCSS 3
+- **Styling**: TailwindCSS 4
 - **Animations**: Framer Motion
-- **Icons**: Lucide React
+- **Icons**: React Icons (FontAwesome, Material Design, Weather Icons)
 - **Forms**: React Hook Form
 - **Email Service**: EmailJS
 - **Image Optimization**: Next.js Image component

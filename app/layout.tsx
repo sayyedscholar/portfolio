@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { LanguageProvider } from "./lib/LanguageContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
+import ReadingProgressBar from "./components/ReadingProgressBar";
+import KeyboardShortcuts from "./components/KeyboardShortcuts";
 import ClientLayout from "./components/ClientLayout";
+import GlobalBackground from "./components/GlobalBackground";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -65,6 +70,47 @@ export const metadata: Metadata = {
   verification: {
     google: "your-google-verification-code",
   },
+  other: {
+    "application/ld+json": JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Amaanullah Sayyed",
+      "url": "https://amaanullahsayyed.vercel.app",
+      "jobTitle": "Full Stack Developer",
+      "description": "Full Stack Developer specializing in PHP, Java, JavaScript, Flutter, and modern web technologies",
+      "email": "amaanullah.sayyed@gmail.com",
+      "telephone": "+919503240195",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mumbai",
+        "addressCountry": "India"
+      },
+      "sameAs": [
+        "https://linkedin.com/in/amaanullah-sayyed",
+        "https://github.com/sayyedscholar",
+        "https://instagram.com/amaanullah_sayyed"
+      ],
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Mumbai University"
+      },
+      "knowsAbout": [
+        "PHP",
+        "Java",
+        "JavaScript",
+        "Flutter",
+        "React",
+        "Node.js",
+        "MySQL",
+        "Web Development",
+        "Mobile App Development"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Freelance"
+      }
+    }),
+  },
 };
 
 export default function RootLayout({
@@ -74,13 +120,28 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Theme initialization - must run before React hydration */}
+        <script
+          id="theme-script"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `(function(){const t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}})()`,
+          }}
+        />
+      </head>
       <body className={inter.className}>
         <ThemeProvider>
           <LanguageProvider>
+            <ReadingProgressBar />
+            <GlobalBackground />
             <ClientLayout>
               <Header />
-              <main className="min-h-screen">{children}</main>
+              <main className="flex-grow">{children}</main>
               <Footer />
+              <ScrollToTop />
+              <ReadingProgressBar />
+              <KeyboardShortcuts />
             </ClientLayout>
           </LanguageProvider>
         </ThemeProvider>

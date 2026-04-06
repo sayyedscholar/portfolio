@@ -2,96 +2,14 @@
 
 import { motion } from "framer-motion";
 import { useLanguage } from "../lib/LanguageContext";
+import { getSkills } from "../lib/data";
 
 export default function Skills() {
   const { t } = useLanguage();
-  const skillCategories = [
-    {
-      category: "Backend Development",
-      skills: [
-        "Java (J2SE, J2EE)",
-        "PHP",
-        "C#.NET",
-        "JSP & Servlets",
-        "RESTful APIs",
-        "Node.js",
-      ],
-    },
-    {
-      category: "Frontend Development",
-      skills: [
-        "JavaScript",
-        "HTML5",
-        "CSS3",
-        "jQuery",
-        "AJAX",
-        "Bootstrap",
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-      ],
-    },
-    {
-      category: "Database & Data",
-      skills: [
-        "MySQL",
-        "MS SQL Server",
-        "Oracle",
-        "SQLite",
-        "MS Access",
-        "Database Design",
-        "Query Optimization",
-      ],
-    },
-    {
-      category: "AI & Machine Learning",
-      skills: [
-        "Claude (Anthropic)",
-        "ChatGPT (OpenAI)",
-        "AI-Assisted Development",
-        "Prompt Engineering",
-        "LLM Integration",
-      ],
-    },
-    {
-      category: "Frameworks & CMS",
-      skills: ["Magento", "WordPress", "WPF", "Crystal Reports", "JSON/XML"],
-    },
-    {
-      category: "Development Tools & IDEs",
-      skills: [
-        "VS Code",
-        "Visual Studio",
-        "Windsurf",
-        "Zed",
-        "Eclipse",
-        "NetBeans",
-        "GitHub",
-        "Git",
-      ],
-    },
-    {
-      category: "DevOps & Deployment",
-      skills: [
-        "Apache Tomcat",
-        "LAMP Stack",
-        "XAMPP",
-        "Linux (CentOS, Ubuntu)",
-        "Windows Server",
-        "Docker",
-        "CI/CD",
-      ],
-    },
-    {
-      category: "Software Methodologies",
-      skills: [
-        "Agile/Scrum",
-        "Waterfall",
-        "Test Driven Development",
-        "Version Control",
-      ],
-    },
-  ];
+  const skills = getSkills();
+
+  // Use skills directly from portfolio.json
+  const skillsCategories = skills.categories;
 
   return (
     <section
@@ -159,7 +77,7 @@ export default function Skills() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white">
             {t("skills.title")}{" "}
             <span className="gradient-text">{t("skills.titleHighlight")}</span>
           </h2>
@@ -169,7 +87,7 @@ export default function Skills() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((item, index) => (
+          {skillsCategories.map((item, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
@@ -182,7 +100,7 @@ export default function Skills() {
                 {item.category}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {item.skills.map((skill, skillIndex) => (
+                {item.skills.map((skill: string, skillIndex: number) => (
                   <span
                     key={skillIndex}
                     className="px-3 py-1.5 bg-gradient-to-r from-primary-50 to-accent-50 dark:from-primary-900/30 dark:to-accent-900/30 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium border border-primary-200 dark:border-primary-700 hover:scale-110 hover:shadow-md transition-all duration-200 cursor-default"
@@ -203,24 +121,12 @@ export default function Skills() {
           transition={{ duration: 0.5, delay: 0.6 }}
           className="mt-12 grid md:grid-cols-3 gap-6"
         >
-          <div className="text-center p-6 bg-white dark:bg-gray-900 rounded-xl shadow-lg">
-            <div className="text-4xl font-bold gradient-text mb-2">10+</div>
-            <div className="text-gray-600 dark:text-gray-400">
-              {t("skills.yearsExp")}
+          {skills.stats.map((stat, index) => (
+            <div key={index} className="text-center p-6 bg-white dark:bg-gray-900 rounded-xl shadow-lg">
+              <div className="text-4xl font-bold gradient-text mb-2">{stat.value}</div>
+              <div className="text-gray-600 dark:text-gray-400">{stat.label}</div>
             </div>
-          </div>
-          <div className="text-center p-6 bg-white dark:bg-gray-900 rounded-xl shadow-lg">
-            <div className="text-4xl font-bold gradient-text mb-2">20+</div>
-            <div className="text-gray-600 dark:text-gray-400">
-              {t("skills.technologies")}
-            </div>
-          </div>
-          <div className="text-center p-6 bg-white dark:bg-gray-900 rounded-xl shadow-lg">
-            <div className="text-4xl font-bold gradient-text mb-2">5+</div>
-            <div className="text-gray-600 dark:text-gray-400">
-              {t("skills.majorProjects")}
-            </div>
-          </div>
+          ))}
         </motion.div>
       </div>
     </section>
