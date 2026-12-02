@@ -4,27 +4,38 @@ Personal portfolio for Amaanullah Sayyed, a full stack developer working in
 Java, PHP, .NET and modern JavaScript. Live at
 [portfolio-amaanullah.vercel.app](https://portfolio-amaanullah.vercel.app/).
 
+The site is available in **English, Hindi, Urdu and Arabic**, with automatic
+right-to-left layout for Urdu and Arabic.
+
 ![Portfolio preview](public/og.jpg)
 
 ## Stack
 
-| Layer      | Choice                                              |
-| ---------- | --------------------------------------------------- |
-| Framework  | Next.js 16 (App Router, Turbopack)                  |
-| Language   | TypeScript (strict)                                 |
-| Styling    | Tailwind CSS 4 with a small custom design layer     |
-| Motion     | Framer Motion, gated by `prefers-reduced-motion`    |
-| Icons      | React Icons                                         |
-| Forms      | React Hook Form + EmailJS (optional)                |
-| QR codes   | `qrcode` served from `/api/qr`                      |
+| Layer        | Choice                                              |
+| ------------ | --------------------------------------------------- |
+| Framework    | Next.js 16.4 (App Router, Turbopack)                |
+| Language     | TypeScript (strict)                                 |
+| Styling      | Tailwind CSS 4 with a small custom design layer     |
+| Motion       | Framer Motion, gated by `prefers-reduced-motion`    |
+| Icons        | React Icons                                         |
+| Forms        | React Hook Form + EmailJS (optional)                |
+| QR codes     | `qrcode` served from `/api/qr`                      |
+| Localization | Localized JSON content + `app/i18n` dictionaries    |
+
+## Requirements
+
+- Node.js 20.9 or newer
+- npm 10 or newer (the project ships a `package-lock.json`)
 
 ## Getting started
 
 ```bash
-npm install
-cp .env.local.example .env.local   # optional, see below
+npm ci       # or: npm install
 npm run dev
 ```
+
+Copy `.env.local.example` to `.env.local` if you want to enable the EmailJS
+contact form; everything else works without configuration.
 
 Open <http://localhost:3000>.
 
@@ -63,13 +74,41 @@ scripts/build-assets.ps1  regenerates public/og.jpg and PWA icons
 
 ### Editing content
 
-Almost every visible string lives in `data/portfolio.json`, with translated
-copies in `app/i18n/*.ts`. Identity, phone, email, social URLs and the canonical
-site URL live only in `app/site.ts` so they cannot drift out of sync.
+Almost every visible string lives in `data/portfolio.json`. Content that needs
+translating is stored as a localized object:
+
+```json
+{ "en": "Full Stack Developer", "hi": "फुल स्टैक डेवलपर", "ur": "فل اسٹیک ڈویلپر", "ar": "مطور Full Stack" }
+```
+
+This covers the profile, stats, core qualities, journey entries, skill
+categories, projects and testimonials. Plain strings are used only for things
+that should not change between languages — technology names, company names and
+URLs. `app/lib/data.ts` resolves each field against the active language and
+falls back to English when a translation is missing.
+
+UI chrome (navigation, buttons, form labels, accessibility text and the built-in
+tools) lives in `app/i18n/en.ts`, `hi.ts`, `ur.ts` and `ar.ts`. Add a key to all
+four files when introducing new interface text.
+
+Identity, phone, email, social URLs and the canonical site URL live only in
+`app/site.ts` so they cannot drift out of sync.
 
 The résumé page and `public/og.jpg` both derive from that data:
 `/resume` is generated at build time, and `scripts/build-assets.ps1` redraws the
 social card.
+
+## Localization
+
+- Four locales: `en` (default), `hi`, `ur` and `ar`.
+- The selected language is stored in `localStorage` under `language` and
+  restored on the next visit. English is rendered first so crawlers and
+  no-JS visitors always get readable content.
+- `<html lang>` and `<html dir>` are updated on every switch; Urdu and Arabic
+  render right-to-left.
+- The theme follows the same pattern and is stored under `theme`.
+- Every UI string has an English fallback, so a partial dictionary never breaks
+  the page.
 
 ## Scripts
 
@@ -80,11 +119,18 @@ npm run start      # serve the production build
 npm run typecheck  # tsc --noEmit
 ```
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs `npm ci`, `npm run typecheck` and `npm run build`
+on every push and pull request to `main`.
+
 ## Accessibility & performance notes
 
 - Server-rendered content never depends on client-side i18n initialisation.
+- The language switch updates `lang` and `dir`, and every control has a
+  translated accessible name.
 - Every animation respects `prefers-reduced-motion`.
-- Single `<h1>`, ordered headings, labelled controls and a skip link.
+- Single `<h1>`, ordered headings, labelled controls and a translated skip link.
 - Print stylesheet on `/resume` produces a clean PDF via the browser.
 - Images are served through `next/image` with AVIF/WebP.
 
