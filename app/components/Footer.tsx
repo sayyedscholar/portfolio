@@ -1,65 +1,105 @@
 "use client";
 
-import { FaGithub, FaLinkedin, FaInstagram, FaFacebook, FaEnvelope, FaPhone } from 'react-icons/fa';
+import {
+  FaGithub,
+  FaLinkedin,
+  FaInstagram,
+  FaFacebook,
+  FaEnvelope,
+} from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
+import { site } from "../site";
+
+const socials = [
+  { icon: FaGithub, href: site.socials.github, label: "GitHub" },
+  { icon: FaLinkedin, href: site.socials.linkedin, label: "LinkedIn" },
+  { icon: FaInstagram, href: site.socials.instagram, label: "Instagram" },
+  { icon: FaFacebook, href: site.socials.facebook, label: "Facebook" },
+  { icon: FaEnvelope, href: `mailto:${site.email}`, label: "Email" },
+];
 
 export default function Footer() {
   const { t } = useLanguage();
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
-  const socialLinks = [
-    { icon: FaEnvelope, href: "mailto:sayyedscholar@gmail.com", label: "Email" },
-    { icon: FaPhone, href: "tel:+919503240195", label: "Phone" },
-    { icon: FaGithub, href: "https://github.com/sayyedscholar", label: "GitHub" },
-    { icon: FaLinkedin, href: "https://in.linkedin.com/in/amaanullah-sayyed-aa320ab0", label: "LinkedIn" },
-    { icon: FaInstagram, href: "https://instagram.com/amaanullah.sayyed", label: "Instagram" },
-    { icon: FaFacebook, href: "https://www.facebook.com/share/14Mmvte9vDA/", label: "Facebook" },
+  const links = [
+    { href: "#about", label: t("nav.about") },
+    { href: "#journey", label: t("nav.journey") },
+    { href: "#projects", label: t("nav.projects") },
+    { href: "#contact", label: t("nav.contact") },
+    { href: "/resume", label: t("hero.resume") },
   ];
 
   return (
-    <footer className="bg-gray-100 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Brand */}
+    <footer className="border-t border-black/[0.06] bg-white/50 dark:border-white/10 dark:bg-ink-950/60">
+      <div className="shell py-14">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <h3 className="text-2xl font-bold gradient-text mb-4">Amaanullah Sayyed</h3>
-            <p className="text-gray-600 dark:text-gray-400">{t("footer.description")}</p>
+            <a href="#home" className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 text-sm font-bold text-white">
+                AS
+              </span>
+              <span className="font-semibold tracking-tight">{site.name}</span>
+            </a>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-500 dark:text-ink-400">
+              {t("footer.description")}
+            </p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-4 inline-block text-sm font-medium text-primary-700 hover:underline dark:text-primary-300"
+            >
+              {site.email}
+            </a>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-semibold text-lg mb-4 dark:text-white">{t("footer.quickLinks")}</h4>
-            <ul className="space-y-2">
-              {[
-                { key: "home", label: t("nav.home") },
-                { key: "about", label: t("nav.about") },
-                { key: "projects", label: t("nav.projects") },
-                { key: "contact", label: t("nav.contact") },
-              ].map((link) => (
-                <li key={link.key}>
-                  <a href={`#${link.key}`} className="text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors">
+          <nav aria-label="Footer">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">
+              {t("footer.quickLinks")}
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-sm text-ink-600 transition-colors hover:text-primary-600 dark:text-ink-300 dark:hover:text-primary-300"
+                  >
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Social Links */}
           <div>
-            <h4 className="font-semibold text-lg mb-4 dark:text-white">{t("footer.connect")}</h4>
-            <div className="flex flex-wrap gap-3">
-              {socialLinks.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="p-3 rounded-lg bg-white dark:bg-gray-800 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-colors group" aria-label={social.label}>
-                  <social.icon className="w-5 h-5 text-gray-600 dark:text-gray-400 group-hover:text-primary-500 transition-colors" />
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">
+              {t("footer.connect")}
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.label === "Email" ? undefined : "_blank"}
+                  rel={social.label === "Email" ? undefined : "noopener noreferrer"}
+                  className="grid h-10 w-10 place-items-center rounded-lg border border-black/[0.06] bg-white text-ink-600 transition-colors hover:border-primary-400 hover:text-primary-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-300 dark:hover:text-primary-300"
+                  aria-label={social.label}
+                  title={social.label}
+                >
+                  <social.icon className="h-4 w-4" aria-hidden />
                 </a>
               ))}
             </div>
+            <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">
+              {site.location}
+            </p>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 text-center text-gray-600 dark:text-gray-400">
-          <p>&copy; {currentYear} Amaanullah Sayyed. {t("footer.copyright")}</p>
+        <div className="mt-12 flex flex-col gap-2 border-t border-black/[0.06] pt-6 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:text-ink-400">
+          <p>
+            © {year} {site.name}. {t("footer.copyright")}
+          </p>
+          <p>Built with Next.js, TypeScript and Tailwind CSS.</p>
         </div>
       </div>
     </footer>

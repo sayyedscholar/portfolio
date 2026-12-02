@@ -1,11 +1,39 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane } from "react-icons/fa";
-import { useForm } from "react-hook-form";
 import { useState } from "react";
-import { useLanguage } from "../lib/LanguageContext";
+import { useForm } from "react-hook-form";
 import emailjs from "@emailjs/browser";
+import {
+  FaEnvelope,
+  FaPhone,
+  FaMapMarkerAlt,
+  FaPaperPlane,
+  FaGithub,
+  FaLinkedin,
+} from "react-icons/fa";
+import { useLanguage } from "../lib/LanguageContext";
+import SectionHeader from "../components/SectionHeader";
+import { mailtoHref, site } from "../site";
+
+const emailjsConfig = {
+  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+};
+
+const canSendWithEmailJs = Boolean(
+  emailjsConfig.serviceId && emailjsConfig.templateId && emailjsConfig.publicKey,
+);
+
+type FormValues = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  company?: string;
+};
+
+type Status = "idle" | "sending" | "sent" | "openedEmail" | "error";
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -14,76 +42,65 @@ export default function Contact() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState("");
+  } = useForm<FormValues>();
+  const [status, setStatus] = useState<Status>("idle");
 
-  const onSubmit = async (data: any) => {
-    setIsSubmitting(true);
-    setSubmitMessage("");
+  const onSubmit = async (data: FormValues) => {
+    // Honeypot: real people never fill this in.
+    if (data.company) return;
+
+    setStatus("sending");
+
+    if (!canSendWithEmailJs) {
+      const href = mailtoHref(
+        data.subject,
+        `${data.message}\n\n— ${data.name}\n${data.email}`,
+      );
+      window.location.href = href;
+      setStatus("openedEmail");
+      return;
+    }
 
     try {
-      // Check if EmailJS credentials are configured
-      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
-      if (!serviceId || !templateId || !publicKey) {
-        // Fallback: Log to console if EmailJS is not configured
-        console.log("EmailJS not configured. Form data:", data);
-        setSubmitMessage(
-          "⚠️ Email service not configured. Please set up EmailJS credentials in .env.local",
-        );
-        setIsSubmitting(false);
-        reset();
-        return;
-      }
-
-      // Send email using EmailJS
       const result = await emailjs.send(
-        serviceId,
-        templateId,
+        emailjsConfig.serviceId!,
+        emailjsConfig.templateId!,
         {
           from_name: data.name,
           from_email: data.email,
           subject: data.subject,
           message: data.message,
-          to_name: "Amaanullah Sayyed",
+          to_name: site.name,
         },
-        publicKey,
+        emailjsConfig.publicKey!,
       );
 
-      if (result.status === 200) {
-        setSubmitMessage(t("contact.form.successMessage"));
-        reset();
-      }
+      if (result.status !== 200) throw new Error(`EmailJS ${result.status}`);
+      setStatus("sent");
+      reset();
     } catch (error) {
-      console.error("EmailJS Error:", error);
-      setSubmitMessage(
-        "❌ Failed to send message. Please try again or contact directly via email.",
-      );
-    } finally {
-      setIsSubmitting(false);
+      console.error("EmailJS error", error);
+      setStatus("error");
     }
   };
 
-  const contactInfo = [
+  const contactItems = [
     {
       icon: FaEnvelope,
       label: t("contact.email"),
-      value: "sayyedscholar@gmail.com",
-      href: "mailto:sayyedscholar@gmail.com",
+      value: site.email,
+      href: `mailto:${site.email}`,
     },
     {
       icon: FaPhone,
       label: t("contact.phone"),
-      value: "+91 9503240195",
-      href: "tel:+919503240195",
+      value: site.phone,
+      href: site.phoneHref,
     },
     {
       icon: FaMapMarkerAlt,
       label: t("contact.location"),
-      value: t("contact.locationValue"),
+      value: site.location,
       href: null,
     },
   ];
@@ -91,149 +108,154 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 px-4 bg-white/30 dark:bg-gray-900/30 backdrop-blur-sm"
+      className="scroll-mt-24 border-y border-black/[0.06] bg-white/40 py-20 sm:py-24 dark:border-white/10 dark:bg-white/[0.02]"
     >
-      <div className="container mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white">
-            {t("contact.title")}{" "}
-            <span className="gradient-text">{t("contact.titleHighlight")}</span>
-          </h2>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-16 max-w-2xl mx-auto">
-            {t("contact.subtitle")}
-          </p>
-        </motion.div>
+      <div className="shell">
+        <SectionHeader
+          kicker={t("kicker.contact")}
+          title={t("contact.title")}
+          highlight={t("contact.titleHighlight")}
+          subtitle={t("contact.subtitle")}
+        />
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h3 className="text-2xl font-bold mb-6 dark:text-white">
-              {t("contact.information")}
-            </h3>
-            <div className="space-y-6">
-              {contactInfo.map((item, index) => (
-                <div key={index} className="flex items-start gap-4">
-                  <div className="p-3 bg-gradient-to-r from-primary-500 to-accent-500 rounded-lg">
-                    <item.icon className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          <div>
+            <div className="space-y-3">
+              {contactItems.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-start gap-3 rounded-xl border border-black/[0.06] bg-white/60 p-4 dark:border-white/10 dark:bg-white/[0.03]"
+                >
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-500/10 text-primary-600 dark:text-primary-300">
+                    <item.icon className="h-4 w-4" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
                       {item.label}
                     </p>
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="text-lg font-medium text-gray-900 dark:text-white hover:text-primary-500 dark:hover:text-primary-400 transition-colors"
+                        className="break-words text-sm font-medium hover:text-primary-600 dark:hover:text-primary-300"
                       >
                         {item.value}
                       </a>
                     ) : (
-                      <p className="text-lg font-medium text-gray-900 dark:text-white">
-                        {item.value}
-                      </p>
+                      <p className="text-sm font-medium">{item.value}</p>
                     )}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-10 p-6 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl text-white">
-              <h4 className="text-xl font-bold mb-3">
-                {t("contact.createAmazing")}
-              </h4>
-              <p className="text-white/90">{t("contact.createDesc")}</p>
+            <div className="mt-4 flex gap-2">
+              <a
+                href={site.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.06] bg-white/60 px-3 py-2 text-xs font-medium text-ink-600 hover:text-primary-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300 dark:hover:text-primary-300"
+              >
+                <FaGithub className="h-3.5 w-3.5" aria-hidden /> GitHub
+              </a>
+              <a
+                href={site.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.06] bg-white/60 px-3 py-2 text-xs font-medium text-ink-600 hover:text-primary-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300 dark:hover:text-primary-300"
+              >
+                <FaLinkedin className="h-3.5 w-3.5" aria-hidden /> LinkedIn
+              </a>
             </div>
-          </motion.div>
 
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="bg-white dark:bg-gray-900 rounded-xl shadow-lg p-8"
-            style={{ pointerEvents: "auto" }}
-          >
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {t("contact.form.name")}
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  {...register("name", {
-                    required: `${t("contact.form.name")} ${t("contact.form.required")}`,
-                  })}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
-                  placeholder="John Doe"
-                />
-                {errors.name && (
-                  <p className="mt-1 text-sm text-red-500">
-                    {String(errors.name.message)}
-                  </p>
-                )}
-              </div>
+            <p className="mt-6 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
+              {t("contact.createDesc")}
+            </p>
+          </div>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {t("contact.form.email")}
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  {...register("email", {
-                    required: `${t("contact.form.email")} ${t("contact.form.required")}`,
-                    pattern: {
-                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                      message: t("contact.form.invalidEmail"),
-                    },
-                  })}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
-                  placeholder="john@example.com"
-                />
-                {errors.email && (
-                  <p className="mt-1 text-sm text-red-500">
-                    {String(errors.email.message)}
-                  </p>
-                )}
+          <div className="card p-5 sm:p-7">
+            {!canSendWithEmailJs && (
+              <p className="mb-5 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
+                {t("contact.form.directNote")}
+              </p>
+            )}
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="mb-1.5 block text-xs font-medium text-ink-500 dark:text-ink-400"
+                  >
+                    {t("contact.form.name")}
+                  </label>
+                  <input
+                    id="name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Ayesha Khan"
+                    aria-invalid={Boolean(errors.name)}
+                    className="field"
+                    {...register("name", {
+                      required: `${t("contact.form.name")} ${t("contact.form.required")}`,
+                    })}
+                  />
+                  {errors.name && (
+                    <p className="mt-1 text-xs text-red-500" role="alert">
+                      {errors.name.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-1.5 block text-xs font-medium text-ink-500 dark:text-ink-400"
+                  >
+                    {t("contact.form.email")}
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                    aria-invalid={Boolean(errors.email)}
+                    className="field"
+                    {...register("email", {
+                      required: `${t("contact.form.email")} ${t("contact.form.required")}`,
+                      pattern: {
+                        value: /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/,
+                        message: t("contact.form.invalidEmail"),
+                      },
+                    })}
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-red-500" role="alert">
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div>
                 <label
                   htmlFor="subject"
-                  className="block text-sm font-medium mb-2"
+                  className="mb-1.5 block text-xs font-medium text-ink-500 dark:text-ink-400"
                 >
                   {t("contact.form.subject")}
                 </label>
                 <input
                   id="subject"
                   type="text"
+                  placeholder="Project enquiry"
+                  aria-invalid={Boolean(errors.subject)}
+                  className="field"
                   {...register("subject", {
                     required: `${t("contact.form.subject")} ${t("contact.form.required")}`,
                   })}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
-                  placeholder="Project Discussion"
                 />
                 {errors.subject && (
-                  <p className="mt-1 text-sm text-red-500">
-                    {String(errors.subject.message)}
+                  <p className="mt-1 text-xs text-red-500" role="alert">
+                    {errors.subject.message}
                   </p>
                 )}
               </div>
@@ -241,57 +263,91 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium mb-2"
+                  className="mb-1.5 block text-xs font-medium text-ink-500 dark:text-ink-400"
                 >
                   {t("contact.form.message")}
                 </label>
                 <textarea
                   id="message"
                   rows={5}
+                  placeholder="Tell me about the project, your timeline and the stack you have in mind."
+                  aria-invalid={Boolean(errors.message)}
+                  className="field resize-none"
                   {...register("message", {
                     required: `${t("contact.form.message")} ${t("contact.form.required")}`,
                   })}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all resize-none"
-                  placeholder="Tell me about your project..."
                 />
                 {errors.message && (
-                  <p className="mt-1 text-sm text-red-500">
-                    {String(errors.message.message)}
+                  <p className="mt-1 text-xs text-red-500" role="alert">
+                    {errors.message.message}
                   </p>
                 )}
               </div>
 
+              {/* Honeypot */}
+              <div className="hidden" aria-hidden>
+                <label htmlFor="company">Company</label>
+                <input
+                  id="company"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register("company")}
+                />
+              </div>
+
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="w-full px-8 py-4 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-[1.02] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                disabled={status === "sending"}
+                className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSubmitting ? (
+                {status === "sending" ? (
                   <>
-                    <span className="animate-spin">⏳</span>
+                    <span
+                      aria-hidden
+                      className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                    />
                     {t("contact.form.sending")}
                   </>
                 ) : (
                   <>
-                    <FaPaperPlane className="w-5 h-5" />
+                    <FaPaperPlane className="h-4 w-4" aria-hidden />
                     {t("contact.form.send")}
                   </>
                 )}
               </button>
 
-              {submitMessage && (
-                <div
-                  className={`p-4 rounded-lg border ${
-                    submitMessage.includes("❌") || submitMessage.includes("⚠️")
-                      ? "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300"
-                      : "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800 text-green-700 dark:text-green-300"
-                  }`}
-                >
-                  {submitMessage}
-                </div>
-              )}
+              <p aria-live="polite" className="text-center text-xs">
+                {status === "sent" && (
+                  <span className="text-emerald-600 dark:text-emerald-400">
+                    {t("contact.form.successMessage")}
+                  </span>
+                )}
+                {status === "openedEmail" && (
+                  <span className="text-ink-500 dark:text-ink-400">
+                    {t("contact.form.openedEmail")}{" "}
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="font-medium text-primary-700 underline dark:text-primary-300"
+                    >
+                      {site.email}
+                    </a>
+                  </span>
+                )}
+                {status === "error" && (
+                  <span className="text-red-500">
+                    {t("contact.form.failed")}{" "}
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="font-medium underline"
+                    >
+                      {site.email}
+                    </a>
+                  </span>
+                )}
+              </p>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

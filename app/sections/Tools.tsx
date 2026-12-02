@@ -1,102 +1,107 @@
 "use client";
 
-import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import { MdGamepad, MdPalette, MdFormatQuote, MdCalculate } from "react-icons/md";
+import { MdCalculate, MdFormatQuote, MdGamepad, MdPalette } from "react-icons/md";
 import { FaWrench } from "react-icons/fa";
-import TicTacToe from "../components/TicTacToe";
-import PasswordGenerator from "../components/PasswordGenerator";
-import ColorPicker from "../components/ColorPicker";
-import QuoteGenerator from "../components/QuoteGenerator";
-import CalculatorAllInOne from "../components/Calculator";
+import { useLanguage } from "../lib/LanguageContext";
+import SectionHeader from "../components/SectionHeader";
+
+const TicTacToe = dynamic(() => import("../components/TicTacToe"), {
+  ssr: false,
+});
+const PasswordGenerator = dynamic(
+  () => import("../components/PasswordGenerator"),
+  { ssr: false },
+);
+const ColorPicker = dynamic(() => import("../components/ColorPicker"), {
+  ssr: false,
+});
+const QuoteGenerator = dynamic(() => import("../components/QuoteGenerator"), {
+  ssr: false,
+});
+const Calculator = dynamic(() => import("../components/Calculator"), {
+  ssr: false,
+});
 
 const tools = [
-  {
-    id: "tictactoe",
-    name: "Tic-Tac-Toe",
-    description: "Play against AI (Unbeatable)",
-    icon: MdGamepad,
-    component: TicTacToe,
-  },
+  { id: "tictactoe", name: "Tic-Tac-Toe", icon: MdGamepad, component: TicTacToe },
   {
     id: "password",
-    name: "Password Generator",
-    description: "Strong secure passwords",
+    name: "Password generator",
     icon: FaWrench,
     component: PasswordGenerator,
   },
   {
     id: "colorpicker",
-    name: "Color Picker",
-    description: "HEX, RGB, HSL converter",
+    name: "Colour converter",
     icon: MdPalette,
     component: ColorPicker,
   },
   {
     id: "quotes",
-    name: "Quote Generator",
-    description: "Daily inspiration & motivation",
+    name: "Quote generator",
     icon: MdFormatQuote,
     component: QuoteGenerator,
   },
-  {
-    id: "calculator",
-    name: "Calculator",
-    description: "All-in-one calculator & converter",
-    icon: MdCalculate,
-    component: CalculatorAllInOne,
-  },
-];
+  { id: "calculator", name: "Calculator", icon: MdCalculate, component: Calculator },
+] as const;
 
 export default function Tools() {
-  const [activeTool, setActiveTool] = useState<string | null>("tictactoe");
+  const { t } = useLanguage();
+  const [activeTool, setActiveTool] =
+    useState<(typeof tools)[number]["id"]>("tictactoe");
 
-  const ActiveComponent = tools.find((t) => t.id === activeTool)?.component;
+  const ActiveComponent =
+    tools.find((tool) => tool.id === activeTool)?.component ?? TicTacToe;
 
   return (
-    <section id="tools" className="py-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white">
-            Fun <span className="gradient-text">Tools</span>
-          </h2>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
-            Take a break and play some games or use handy developer tools
-          </p>
-        </motion.div>
+    <section id="tools" className="scroll-mt-24 py-20 sm:py-24">
+      <div className="shell">
+        <SectionHeader
+          kicker={t("kicker.playground")}
+          title={t("tools.title")}
+          highlight={t("tools.titleHighlight")}
+          subtitle={t("tools.subtitle")}
+        />
 
-        {/* Tool Selection Tabs */}
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
-          {tools.map((tool) => {
-            const IconComponent = tool.icon;
-            const isActive = activeTool === tool.id;
-            return (
-              <motion.button
-                key={tool.id}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setActiveTool(tool.id)}
-                className={`flex items-center gap-2 px-4 py-3 rounded-xl font-medium transition-all ${
-                  isActive
-                    ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-lg"
-                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:shadow-md"
-                }`}
-              >
-                <IconComponent className="w-5 h-5" />
-                <span>{tool.name}</span>
-              </motion.button>
-            );
-          })}
-        </div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-[15rem_1fr]">
+          <div
+            role="tablist"
+            aria-label="Tools"
+            aria-orientation="vertical"
+            className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+          >
+            {tools.map((tool) => {
+              const Icon = tool.icon;
+              const isActive = tool.id === activeTool;
+              return (
+                <button
+                  key={tool.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTool(tool.id)}
+                  className={`flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors lg:w-full ${
+                    isActive
+                      ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-md"
+                      : "border border-black/[0.06] bg-white/60 text-ink-600 hover:text-ink-900 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300 dark:hover:text-white"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden />
+                  {tool.name}
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Active Tool Display */}
-        <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-200 dark:border-gray-800">
-          {ActiveComponent && <ActiveComponent />}
+          <div
+            role="tabpanel"
+            className="card min-h-[22rem] p-5 sm:p-6"
+            aria-label={tools.find((tool) => tool.id === activeTool)?.name}
+          >
+            <ActiveComponent />
+          </div>
         </div>
       </div>
     </section>

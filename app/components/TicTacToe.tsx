@@ -148,6 +148,7 @@ export default function TicTacToe() {
         whileHover={{ scale: value ? 1 : 1.05 }}
         whileTap={{ scale: value ? 1 : 0.95 }}
         onClick={() => handleCellClick(index)}
+        aria-label={`Cell ${index + 1}${value ? `, ${value === "X" ? "X" : "O"}` : ", empty"}`}
         className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl font-bold text-3xl sm:text-4xl flex items-center justify-center transition-all duration-300 ${
           value
             ? isWinningCell

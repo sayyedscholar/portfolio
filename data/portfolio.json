@@ -7,19 +7,19 @@
       "ar": "أمان الله سيد"
     },
     "title": {
-      "en": "Software Developer",
-      "hi": "सॉफ्टवेयर डेवलपर",
-      "ur": "سافٹ ویئر ڈویلپر",
-      "ar": "مطور البرمجيات"
+      "en": "Full Stack Developer",
+      "hi": "फुल स्टैक डेवलपर",
+      "ur": "فل اسٹیک ڈویلپر",
+      "ar": "مطور Full Stack"
     },
     "email": "sayyedscholar@gmail.com",
     "location": "Naigaon (W), Mumbai, India",
     "image": "/profile.jpg",
     "description": {
-      "en": "Experienced IT professional specializing in Full Stack Development with Java, PHP, and .NET. Passionate about building scalable web applications and delivering innovative solutions.",
-      "hi": "जावा, पीएचपी और .NET के साथ फुल स्टैक डेवलपमेंट में विशेषज्ञता रखने वाले अनुभवी आईटी पेशेवर। स्केलेबल वेब एप्लिकेशन बनाने और नवीन समाधान देने के लिए जुनूनी।",
-      "ur": "جاوا، پی ایچ پی اور . کے ساتھ فل اسٹیک ڈیولپمنٹ میں مہارت رکھنے والے تجربہ کار آئی ٹی پیشہ ور۔ اسکیل ایبل ویب ایپلی کیشنز بنانے اور جدید حل فراہم کرنے کے شوقین۔",
-      "ar": "محترف تكنولوجيا معلومات متخصص في تطوير الويب الكامل باستخدام Java وPHP و.NET. شغوف ببناء تطبيقات ويب قابلة للتطوير وتقديم حلول مبتكرة."
+      "en": "I build the systems businesses run on — ERP, CRM and e-commerce platforms in Java, PHP, .NET and modern JavaScript. Over a decade of shipping work with teams in Mumbai, Dubai and Lusaka.",
+      "hi": "मैं वे सिस्टम बनाता हूँ जिन पर कारोबार चलते हैं — Java, PHP, .NET और आधुनिक JavaScript में ERP, CRM और ई-कॉमर्स प्लेटफ़ॉर्म। मुंबई, दुबई और लुसाका की टीमों के साथ एक दशक से अधिक का अनुभव।",
+      "ur": "میں وہ سسٹم بناتا ہوں جن پر کاروبار چلتے ہیں — Java، PHP، .NET اور جدید JavaScript میں ERP، CRM اور ای کامرس پلیٹ فارم۔ ممبئی، دبئی اور لوساکا کی ٹیموں کے ساتھ ایک دہائی سے زیادہ کا تجربہ۔",
+      "ar": "أبني الأنظمة التي تُدار عليها الأعمال — منصات ERP وCRM والتجارة الإلكترونية باستخدام Java وPHP و.NET وJavaScript الحديثة. أكثر من عقد من العمل مع فرق في مومباي ودبي ولوساكا."
     }
   },
   "social": {
@@ -569,35 +569,7 @@
       "role": "Project Manager",
       "company": "Itos Hardware",
       "content": "Amaanullah delivered exceptional work on our e-commerce platform. His attention to detail and problem-solving skills are outstanding. The project was completed on time and exceeded our expectations.",
-      "rating": 5,
-      "image": "/testimonials/sarah.jpg"
-    },
-    {
-      "id": 2,
-      "name": "Michael Chen",
-      "role": "CTO",
-      "company": "StartupXYZ",
-      "content": "Working with Amaanullah was a great experience. He built our mobile app from scratch using Flutter, and it performs beautifully on both iOS and Android. Highly recommended!",
-      "rating": 5,
-      "image": "/testimonials/michael.jpg"
-    },
-    {
-      "id": 3,
-      "name": "Priya Patel",
-      "role": "Founder",
-      "company": "Digital Dreams",
-      "content": "The portfolio website Amaanullah created for us is stunning. His design sense combined with technical expertise resulted in a website that truly represents our brand.",
-      "rating": 5,
-      "image": "/testimonials/priya.jpg"
-    },
-    {
-      "id": 4,
-      "name": "David Kumar",
-      "role": "Product Owner",
-      "company": "InnovateTech",
-      "content": "Amaanullah's full-stack development skills are top-notch. He handled both frontend and backend development seamlessly, delivering a robust and scalable solution.",
-      "rating": 5,
-      "image": "/testimonials/david.jpg"
+      "rating": 5
     }
   ]
 }

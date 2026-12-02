@@ -1,114 +1,178 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiExternalLink } from "react-icons/fi";
-import { FaCode, FaFilter } from "react-icons/fa";
-import { useState } from "react";
+import { FaCode, FaChevronDown } from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
-import { getProjects } from "../lib/data";
+import { useProjects } from "../lib/data";
+import SectionHeader from "../components/SectionHeader";
+
+const covers = [
+  "from-sky-500/90 via-cyan-400/80 to-blue-600/90",
+  "from-violet-500/90 via-purple-400/80 to-indigo-600/90",
+  "from-emerald-500/85 via-teal-400/80 to-cyan-600/90",
+  "from-amber-500/85 via-orange-400/80 to-rose-500/90",
+  "from-rose-500/85 via-pink-400/80 to-fuchsia-600/90",
+  "from-slate-500/85 via-slate-400/80 to-slate-700/90",
+];
 
 export default function Projects() {
   const { t } = useLanguage();
-  const [selectedProject, setSelectedProject] = useState<number | null>(null);
-  const [selectedTech, setSelectedTech] = useState<string | null>(null);
-  const projects = getProjects();
+  const projects = useProjects();
+  const [selectedTech, setSelectedTech] = useState("all");
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const reduceMotion = useReducedMotion();
 
-  // Extract all unique technologies
-  const allTechnologies = Array.from(
-    new Set(projects.flatMap((p) => p.technologies))
-  ).sort();
+  const technologies = useMemo(
+    () =>
+      Array.from(new Set(projects.flatMap((project) => project.technologies))).sort(
+        (a, b) => a.localeCompare(b),
+      ),
+    [projects],
+  );
 
-  // Filter projects by selected technology
-  const filteredProjects = selectedTech
-    ? projects.filter((p) => p.technologies.includes(selectedTech))
-    : projects;
+  const filtered = useMemo(
+    () =>
+      selectedTech === "all"
+        ? projects
+        : projects.filter((project) =>
+            project.technologies.includes(selectedTech),
+          ),
+    [projects, selectedTech],
+  );
 
   return (
-    <section id="projects" className="py-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white">
-            {t("projects.title")}{" "}
-            <span className="gradient-text">
-              {t("projects.titleHighlight")}
-            </span>
-          </h2>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
-            {t("projects.subtitle")}
-          </p>
+    <section id="projects" className="scroll-mt-24 py-20 sm:py-24">
+      <div className="shell">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeader
+            kicker={t("kicker.selectedWork")}
+            title={t("projects.title")}
+            highlight={t("projects.titleHighlight")}
+            subtitle={t("projects.subtitle")}
+          />
 
-          {/* Technology Filter */}
-          <div className="mb-12">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <FaFilter className="w-4 h-4 text-primary-500" />
-              <span className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                Filter by Technology
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2 justify-center">
-              <button
-                onClick={() => setSelectedTech(null)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  selectedTech === null
-                    ? "bg-primary-500 text-white shadow-md"
-                    : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
-                }`}
-              >
-                All
-              </button>
-              {allTechnologies.map((tech) => (
-                <button
-                  key={tech}
-                  onClick={() => setSelectedTech(tech === selectedTech ? null : tech)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    selectedTech === tech
-                      ? "bg-primary-500 text-white shadow-md"
-                      : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
-                  }`}
-                >
-                  {tech}
-                </button>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        <div className="space-y-8">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all overflow-hidden"
+          <div className="flex items-center gap-3">
+            <label
+              htmlFor="tech-filter"
+              className="text-sm font-medium text-ink-500 dark:text-ink-400"
             >
-              <div className="p-6 md:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold mb-2 dark:text-white">{project.title}</h3>
-                    <div className="flex flex-wrap gap-2 mb-2">
-                      <span className="px-3 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium">
-                        {project.platform}
-                      </span>
-                      <span className="px-3 py-1 bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full text-sm font-medium">
-                        {t("projects.teamOf")} {project.teamSize}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-2 mt-3">
+              {t("projects.filterBy")}
+            </label>
+            <select
+              id="tech-filter"
+              value={selectedTech}
+              onChange={(event) => {
+                setSelectedTech(event.target.value);
+                setOpenIndex(null);
+              }}
+              className="field w-auto min-w-36 py-2 text-sm"
+            >
+              <option value="all">{t("projects.all")}</option>
+              {technologies.map((tech) => (
+                <option key={tech} value={tech}>
+                  {tech}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mt-8 flex items-center justify-between border-t border-black/[0.06] pt-4 text-sm text-ink-500 dark:border-white/10 dark:text-ink-400">
+          <p>
+            {filtered.length} {t("projects.showing")}
+          </p>
+          {selectedTech !== "all" && (
+            <button
+              type="button"
+              onClick={() => setSelectedTech("all")}
+              className="text-xs font-medium text-primary-700 hover:underline dark:text-primary-300"
+            >
+              {t("projects.clear")}
+            </button>
+          )}
+        </div>
+
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {filtered.map((project, index) => {
+            const globalIndex = projects.indexOf(project);
+            const isOpen = openIndex === globalIndex;
+            return (
+              <motion.article
+                key={`${project.title}-${globalIndex}`}
+                layout={!reduceMotion}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45 }}
+                className="card group flex flex-col overflow-hidden"
+              >
+                <div
+                  className={`relative flex h-28 items-end justify-between bg-gradient-to-br p-5 text-white ${covers[globalIndex % covers.length]}`}
+                >
+                  <span
+                    aria-hidden
+                    className="absolute -end-6 -top-8 text-[7rem] font-bold leading-none text-white/10"
+                  >
+                    {String(globalIndex + 1).padStart(2, "0")}
+                  </span>
+                  <span className="relative rounded-full bg-black/20 px-2.5 py-1 text-xs font-semibold backdrop-blur">
+                    {project.platform}
+                  </span>
+                  <span className="relative text-xs font-medium text-white/80">
+                    {t("projects.teamOf")} {project.teamSize}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-lg font-semibold leading-snug">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
+                    {project.description}
+                  </p>
+
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 5).map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-md bg-ink-100 px-2 py-0.5 text-[0.7rem] font-medium text-ink-600 dark:bg-white/[0.06] dark:text-ink-300"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                    {project.technologies.length > 5 && (
+                      <li className="rounded-md bg-ink-100 px-2 py-0.5 text-[0.7rem] font-medium text-ink-600 dark:bg-white/[0.06] dark:text-ink-300">
+                        +{project.technologies.length - 5}
+                      </li>
+                    )}
+                  </ul>
+
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : globalIndex)}
+                      aria-expanded={isOpen}
+                      aria-controls={`project-${globalIndex}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 dark:text-primary-300"
+                    >
+                      {isOpen ? t("projects.hideDetails") : t("projects.viewDetails")}
+                      <FaChevronDown
+                        className={`h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                        aria-hidden
+                      />
+                    </button>
+
+                    <div className="flex items-center gap-2">
                       {project.demoUrl && (
                         <a
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg text-sm font-medium hover:shadow-md transition-all"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-ink-500 hover:text-primary-600 dark:text-ink-400 dark:hover:text-primary-300"
                         >
-                          <FiExternalLink className="w-3.5 h-3.5" />
+                          <FiExternalLink className="h-3.5 w-3.5" aria-hidden />
                           {t("projects.liveDemo")}
                         </a>
                       )}
@@ -117,85 +181,73 @@ export default function Projects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:shadow-md transition-all"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-ink-500 hover:text-primary-600 dark:text-ink-400 dark:hover:text-primary-300"
                         >
-                          <FaCode className="w-3.5 h-3.5" />
+                          <FaCode className="h-3.5 w-3.5" aria-hidden />
                           {t("projects.github")}
                         </a>
                       )}
                     </div>
                   </div>
-                  <button
-                    onClick={() =>
-                      setSelectedProject(
-                        selectedProject === index ? null : index,
-                      )
-                    }
-                    className="px-4 py-2 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-lg font-medium hover:shadow-lg transition-all flex items-center gap-2"
-                  >
-                    <FaCode className="w-4 h-4" />
-                    {selectedProject === index
-                      ? t("projects.hideDetails")
-                      : t("projects.viewDetails")}
-                  </button>
-                </div>
 
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  {project.description}
-                </p>
-
-                {selectedProject === index && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="border-t border-gray-200 dark:border-gray-700 pt-6 mt-6"
-                  >
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <h4 className="font-bold mb-3 text-primary-600 dark:text-primary-400">
-                          {t("projects.keyFeatures")}
-                        </h4>
-                        <ul className="space-y-2">
-                          {project.features.map((feature, i) => (
-                            <li
-                              key={i}
-                              className="flex items-start gap-2 text-gray-600 dark:text-gray-300"
-                            >
-                              <span className="text-primary-500 mt-1">▸</span>
-                              <span>{feature}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-3 text-primary-600 dark:text-primary-400">
-                          {t("projects.technologiesUsed")}
-                        </h4>
-                        <div className="flex flex-wrap gap-2 mb-6">
-                          {project.technologies.map((tech, i) => (
-                            <span
-                              key={i}
-                              className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-md text-sm"
-                            >
-                              {tech}
-                            </span>
-                          ))}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`project-${globalIndex}`}
+                        initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-5 space-y-4 border-t border-black/[0.06] pt-5 dark:border-white/10">
+                          <div>
+                            <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+                              {t("projects.keyFeatures")}
+                            </h4>
+                            <ul className="mt-2 space-y-1.5">
+                              {project.features.map((feature) => (
+                                <li
+                                  key={feature}
+                                  className="flex gap-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300"
+                                >
+                                  <span
+                                    aria-hidden
+                                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary-400"
+                                  />
+                                  {feature}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+                              {t("projects.myRole")}
+                            </h4>
+                            <p className="mt-1.5 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                              {project.role}
+                            </p>
+                          </div>
+                          <div>
+                            <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+                              {t("projects.technologiesUsed")}
+                            </h4>
+                            <ul className="mt-2 flex flex-wrap gap-1.5">
+                              {project.technologies.map((tech) => (
+                                <li key={tech} className="chip">
+                                  {tech}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         </div>
-                        <h4 className="font-bold mb-2 text-primary-600 dark:text-primary-400">
-                          {t("projects.myRole")}
-                        </h4>
-                        <p className="text-gray-600 dark:text-gray-300">
-                          {project.role}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </div>
-            </motion.div>
-          ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

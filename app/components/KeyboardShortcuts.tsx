@@ -1,100 +1,57 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect } from "react";
 
+type Shortcut = { keys: string; target: string; label: string };
+
+const shortcuts: Shortcut[] = [
+  { keys: "Alt+H", target: "home", label: "Home" },
+  { keys: "Alt+A", target: "about", label: "About" },
+  { keys: "Alt+J", target: "journey", label: "Journey" },
+  { keys: "Alt+P", target: "projects", label: "Projects" },
+  { keys: "Alt+S", target: "skills", label: "Skills" },
+  { keys: "Alt+C", target: "contact", label: "Contact" },
+];
+
+const isTypingTarget = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable ||
+    ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+
+/**
+ * Keyboard navigation uses Alt+key only, so single letters stay free for
+ * typing, find-in-page and screen-reader shortcuts.
+ */
 export default function KeyboardShortcuts() {
-  const handleKeyDown = useCallback((event: KeyboardEvent) => {
-    // Don't trigger shortcuts if user is typing in an input
-    if (
-      event.target instanceof HTMLInputElement ||
-      event.target instanceof HTMLTextAreaElement
-    ) {
-      return;
-    }
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!event.altKey || event.ctrlKey || event.metaKey) return;
+      if (isTypingTarget(event.target)) return;
 
-    // Handle keyboard shortcuts
-    switch (event.key.toLowerCase()) {
-      case "h":
-        if (!event.ctrlKey && !event.metaKey && !event.altKey) {
-          event.preventDefault();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        break;
+      const key = event.key.toLowerCase();
 
-      case "j":
-        if (!event.ctrlKey && !event.metaKey && !event.altKey) {
-          event.preventDefault();
-          document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" });
-        }
-        break;
+      if (key === "d") {
+        event.preventDefault();
+        (
+          document.querySelector('[aria-label*="theme"]') as HTMLElement | null
+        )?.click();
+        return;
+      }
 
-      case "p":
-        if (!event.ctrlKey && !event.metaKey && !event.altKey) {
-          event.preventDefault();
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-        }
-        break;
+      const shortcut = shortcuts.find(
+        (item) => item.keys.toLowerCase() === `alt+${key}`,
+      );
+      if (shortcut) {
+        event.preventDefault();
+        document
+          .getElementById(shortcut.target)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
 
-      case "s":
-        if (!event.ctrlKey && !event.metaKey && !event.altKey) {
-          event.preventDefault();
-          document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
-        }
-        break;
-
-      case "c":
-        if (!event.ctrlKey && !event.metaKey && !event.altKey) {
-          event.preventDefault();
-          document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-        }
-        break;
-
-      case "t":
-        if (event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
-          event.preventDefault();
-          document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" });
-        }
-        break;
-
-      case "d":
-        if (event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
-          event.preventDefault();
-          const themeToggle = document.querySelector('[aria-label="Toggle theme"]') as HTMLElement;
-          themeToggle?.click();
-        }
-        break;
-
-      case "l":
-        if (event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
-          event.preventDefault();
-          const langToggle = document.querySelector('[aria-label="Toggle language"]') as HTMLElement;
-          langToggle?.click();
-        }
-        break;
-
-      case "?":
-        if (event.shiftKey) {
-          event.preventDefault();
-          // Toggle help modal - could be implemented
-          console.log("Keyboard shortcuts help: H-Home, J-Journey, P-Projects, S-Skills, C-Contact, T-Tools, Shift+D-Dark Mode, Shift+L-Language");
-        }
-        break;
-
-      case "escape":
-        // Close any open modals or dialogs
-        const closeButtons = document.querySelectorAll('[data-close]');
-        closeButtons.forEach((btn) => (btn as HTMLElement).click());
-        break;
-
-      default:
-        break;
-    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  useEffect(() => {
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleKeyDown]);
-
-  return null; // This component doesn't render anything
+  return null;
 }
