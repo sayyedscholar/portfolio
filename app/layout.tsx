@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import ReadingProgressBar from "./components/ReadingProgressBar";
 import KeyboardShortcuts from "./components/KeyboardShortcuts";
+import SkipLink from "./components/SkipLink";
 import { experience, site } from "./site";
 
 const inter = Inter({
@@ -140,7 +141,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={inter.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         {/* Applies the saved theme before React hydrates to avoid a flash. */}
         <script
@@ -156,14 +162,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-svh antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-        >
-          Skip to content
-        </a>
         <ThemeProvider>
           <LanguageProvider>
+            <SkipLink />
             <ReadingProgressBar />
             <Header />
             <main id="main" className="relative">

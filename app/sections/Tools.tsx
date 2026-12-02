@@ -25,26 +25,36 @@ const Calculator = dynamic(() => import("../components/Calculator"), {
 });
 
 const tools = [
-  { id: "tictactoe", name: "Tic-Tac-Toe", icon: MdGamepad, component: TicTacToe },
+  {
+    id: "tictactoe",
+    nameKey: "tools.names.tictactoe",
+    icon: MdGamepad,
+    component: TicTacToe,
+  },
   {
     id: "password",
-    name: "Password generator",
+    nameKey: "tools.names.password",
     icon: FaWrench,
     component: PasswordGenerator,
   },
   {
     id: "colorpicker",
-    name: "Colour converter",
+    nameKey: "tools.names.colour",
     icon: MdPalette,
     component: ColorPicker,
   },
   {
     id: "quotes",
-    name: "Quote generator",
+    nameKey: "tools.names.quotes",
     icon: MdFormatQuote,
     component: QuoteGenerator,
   },
-  { id: "calculator", name: "Calculator", icon: MdCalculate, component: Calculator },
+  {
+    id: "calculator",
+    nameKey: "tools.names.calculator",
+    icon: MdCalculate,
+    component: Calculator,
+  },
 ] as const;
 
 export default function Tools() {
@@ -68,7 +78,7 @@ export default function Tools() {
         <div className="mt-10 grid gap-6 lg:grid-cols-[15rem_1fr]">
           <div
             role="tablist"
-            aria-label="Tools"
+            aria-label={t("tools.tablist")}
             aria-orientation="vertical"
             className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
           >
@@ -89,7 +99,7 @@ export default function Tools() {
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden />
-                  {tool.name}
+                  {t(tool.nameKey)}
                 </button>
               );
             })}
@@ -98,7 +108,11 @@ export default function Tools() {
           <div
             role="tabpanel"
             className="card min-h-[22rem] p-5 sm:p-6"
-            aria-label={tools.find((tool) => tool.id === activeTool)?.name}
+            aria-label={
+              tools.find((tool) => tool.id === activeTool)
+                ? t(tools.find((tool) => tool.id === activeTool)!.nameKey)
+                : undefined
+            }
           >
             <ActiveComponent />
           </div>

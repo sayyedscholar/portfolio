@@ -119,8 +119,8 @@ export default function ResumePage() {
           </h2>
           <dl className="mt-3 space-y-2">
             {portfolioData.skills.categories.map((category) => (
-              <div key={category.category} className="text-sm">
-                <dt className="inline font-semibold">{category.category}: </dt>
+              <div key={category.category.en} className="text-sm">
+                <dt className="inline font-semibold">{category.category.en}: </dt>
                 <dd className="inline text-ink-600 dark:text-ink-300">
                   {category.skills.join(", ")}
                 </dd>

@@ -8,6 +8,7 @@ import {
   FaEnvelope,
 } from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
+import { useProfile } from "../lib/data";
 import { site } from "../site";
 
 const socials = [
@@ -19,8 +20,14 @@ const socials = [
 ];
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const profile = useProfile();
   const year = new Date().getFullYear();
+  const nameWords = profile.name.split(/\s+/).filter(Boolean);
+  const initials = (
+    (nameWords[0]?.charAt(0) ?? "") +
+    (nameWords.length > 1 ? nameWords[nameWords.length - 1].charAt(0) : "")
+  ).toUpperCase();
 
   const links = [
     { href: "#about", label: t("nav.about") },
@@ -37,9 +44,11 @@ export default function Footer() {
           <div>
             <a href="#home" className="flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 text-sm font-bold text-white">
-                AS
+                {initials.split("").join(language === "en" ? "" : " ")}
               </span>
-              <span className="font-semibold tracking-tight">{site.name}</span>
+              <span className="font-semibold tracking-tight">
+                {profile.name}
+              </span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-500 dark:text-ink-400">
               {t("footer.description")}
@@ -52,7 +61,7 @@ export default function Footer() {
             </a>
           </div>
 
-          <nav aria-label="Footer">
+          <nav aria-label={t("footer.navLabel")}>
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">
               {t("footer.quickLinks")}
             </h2>
@@ -90,16 +99,16 @@ export default function Footer() {
               ))}
             </div>
             <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">
-              {site.location}
+              {profile.location}
             </p>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-black/[0.06] pt-6 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:text-ink-400">
           <p>
-            © {year} {site.name}. {t("footer.copyright")}
+            © {year} {profile.name}. {t("footer.copyright")}
           </p>
-          <p>Built with Next.js, TypeScript and Tailwind CSS.</p>
+          <p>{t("footer.builtWith")}</p>
         </div>
       </div>
     </footer>

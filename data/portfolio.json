@@ -13,7 +13,12 @@
       "ar": "مطور Full Stack"
     },
     "email": "sayyedscholar@gmail.com",
-    "location": "Naigaon (W), Mumbai, India",
+    "location": {
+      "en": "Naigaon (W), Mumbai, India",
+      "hi": "नाइगांव (पश्चिम), मुंबई, भारत",
+      "ur": "نئی گاؤں (مغربی)، ممبئی، بھارت",
+      "ar": "نايغاون (غرب)، مومباي، الهند"
+    },
     "image": "/profile.jpg",
     "description": {
       "en": "I build the systems businesses run on — ERP, CRM and e-commerce platforms in Java, PHP, .NET and modern JavaScript. Over a decade of shipping work with teams in Mumbai, Dubai and Lusaka.",
@@ -97,10 +102,41 @@
     "journeyTitle": {
       "en": "My Journey",
       "hi": "मेरी यात्रा",
-      "ur": "میری journey",
+      "ur": "میرا سفر",
       "ar": "رحلتي"
     },
-    "coreQualities": ["Adaptable", "Collaborative", "Quick Learner", "Problem Solver", "Team Player"],
+    "coreQualities": [
+      {
+        "en": "Adaptable",
+        "hi": "अनुकूलनशील",
+        "ur": "مطابقت پذیر",
+        "ar": "قابل للتكيّف"
+      },
+      {
+        "en": "Collaborative",
+        "hi": "सहयोगी",
+        "ur": "باہمی تعاون",
+        "ar": "تعاوني"
+      },
+      {
+        "en": "Quick learner",
+        "hi": "त्वरित सीखने वाला",
+        "ur": "جلد سیکھنے والا",
+        "ar": "سريع التعلّم"
+      },
+      {
+        "en": "Problem solver",
+        "hi": "समस्या समाधानकर्ता",
+        "ur": "مسئلہ حل کرنے والا",
+        "ar": "حلّال للمشكلات"
+      },
+      {
+        "en": "Team player",
+        "hi": "टीम खिलाड़ी",
+        "ur": "ٹیم پلیئر",
+        "ar": "لاعب فريق"
+      }
+    ],
     "highlights": [
       { 
         "title": {
@@ -179,7 +215,7 @@
       {
         "en": "My core objective is to be committed to the success of any undertaking in an efficient and self-motivated manner, constantly improving through rigorous hard work and learning new skills.",
         "hi": "मेरा मुख्य उद्देश्य किसी भी कार्य की सफलता के प्रति प्रतिबद्ध रहना है एक कुशल और स्व-प्रेरित तरीके से, कड़ी मेहनत और नए कौशल सीखकर लगातार सुधार करना।",
-        "ur": "میرا بنیادی مقصد کسی بھی کام کی کامیابی کے لیے وابستہ رہنا ہے ایک مؤثر اور خود motivated طریقے سے، سخت محنت اور نئی مہارتیں سیکھ کر مسلسل بہتری لانا۔",
+        "ur": "میرا بنیادی مقصد کسی بھی کام کی کامیابی کے لیے وابستہ رہنا ہے ایک مؤثر اور خود محرک طریقے سے، سخت محنت اور نئی مہارتیں سیکھ کر مسلسل بہتری لانا۔",
         "ar": "هدفي الأساسي هو الالتزام بنجاح أي مشروع بطريقة فعالة ومتحفزة ذاتيًا، والتحسن المستمر من خلال العمل الجاد والتعلم المهارات الجديدة."
       }
     ]
@@ -401,41 +437,105 @@
   ],
   "skills": {
     "stats": [
-      { "value": "10+", "label": "Years Experience" },
-      { "value": "20+", "label": "Technologies" },
-      { "value": "5+", "label": "Major Projects" }
+      {
+        "value": "10+",
+        "label": {
+          "en": "Years experience",
+          "hi": "वर्षों का अनुभव",
+          "ur": "سال کا تجربہ",
+          "ar": "سنوات من الخبرة"
+        }
+      },
+      {
+        "value": "20+",
+        "label": {
+          "en": "Technologies",
+          "hi": "तकनीकें",
+          "ur": "ٹیکنالوجیز",
+          "ar": "تقنيات"
+        }
+      },
+      {
+        "value": "5+",
+        "label": {
+          "en": "Major projects",
+          "hi": "प्रमुख परियोजनाएँ",
+          "ur": "اہم منصوبے",
+          "ar": "مشاريع رئيسية"
+        }
+      }
     ],
     "categories": [
       {
-        "category": "Backend Development",
+        "category": {
+          "en": "Backend Development",
+          "hi": "बैकएंड विकास",
+          "ur": "بیک اینڈ ڈویلپمنٹ",
+          "ar": "تطوير الواجهة الخلفية"
+        },
         "skills": ["Java (J2SE, J2EE)", "PHP", "C#.NET", "JSP & Servlets", "RESTful APIs", "Node.js"]
       },
       {
-        "category": "Frontend Development",
+        "category": {
+          "en": "Frontend Development",
+          "hi": "फ्रंटएंड विकास",
+          "ur": "فرنٹ اینڈ ڈویلپمنٹ",
+          "ar": "تطوير الواجهة الأمامية"
+        },
         "skills": ["JavaScript", "HTML5", "CSS3", "jQuery", "AJAX", "Bootstrap", "React", "Next.js", "Tailwind CSS"]
       },
       {
-        "category": "Database & Data",
+        "category": {
+          "en": "Database & Data",
+          "hi": "डेटाबेस और डेटा",
+          "ur": "ڈیٹا بیس اور ڈیٹا",
+          "ar": "قواعد البيانات والبيانات"
+        },
         "skills": ["MySQL", "MS SQL Server", "Oracle", "SQLite", "MS Access", "Database Design", "Query Optimization"]
       },
       {
-        "category": "AI & Machine Learning",
+        "category": {
+          "en": "AI & Machine Learning",
+          "hi": "AI और मशीन लर्निंग",
+          "ur": "AI اور مشین لرننگ",
+          "ar": "الذكاء الاصطناعي وتعلّم الآلة"
+        },
         "skills": ["Claude (Anthropic)", "ChatGPT (OpenAI)", "AI-Assisted Development", "Prompt Engineering", "LLM Integration"]
       },
       {
-        "category": "Frameworks & CMS",
+        "category": {
+          "en": "Frameworks & CMS",
+          "hi": "फ्रेमवर्क और CMS",
+          "ur": "فریم ورکس اور CMS",
+          "ar": "أطر العمل وأنظمة إدارة المحتوى"
+        },
         "skills": ["Magento", "WordPress", "WPF", "Crystal Reports", "JSON/XML"]
       },
       {
-        "category": "Development Tools & IDEs",
+        "category": {
+          "en": "Development Tools & IDEs",
+          "hi": "विकास उपकरण और IDE",
+          "ur": "ڈویلپمنٹ ٹولز اور IDE",
+          "ar": "أدوات التطوير وبيئات التطوير"
+        },
         "skills": ["VS Code", "Visual Studio", "Windsurf", "Zed", "Eclipse", "NetBeans", "GitHub", "Git"]
       },
       {
-        "category": "DevOps & Deployment",
+        "category": {
+          "en": "DevOps & Deployment",
+          "hi": "DevOps और डिप्लॉयमेंट",
+          "ur": "DevOps اور ڈیپلائمنٹ",
+          "ar": "DevOps والنشر"
+        },
         "skills": ["Apache Tomcat", "LAMP Stack", "XAMPP", "Linux (CentOS, Ubuntu)", "Windows Server", "Docker", "CI/CD"]
       },
       {
-        "category": "Software Methodologies",
+        "category": {
+          "en": "Software Methodologies",
+          "hi": "सॉफ़्टवेयर कार्यप्रणालियाँ",
+          "ur": "سافٹ ویئر طریقہ کار",
+          "ar": "منهجيات تطوير البرمجيات"
+        },
         "skills": ["Agile/Scrum", "Waterfall", "Test Driven Development", "Version Control"]
       }
     ]
@@ -443,132 +543,482 @@
   "projects": [
     {
       "title": "Afri Investment",
-      "platform": "PHP & Flutter Platform",
+      "platform": {
+        "en": "PHP & Flutter Platform",
+        "hi": "PHP और Flutter प्लेटफ़ॉर्म",
+        "ur": "PHP اور Flutter پلیٹ فارم",
+        "ar": "منصة PHP وFlutter"
+      },
       "teamSize": 2,
-      "description": "Senior Software Developer leading development of comprehensive business management system including eCommerce platform and ZRA (Zambia Revenue Authority) API integration. Developed eStore eCommerce site independently and initiated Flutter-based ERP system with API architecture.",
+      "description": {
+        "en": "Senior Software Developer leading development of comprehensive business management system including eCommerce platform and ZRA (Zambia Revenue Authority) API integration. Developed eStore eCommerce site independently and initiated Flutter-based ERP system with API architecture.",
+        "hi": "वरिष्ठ सॉफ़्टवेयर डेवलपर के रूप में ई-कॉमर्स प्लेटफ़ॉर्म और ZRA (ज़ाम्बिया राजस्व प्राधिकरण) API एकीकरण सहित एक व्यापक बिज़नेस मैनेजमेंट सिस्टम के विकास का नेतृत्व किया। eStore ई-कॉमर्स साइट को स्वतंत्र रूप से विकसित किया और API आर्किटेक्चर के साथ Flutter-आधारित ERP सिस्टम की शुरुआत की।",
+        "ur": "بطور سینئر سافٹ ویئر ڈویلپر ای کامرس پلیٹ فارم اور ZRA (زیمبیا ریونیو اتھارٹی) API انٹیگریشن سمیت ایک جامع بزنس مینجمنٹ سسٹم کی تیاری کی قیادت کی۔ eStore ای کامرس سائٹ خود مختار طور پر تیار کی اور API آرکیٹیکچر کے ساتھ Flutter پر مبنی ERP سسٹم کا آغاز کیا۔",
+        "ar": "بصفة مطوّر برمجيات أول، قدتُ تطوير نظام شامل لإدارة الأعمال يشمل منصة تجارة إلكترونية ودمج واجهة ZRA (هيئة الإيرادات الزامبية). طوّرت موقع eStore للتجارة الإلكترونية بشكل مستقل وأطلقت نظام ERP مبنيًا على Flutter بمعمارية API."
+      },
       "demoUrl": null,
       "githubUrl": null,
       "features": [
-        "eStore eCommerce Platform (Solo Development)",
-        "ZRA API Integration & Implementation",
-        "Flutter ERP System (API-Based)",
-        "Real-time Business Analytics",
-        "Inventory Management System",
-        "Sales & Purchase Management",
-        "Customer Relationship Management",
-        "Financial Reporting & Integration",
-        "Multi-platform Support (Web & Mobile)",
-        "RESTful API Architecture"
+        {
+          "en": "eStore eCommerce Platform (Solo Development)",
+          "hi": "eStore ई-कॉमर्स प्लेटफ़ॉर्म (एकल विकास)",
+          "ur": "eStore ای کامرس پلیٹ فارم (تنہا ڈویلپمنٹ)",
+          "ar": "منصة eStore للتجارة الإلكترونية (تطوير فردي)"
+        },
+        {
+          "en": "ZRA API Integration & Implementation",
+          "hi": "ZRA API एकीकरण और कार्यान्वयन",
+          "ur": "ZRA API انٹیگریشن اور نفاذ",
+          "ar": "دمج وتنفيذ ZRA API"
+        },
+        {
+          "en": "Flutter ERP System (API-Based)",
+          "hi": "Flutter ERP सिस्टम (API-आधारित)",
+          "ur": "Flutter ERP سسٹم (API پر مبنی)",
+          "ar": "نظام Flutter ERP (قائم على API)"
+        },
+        {
+          "en": "Real-time Business Analytics",
+          "hi": "रियल-टाइम बिज़नेस एनालिटिक्स",
+          "ur": "ریئل ٹائم بزنس اینالیٹکس",
+          "ar": "تحليلات أعمال فورية"
+        },
+        {
+          "en": "Inventory Management System",
+          "hi": "इन्वेंटरी प्रबंधन प्रणाली",
+          "ur": "انوینٹری مینجمنٹ سسٹم",
+          "ar": "نظام إدارة المخزون"
+        },
+        {
+          "en": "Sales & Purchase Management",
+          "hi": "बिक्री और खरीद प्रबंधन",
+          "ur": "فروخت اور خریداری کا انتظام",
+          "ar": "إدارة المبيعات والمشتريات"
+        },
+        {
+          "en": "Customer Relationship Management",
+          "hi": "ग्राहक संबंध प्रबंधन",
+          "ur": "کسٹمر ریلیشن شپ مینجمنٹ",
+          "ar": "إدارة علاقات العملاء"
+        },
+        {
+          "en": "Financial Reporting & Integration",
+          "hi": "वित्तीय रिपोर्टिंग और एकीकरण",
+          "ur": "مالیاتی رپورٹنگ اور انٹیگریشن",
+          "ar": "التقارير المالية والتكامل"
+        },
+        {
+          "en": "Multi-platform Support (Web & Mobile)",
+          "hi": "मल्टी-प्लेटफ़ॉर्म सपोर्ट (वेब और मोबाइल)",
+          "ur": "ملٹی پلیٹ فارم سپورٹ (ویب اور موبائل)",
+          "ar": "دعم متعدد المنصات (ويب وجوال)"
+        },
+        {
+          "en": "RESTful API Architecture",
+          "hi": "RESTful API आर्किटेक्चर",
+          "ur": "RESTful API آرکیٹیکچر",
+          "ar": "معمارية RESTful API"
+        }
       ],
       "technologies": ["PHP", "MySQL", "Flutter", "Dart", "REST API", "JSON", "ZRA API", "JavaScript", "HTML5", "CSS3", "Bootstrap"],
-      "role": "Senior Software Developer - Sole eCommerce Development, ZRA API Integration, Flutter ERP Initiation (Team of 2)"
+      "role": {
+        "en": "Senior Software Developer - Sole eCommerce Development, ZRA API Integration, Flutter ERP Initiation (Team of 2)",
+        "hi": "वरिष्ठ सॉफ़्टवेयर डेवलपर - एकमात्र ई-कॉमर्स विकास, ZRA API एकीकरण, Flutter ERP की शुरुआत (2 की टीम)",
+        "ur": "سینئر سافٹ ویئر ڈویلپر - واحد ای کامرس ڈویلپمنٹ، ZRA API انٹیگریشن، Flutter ERP کا آغاز (2 افراد کی ٹیم)",
+        "ar": "مطوّر برمجيات أول - تطوير التجارة الإلكترونية منفردًا، دمج ZRA API، إطلاق Flutter ERP (فريق من شخصين)"
+      }
     },
     {
       "title": "Fahinds ERP & CRM Solution",
-      "platform": "PHP Platform",
+      "platform": {
+        "en": "PHP Platform",
+        "hi": "PHP प्लेटफ़ॉर्म",
+        "ur": "PHP پلیٹ فارم",
+        "ar": "منصة PHP"
+      },
       "teamSize": 6,
-      "description": "Comprehensive enterprise resource planning and customer relationship management system built with PHP, MySQL, and modern web technologies. Handles complete business operations from lead management to payroll processing.",
+      "description": {
+        "en": "Comprehensive enterprise resource planning and customer relationship management system built with PHP, MySQL, and modern web technologies. Handles complete business operations from lead management to payroll processing.",
+        "hi": "PHP, MySQL और आधुनिक वेब तकनीकों से बना व्यापक एंटरप्राइज़ रिसोर्स प्लानिंग और ग्राहक संबंध प्रबंधन सिस्टम। लीड प्रबंधन से लेकर पेरोल प्रोसेसिंग तक संपूर्ण बिज़नेस संचालन संभालता है।",
+        "ur": "PHP، MySQL اور جدید ویب ٹیکنالوجیز سے تیار کردہ جامع انٹرپرائز ریسورس پلاننگ اور کسٹمر ریلیشن شپ مینجمنٹ سسٹم۔ لیڈ مینجمنٹ سے لے کر پے رول پروسیسنگ تک تمام بزنس آپریشنز سنبھالتا ہے۔",
+        "ar": "نظام شامل لتخطيط موارد المؤسسات وإدارة علاقات العملاء مبني على PHP وMySQL وتقنيات ويب حديثة. يدير عمليات الأعمال الكاملة من إدارة العملاء المحتملين إلى معالجة الرواتب."
+      },
       "demoUrl": "https://fahinds.com",
       "githubUrl": null,
       "features": [
-        "Dashboard & Analytics",
-        "Accounts & Payroll Management",
-        "Lead & Customer Management",
-        "Sales & Purchase Management",
-        "Inventory & Document Management",
-        "Wages Protection System",
-        "Website Content Management",
-        "Service Report & AMC Management",
-        "Label & Cheque Printing Systems",
-        "Retail & Pharma POS Services",
-        "Student Management",
-        "Employee Attendance Management"
+        {
+          "en": "Dashboard & Analytics",
+          "hi": "डैशबोर्ड और एनालिटिक्स",
+          "ur": "ڈیش بورڈ اور اینالیٹکس",
+          "ar": "لوحة التحكم والتحليلات"
+        },
+        {
+          "en": "Accounts & Payroll Management",
+          "hi": "लेखा और पेरोल प्रबंधन",
+          "ur": "اکاؤنٹس اور پے رول مینجمنٹ",
+          "ar": "إدارة الحسابات والرواتب"
+        },
+        {
+          "en": "Lead & Customer Management",
+          "hi": "लीड और ग्राहक प्रबंधन",
+          "ur": "لیڈ اور کسٹمر مینجمنٹ",
+          "ar": "إدارة العملاء المحتملين والعملاء"
+        },
+        {
+          "en": "Sales & Purchase Management",
+          "hi": "बिक्री और खरीद प्रबंधन",
+          "ur": "فروخت اور خریداری کا انتظام",
+          "ar": "إدارة المبيعات والمشتريات"
+        },
+        {
+          "en": "Inventory & Document Management",
+          "hi": "इन्वेंटरी और दस्तावेज़ प्रबंधन",
+          "ur": "انوینٹری اور دستاویزات کا انتظام",
+          "ar": "إدارة المخزون والمستندات"
+        },
+        {
+          "en": "Wages Protection System",
+          "hi": "मज़दूरी सुरक्षा प्रणाली",
+          "ur": "اجرت تحفظ نظام",
+          "ar": "نظام حماية الأجور"
+        },
+        {
+          "en": "Website Content Management",
+          "hi": "वेबसाइट सामग्री प्रबंधन",
+          "ur": "ویب سائٹ کنٹینٹ مینجمنٹ",
+          "ar": "إدارة محتوى الموقع"
+        },
+        {
+          "en": "Service Report & AMC Management",
+          "hi": "सेवा रिपोर्ट और AMC प्रबंधन",
+          "ur": "سروس رپورٹ اور AMC مینجمنٹ",
+          "ar": "تقارير الخدمة وإدارة AMC"
+        },
+        {
+          "en": "Label & Cheque Printing Systems",
+          "hi": "लेबल और चेक प्रिंटिंग सिस्टम",
+          "ur": "لیبل اور چیک پرنٹنگ سسٹم",
+          "ar": "أنظمة طباعة الملصقات والشيكات"
+        },
+        {
+          "en": "Retail & Pharma POS Services",
+          "hi": "रिटेल और फार्मा POS सेवाएँ",
+          "ur": "ریٹیل اور فارما POS خدمات",
+          "ar": "خدمات نقاط البيع للتجزئة والصيدلة"
+        },
+        {
+          "en": "Student Management",
+          "hi": "छात्र प्रबंधन",
+          "ur": "طلبہ کا انتظام",
+          "ar": "إدارة الطلاب"
+        },
+        {
+          "en": "Employee Attendance Management",
+          "hi": "कर्मचारी उपस्थिति प्रबंधन",
+          "ur": "ملازمین کی حاضری کا انتظام",
+          "ar": "إدارة حضور الموظفين"
+        }
       ],
       "technologies": ["PHP 5.6", "MySQL", "JSON", "AJAX", "jQuery", "Bootstrap 3", "JavaScript", "HTML5", "CSS3"],
-      "role": "Software Developer - Requirement Gathering, Designing, and Coding"
+      "role": {
+        "en": "Software Developer - Requirement Gathering, Designing, and Coding",
+        "hi": "सॉफ़्टवेयर डेवलपर - आवश्यकता संग्रह, डिज़ाइन और कोडिंग",
+        "ur": "سافٹ ویئر ڈویلپر - تقاضوں کی جمع آوری، ڈیزائننگ اور کوڈنگ",
+        "ar": "مطوّر برمجيات - جمع المتطلبات والتصميم والبرمجة"
+      }
     },
     {
       "title": "Fahinds ERP & CRM Solution",
-      "platform": "Java Platform",
+      "platform": {
+        "en": "Java Platform",
+        "hi": "Java प्लेटफ़ॉर्म",
+        "ur": "Java پلیٹ فارم",
+        "ar": "منصة Java"
+      },
       "teamSize": 5,
-      "description": "Java-based enterprise solution for business management using JSP, Servlets, and MySQL. Features robust architecture with comprehensive reporting and document management capabilities.",
+      "description": {
+        "en": "Java-based enterprise solution for business management using JSP, Servlets, and MySQL. Features robust architecture with comprehensive reporting and document management capabilities.",
+        "hi": "JSP, Servlets और MySQL का उपयोग करते हुए बिज़नेस प्रबंधन के लिए Java-आधारित एंटरप्राइज़ समाधान। व्यापक रिपोर्टिंग और दस्तावेज़ प्रबंधन क्षमताओं के साथ मज़बूत आर्किटेक्चर।",
+        "ur": "JSP، Servlets اور MySQL استعمال کرتے ہوئے بزنس مینجمنٹ کے لیے Java پر مبنی انٹرپرائز حل۔ جامع رپورٹنگ اور دستاویزات کے انتظام کی صلاحیتوں کے ساتھ مضبوط آرکیٹیکچر۔",
+        "ar": "حل مؤسسي قائم على Java لإدارة الأعمال باستخدام JSP وServlets وMySQL. يتميز بمعمارية قوية مع قدرات شاملة للتقارير وإدارة المستندات."
+      },
       "demoUrl": "https://fahinds.net",
       "githubUrl": null,
       "features": [
-        "Accounts Management",
-        "Payroll Management",
-        "Lead Management",
-        "Sales & Purchases",
-        "Document Management",
-        "Website Content Management",
-        "Inventory Control",
-        "Comprehensive Reports",
-        "Service Report & AMC Management"
+        {
+          "en": "Accounts Management",
+          "hi": "लेखा प्रबंधन",
+          "ur": "اکاؤنٹس مینجمنٹ",
+          "ar": "إدارة الحسابات"
+        },
+        {
+          "en": "Payroll Management",
+          "hi": "पेरोल प्रबंधन",
+          "ur": "پے رول مینجمنٹ",
+          "ar": "إدارة الرواتب"
+        },
+        {
+          "en": "Lead Management",
+          "hi": "लीड प्रबंधन",
+          "ur": "لیڈ مینجمنٹ",
+          "ar": "إدارة العملاء المحتملين"
+        },
+        {
+          "en": "Sales & Purchases",
+          "hi": "बिक्री और खरीद",
+          "ur": "فروخت اور خریداری",
+          "ar": "المبيعات والمشتريات"
+        },
+        {
+          "en": "Document Management",
+          "hi": "दस्तावेज़ प्रबंधन",
+          "ur": "دستاویزات کا انتظام",
+          "ar": "إدارة المستندات"
+        },
+        {
+          "en": "Website Content Management",
+          "hi": "वेबसाइट सामग्री प्रबंधन",
+          "ur": "ویب سائٹ کنٹینٹ مینجمنٹ",
+          "ar": "إدارة محتوى الموقع"
+        },
+        {
+          "en": "Inventory Control",
+          "hi": "इन्वेंटरी नियंत्रण",
+          "ur": "انوینٹری کنٹرول",
+          "ar": "التحكم في المخزون"
+        },
+        {
+          "en": "Comprehensive Reports",
+          "hi": "व्यापक रिपोर्ट",
+          "ur": "جامع رپورٹس",
+          "ar": "تقارير شاملة"
+        },
+        {
+          "en": "Service Report & AMC Management",
+          "hi": "सेवा रिपोर्ट और AMC प्रबंधन",
+          "ur": "سروس رپورٹ اور AMC مینجمنٹ",
+          "ar": "تقارير الخدمة وإدارة AMC"
+        }
       ],
       "technologies": ["JSP", "Servlet", "HTML5", "MySQL 5.5", "JSON", "AJAX", "jQuery", "JavaScript", "CSS3", "Bootstrap"],
-      "role": "Software Developer - Full project lifecycle"
+      "role": {
+        "en": "Software Developer - Full project lifecycle",
+        "hi": "सॉफ़्टवेयर डेवलपर - संपूर्ण परियोजना जीवनचक्र",
+        "ur": "سافٹ ویئر ڈویلپر - مکمل پروجیکٹ لائف سائیکل",
+        "ar": "مطوّر برمجيات - دورة حياة المشروع الكاملة"
+      }
     },
     {
       "title": "Fahinds Car Mall Management",
-      "platform": ".NET Platform (Desktop)",
+      "platform": {
+        "en": ".NET Platform (Desktop)",
+        "hi": ".NET प्लेटफ़ॉर्म (डेस्कटॉप)",
+        "ur": ".NET پلیٹ فارم (ڈیسک ٹاپ)",
+        "ar": "منصة .NET (سطح المكتب)"
+      },
       "teamSize": 3,
-      "description": "Desktop application with cloud support for car dealership management built with C# and WPF. Features automatic cloud synchronization, comprehensive reporting with Crystal Reports, and multi-database support.",
+      "description": {
+        "en": "Desktop application with cloud support for car dealership management built with C# and WPF. Features automatic cloud synchronization, comprehensive reporting with Crystal Reports, and multi-database support.",
+        "hi": "C# और WPF से बना कार डीलरशिप प्रबंधन के लिए क्लाउड सपोर्ट वाला डेस्कटॉप एप्लिकेशन। स्वचालित क्लाउड सिंक्रोनाइज़ेशन, Crystal Reports के साथ व्यापक रिपोर्टिंग और मल्टी-डेटाबेस सपोर्ट।",
+        "ur": "C# اور WPF سے تیار کردہ کار ڈیلرشپ مینجمنٹ کے لیے کلاؤڈ سپورٹ والی ڈیسک ٹاپ ایپلیکیشن۔ خودکار کلاؤڈ سنکرونائزیشن، Crystal Reports کے ساتھ جامع رپورٹنگ اور ملٹی ڈیٹا بیس سپورٹ۔",
+        "ar": "تطبيق سطح مكتب بدعم سحابي لإدارة وكالات السيارات مبني على C# وWPF. يتميز بمزامنة سحابية تلقائية وتقارير شاملة عبر Crystal Reports ودعم قواعد بيانات متعددة."
+      },
       "demoUrl": null,
       "githubUrl": null,
       "features": [
-        "Customer Management",
-        "Old Car Sales Records",
-        "New Car Sales Record",
-        "Car Service History",
-        "Car AMC Management",
-        "Car Insurance Management",
-        "Comprehensive Reports",
-        "Automatic Cloud Synchronization"
+        {
+          "en": "Customer Management",
+          "hi": "ग्राहक प्रबंधन",
+          "ur": "کسٹمر مینجمنٹ",
+          "ar": "إدارة العملاء"
+        },
+        {
+          "en": "Old Car Sales Records",
+          "hi": "पुरानी कार बिक्री रिकॉर्ड",
+          "ur": "پرانی کار فروخت کے ریکارڈ",
+          "ar": "سجلات مبيعات السيارات المستعملة"
+        },
+        {
+          "en": "New Car Sales Record",
+          "hi": "नई कार बिक्री रिकॉर्ड",
+          "ur": "نئی کار فروخت کا ریکارڈ",
+          "ar": "سجل مبيعات السيارات الجديدة"
+        },
+        {
+          "en": "Car Service History",
+          "hi": "कार सर्विस इतिहास",
+          "ur": "کار سروس کی تاریخ",
+          "ar": "سجل خدمة السيارة"
+        },
+        {
+          "en": "Car AMC Management",
+          "hi": "कार AMC प्रबंधन",
+          "ur": "کار AMC مینجمنٹ",
+          "ar": "إدارة AMC للسيارات"
+        },
+        {
+          "en": "Car Insurance Management",
+          "hi": "कार बीमा प्रबंधन",
+          "ur": "کار انشورنس مینجمنٹ",
+          "ar": "إدارة تأمين السيارات"
+        },
+        {
+          "en": "Comprehensive Reports",
+          "hi": "व्यापक रिपोर्ट",
+          "ur": "جامع رپورٹس",
+          "ar": "تقارير شاملة"
+        },
+        {
+          "en": "Automatic Cloud Synchronization",
+          "hi": "स्वचालित क्लाउड सिंक्रोनाइज़ेशन",
+          "ur": "خودکار کلاؤڈ سنکرونائزیشن",
+          "ar": "مزامنة سحابية تلقائية"
+        }
       ],
       "technologies": ["C#", "WPF", "MS ACCESS 2010", "SQLite", "Crystal Reports"],
-      "role": "Software Developer - Team Management, Module Integration, Deployment & Maintenance"
+      "role": {
+        "en": "Software Developer - Team Management, Module Integration, Deployment & Maintenance",
+        "hi": "सॉफ़्टवेयर डेवलपर - टीम प्रबंधन, मॉड्यूल एकीकरण, डिप्लॉयमेंट और रखरखाव",
+        "ur": "سافٹ ویئر ڈویلپر - ٹیم مینجمنٹ، ماڈیول انٹیگریشن، ڈیپلائمنٹ اور دیکھ بھال",
+        "ar": "مطوّر برمجيات - إدارة الفريق ودمج الوحدات والنشر والصيانة"
+      }
     },
     {
-      "title": "Bansuri Utsav Online Ticketing System",
-      "platform": "PHP Platform",
+      "title": {
+        "en": "Bansuri Utsav Online Ticketing System",
+        "hi": "Bansuri Utsav ऑनलाइन टिकटिंग सिस्टम",
+        "ur": "Bansuri Utsav آن لائن ٹکٹنگ سسٹم",
+        "ar": "نظام حجز التذاكر الإلكتروني لـ Bansuri Utsav"
+      },
+      "platform": {
+        "en": "PHP Platform",
+        "hi": "PHP प्लेटफ़ॉर्म",
+        "ur": "PHP پلیٹ فارم",
+        "ar": "منصة PHP"
+      },
       "teamSize": 3,
-      "description": "Online ticket booking platform for resellers with real-time quota management and automated accounting. Built with PHP, MySQL, and Bootstrap for responsive design.",
+      "description": {
+        "en": "Online ticket booking platform for resellers with real-time quota management and automated accounting. Built with PHP, MySQL, and Bootstrap for responsive design.",
+        "hi": "रीसेलर्स के लिए रियल-टाइम कोटा प्रबंधन और स्वचालित लेखांकन के साथ ऑनलाइन टिकट बुकिंग प्लेटफ़ॉर्म। रिस्पॉन्सिव डिज़ाइन के लिए PHP, MySQL और Bootstrap से बनाया गया।",
+        "ur": "ری سیلرز کے لیے ریئل ٹائم کوٹہ مینجمنٹ اور خودکار اکاؤنٹنگ کے ساتھ آن لائن ٹکٹ بکنگ پلیٹ فارم۔ ریسپانسیو ڈیزائن کے لیے PHP، MySQL اور Bootstrap سے تیار کیا گیا۔",
+        "ar": "منصة حجز تذاكر إلكترونية للموزّعين مع إدارة حصص فورية ومحاسبة آلية. مبنية على PHP وMySQL وBootstrap لتصميم متجاوب."
+      },
       "demoUrl": null,
       "githubUrl": null,
       "features": [
-        "Online Ticket Booking",
-        "Reseller Dashboard",
-        "Reseller Ticket Quota Management",
-        "Reseller Accounts Management",
-        "Detailed Reports"
+        {
+          "en": "Online Ticket Booking",
+          "hi": "ऑनलाइन टिकट बुकिंग",
+          "ur": "آن لائن ٹکٹ بکنگ",
+          "ar": "حجز التذاكر إلكترونيًا"
+        },
+        {
+          "en": "Reseller Dashboard",
+          "hi": "रीसेलर डैशबोर्ड",
+          "ur": "ری سیلر ڈیش بورڈ",
+          "ar": "لوحة تحكم الموزّع"
+        },
+        {
+          "en": "Reseller Ticket Quota Management",
+          "hi": "रीसेलर टिकट कोटा प्रबंधन",
+          "ur": "ری سیلر ٹکٹ کوٹہ مینجمنٹ",
+          "ar": "إدارة حصص تذاكر الموزّعين"
+        },
+        {
+          "en": "Reseller Accounts Management",
+          "hi": "रीसेलर लेखा प्रबंधन",
+          "ur": "ری سیلر اکاؤنٹس مینجمنٹ",
+          "ar": "إدارة حسابات الموزّعين"
+        },
+        {
+          "en": "Detailed Reports",
+          "hi": "विस्तृत रिपोर्ट",
+          "ur": "تفصیلی رپورٹس",
+          "ar": "تقارير مفصلة"
+        }
       ],
       "technologies": ["PHP 5.6", "MySQL", "JSON", "AJAX", "jQuery", "Bootstrap 3", "JavaScript", "HTML5", "CSS3"],
-      "role": "Software Developer - Requirement Gathering, Designing, and Coding"
+      "role": {
+        "en": "Software Developer - Requirement Gathering, Designing, and Coding",
+        "hi": "सॉफ़्टवेयर डेवलपर - आवश्यकता संग्रह, डिज़ाइन और कोडिंग",
+        "ur": "سافٹ ویئر ڈویلپر - تقاضوں کی جمع آوری، ڈیزائننگ اور کوڈنگ",
+        "ar": "مطوّر برمجيات - جمع المتطلبات والتصميم والبرمجة"
+      }
     },
     {
-      "title": "Accounting Software",
-      "platform": "Java Platform",
+      "title": {
+        "en": "Accounting Software",
+        "hi": "लेखांकन सॉफ़्टवेयर",
+        "ur": "اکاؤنٹنگ سافٹ ویئر",
+        "ar": "برنامج المحاسبة"
+      },
+      "platform": {
+        "en": "Java Platform",
+        "hi": "Java प्लेटफ़ॉर्म",
+        "ur": "Java پلیٹ فارم",
+        "ar": "منصة Java"
+      },
       "teamSize": 3,
-      "description": "Comprehensive accounting management system with payroll processing and financial reporting. Built with JSP, Servlets, and MySQL with AJAX for dynamic updates.",
+      "description": {
+        "en": "Comprehensive accounting management system with payroll processing and financial reporting. Built with JSP, Servlets, and MySQL with AJAX for dynamic updates.",
+        "hi": "पेरोल प्रोसेसिंग और वित्तीय रिपोर्टिंग के साथ व्यापक लेखांकन प्रबंधन प्रणाली। गतिशील अपडेट के लिए JSP, Servlets, MySQL और AJAX से बनाई गई।",
+        "ur": "پے رول پروسیسنگ اور مالیاتی رپورٹنگ کے ساتھ جامع اکاؤنٹنگ مینجمنٹ سسٹم۔ متحرک اپ ڈیٹس کے لیے JSP، Servlets، MySQL اور AJAX سے تیار کیا گیا۔",
+        "ar": "نظام شامل لإدارة المحاسبة مع معالجة الرواتب والتقارير المالية. مبني على JSP وServlets وMySQL مع AJAX لتحديثات ديناميكية."
+      },
       "demoUrl": null,
       "githubUrl": null,
       "features": [
-        "Accounts Management",
-        "Payroll Management",
-        "Document Management",
-        "Financial Reports"
+        {
+          "en": "Accounts Management",
+          "hi": "लेखा प्रबंधन",
+          "ur": "اکاؤنٹس مینجمنٹ",
+          "ar": "إدارة الحسابات"
+        },
+        {
+          "en": "Payroll Management",
+          "hi": "पेरोल प्रबंधन",
+          "ur": "پے رول مینجمنٹ",
+          "ar": "إدارة الرواتب"
+        },
+        {
+          "en": "Document Management",
+          "hi": "दस्तावेज़ प्रबंधन",
+          "ur": "دستاویزات کا انتظام",
+          "ar": "إدارة المستندات"
+        },
+        {
+          "en": "Financial Reports",
+          "hi": "वित्तीय रिपोर्ट",
+          "ur": "مالیاتی رپورٹس",
+          "ar": "تقارير مالية"
+        }
       ],
       "technologies": ["JSP", "Servlet", "HTML5", "MySQL 5.6", "JSON", "AJAX", "jQuery", "JavaScript", "CSS3"],
-      "role": "Software Developer - Full development cycle"
+      "role": {
+        "en": "Software Developer - Full development cycle",
+        "hi": "सॉफ़्टवेयर डेवलपर - संपूर्ण विकास चक्र",
+        "ur": "سافٹ ویئر ڈویلپر - مکمل ڈویلپمنٹ سائیکل",
+        "ar": "مطوّر برمجيات - دورة التطوير الكاملة"
+      }
     }
   ],
   "testimonials": [
     {
       "id": 1,
       "name": "Mubarak Patel",
-      "role": "Project Manager",
+      "role": {
+      "en": "Project Manager",
+      "hi": "परियोजना प्रबंधक",
+      "ur": "پروجیکٹ مینیجر",
+      "ar": "مدير مشروع"
+    },
       "company": "Itos Hardware",
-      "content": "Amaanullah delivered exceptional work on our e-commerce platform. His attention to detail and problem-solving skills are outstanding. The project was completed on time and exceeded our expectations.",
+      "content": {
+      "en": "Amaanullah delivered exceptional work on our e-commerce platform. His attention to detail and problem-solving skills are outstanding. The project was completed on time and exceeded our expectations.",
+      "hi": "अमानुल्लाह ने हमारे ई-कॉमर्स प्लेटफ़ॉर्म पर उत्कृष्ट काम किया। विवरण पर उनका ध्यान और समस्या-समाधान कौशल असाधारण है। परियोजना समय पर पूरी हुई और हमारी अपेक्षाओं से बढ़कर रही।",
+      "ur": "امان اللہ نے ہمارے ای کامرس پلیٹ فارم پر شاندار کام کیا۔ تفصیلات پر ان کی توجہ اور مسئلہ حل کرنے کی مہارت غیر معمولی ہے۔ منصوبہ وقت پر مکمل ہوا اور ہماری توقعات سے بڑھ کر رہا۔",
+      "ar": "قدّم أمان الله عملًا استثنائيًا في منصة التجارة الإلكترونية الخاصة بنا. اهتمامه بالتفاصيل ومهاراته في حل المشكلات متميزة. اكتمل المشروع في الوقت المحدد وتجاوز توقعاتنا."
+    },
       "rating": 5
     }
   ]

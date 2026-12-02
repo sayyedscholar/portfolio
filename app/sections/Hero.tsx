@@ -153,7 +153,7 @@ export default function Hero() {
               <div className="flex items-center justify-between gap-2 px-2 pb-1 pt-3">
                 <div>
                   <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    Based in
+                    {t("hero.basedIn")}
                   </p>
                   <p className="text-sm font-semibold">{profile.location}</p>
                 </div>

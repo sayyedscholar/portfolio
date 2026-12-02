@@ -8,6 +8,12 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 480, 640, 828, 1080, 1200, 1600],
+    // Next 16 blocks local images with query strings unless they match a
+    // pattern. These are the only local sources the app renders.
+    localPatterns: [
+      { pathname: "/profile.jpg", search: "" },
+      { pathname: "/api/qr" },
+    ],
   },
 };
 

@@ -2,21 +2,12 @@
 
 import { FaQuoteLeft } from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
+import { useTestimonials } from "../lib/data";
 import SectionHeader from "../components/SectionHeader";
-import portfolioData from "../../data/portfolio.json";
-
-type Testimonial = {
-  id: number;
-  name: string;
-  role: string;
-  company: string;
-  content: string;
-};
-
-const testimonials = portfolioData.testimonials as Testimonial[];
 
 export default function Testimonials() {
   const { t } = useLanguage();
+  const testimonials = useTestimonials();
 
   if (testimonials.length === 0) return null;
 

@@ -5,6 +5,7 @@ import { FiMenu, FiX } from "react-icons/fi";
 import { HiOutlineMoon, HiOutlineSun } from "react-icons/hi2";
 import { useTheme } from "./ThemeProvider";
 import { useLanguage } from "../lib/LanguageContext";
+import { useProfile } from "../lib/data";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const links = [
@@ -17,7 +18,13 @@ const links = [
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const profile = useProfile();
+  const nameWords = profile.name.split(/\s+/).filter(Boolean);
+  const initials = (
+    (nameWords[0]?.charAt(0) ?? "") +
+    (nameWords.length > 1 ? nameWords[nameWords.length - 1].charAt(0) : "")
+  ).toUpperCase();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("home");
@@ -70,16 +77,18 @@ export default function Header() {
           className="flex shrink-0 items-center gap-2.5 rounded-lg"
         >
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 text-sm font-bold text-white shadow-sm">
-            AS
+            {initials.split("").join(language === "en" ? "" : " ")}
           </span>
           <span className="hidden text-[0.95rem] font-semibold tracking-tight sm:block">
-            Amaanullah
-            <span className="text-ink-500 dark:text-ink-400">.dev</span>
+            {profile.name}
+            {language === "en" && (
+              <span className="text-ink-500 dark:text-ink-400">.dev</span>
+            )}
           </span>
         </a>
 
         <nav
-          aria-label="Main"
+          aria-label={t("header.mainNav")}
           className="hidden items-center gap-1 md:flex"
         >
           {links.map((link) => {
@@ -109,10 +118,10 @@ export default function Header() {
             onClick={toggleTheme}
             className="grid h-9 w-9 place-items-center rounded-lg border border-black/[0.06] bg-white/70 text-ink-600 transition-colors hover:text-ink-900 dark:border-white/10 dark:bg-white/5 dark:text-ink-300 dark:hover:text-white"
             aria-label={
-              theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+              theme === "dark" ? t("header.themeToLight") : t("header.themeToDark")
             }
             title={
-              theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+              theme === "dark" ? t("header.themeToLight") : t("header.themeToDark")
             }
           >
             {theme === "dark" ? (
@@ -126,7 +135,7 @@ export default function Header() {
             type="button"
             onClick={() => setIsOpen((open) => !open)}
             className="grid h-9 w-9 place-items-center rounded-lg border border-black/[0.06] bg-white/70 text-ink-700 md:hidden dark:border-white/10 dark:bg-white/5 dark:text-ink-200"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-label={isOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
@@ -144,7 +153,7 @@ export default function Header() {
           id="mobile-menu"
           className="border-t border-black/[0.06] bg-white/95 px-5 pb-6 pt-3 backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-ink-950/95"
         >
-          <nav aria-label="Mobile" className="flex flex-col">
+          <nav aria-label={t("header.mobileNav")} className="flex flex-col">
             {links.map((link) => (
               <a
                 key={link.href}
@@ -160,7 +169,7 @@ export default function Header() {
               onClick={() => setIsOpen(false)}
               className="mt-1 rounded-lg px-3 py-3 text-base font-medium text-primary-700 hover:bg-primary-500/10 dark:text-primary-300"
             >
-              Résumé
+              {t("hero.resume")}
             </a>
           </nav>
         </div>

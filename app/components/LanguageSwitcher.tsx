@@ -12,7 +12,7 @@ const labels: Record<Language, { short: string; native: string; english: string 
 };
 
 export default function LanguageSwitcher() {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -45,7 +45,7 @@ export default function LanguageSwitcher() {
         type="button"
         onClick={() => setIsOpen((open) => !open)}
         className="flex h-9 items-center gap-1.5 rounded-lg border border-black/[0.06] bg-white/70 px-2.5 text-sm font-medium text-ink-600 transition-colors hover:text-ink-900 dark:border-white/10 dark:bg-white/5 dark:text-ink-300 dark:hover:text-white"
-        aria-label={`Change language, currently ${labels[language].english}`}
+        aria-label={`${t("language.change")}, ${labels[language].native}`}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
@@ -60,7 +60,7 @@ export default function LanguageSwitcher() {
       {isOpen && (
         <div
           role="listbox"
-          aria-label="Language"
+          aria-label={t("language.label")}
           className="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border border-black/[0.08] bg-white py-1 shadow-xl dark:border-white/10 dark:bg-ink-900"
         >
           {LANGUAGES.map((code) => {

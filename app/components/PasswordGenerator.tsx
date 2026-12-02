@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaCopy, FaRedo, FaCheck, FaShieldAlt, FaEye, FaEyeSlash } from "react-icons/fa";
+import { useLanguage } from "../lib/LanguageContext";
 
 export default function PasswordGenerator() {
+  const { t } = useLanguage();
   const [password, setPassword] = useState("");
   const [length, setLength] = useState(16);
   const [options, setOptions] = useState({
@@ -78,10 +80,17 @@ export default function PasswordGenerator() {
   };
 
   const getStrengthLabel = () => {
-    if (strength <= 2) return "Weak";
-    if (strength <= 4) return "Medium";
-    return "Strong";
+    if (strength <= 2) return t("tools.password.weak");
+    if (strength <= 4) return t("tools.password.medium");
+    return t("tools.password.strong");
   };
+
+  const optionRows = [
+    { key: "uppercase", label: t("tools.password.uppercase"), icon: "AA" },
+    { key: "lowercase", label: t("tools.password.lowercase"), icon: "aa" },
+    { key: "numbers", label: t("tools.password.numbers"), icon: "12" },
+    { key: "symbols", label: t("tools.password.symbols"), icon: "#$" },
+  ] as const;
 
   return (
     <div className="flex flex-col items-center gap-6 p-4 max-w-md mx-auto">
@@ -93,11 +102,14 @@ export default function PasswordGenerator() {
             type={showPassword ? "text" : "password"}
             value={password}
             readOnly
-            placeholder="Click Generate"
+            placeholder={t("tools.password.clickGenerate")}
             className="flex-1 bg-transparent text-lg font-mono outline-none text-gray-800 dark:text-gray-200"
           />
           <button
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={
+              showPassword ? t("tools.password.hide") : t("tools.password.show")
+            }
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >
             {showPassword ? (
@@ -109,6 +121,7 @@ export default function PasswordGenerator() {
           <button
             onClick={copyToClipboard}
             disabled={!password}
+            aria-label={t("tools.password.copy")}
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
           >
             {copied ? (
@@ -123,7 +136,7 @@ export default function PasswordGenerator() {
         {password && (
           <div className="mt-3">
             <div className="flex justify-between text-sm mb-1">
-              <span className="text-gray-600 dark:text-gray-400">Strength:</span>
+              <span className="text-gray-600 dark:text-gray-400">{t("tools.password.strength")}:</span>
               <span className={`font-semibold ${
                 strength <= 2 ? "text-red-500" : strength <= 4 ? "text-yellow-500" : "text-green-500"
               }`}>
@@ -145,7 +158,7 @@ export default function PasswordGenerator() {
       {/* Length Slider */}
       <div className="w-full">
         <div className="flex justify-between mb-2">
-          <span className="text-gray-700 dark:text-gray-300 font-medium">Password Length</span>
+          <span className="text-gray-700 dark:text-gray-300 font-medium">{t("tools.password.length")}</span>
           <span className="text-primary-600 dark:text-primary-400 font-bold">{length}</span>
         </div>
         <input
@@ -154,7 +167,7 @@ export default function PasswordGenerator() {
           max="32"
           value={length}
           onChange={(e) => setLength(Number(e.target.value))}
-          aria-label="Password length"
+          aria-label={t("tools.password.length")}
           className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary-500"
         />
         <div className="flex justify-between text-xs text-gray-500 mt-1">
@@ -165,12 +178,7 @@ export default function PasswordGenerator() {
 
       {/* Options */}
       <div className="w-full grid grid-cols-2 gap-3">
-        {[
-          { key: "uppercase", label: "Uppercase (A-Z)", icon: "AA" },
-          { key: "lowercase", label: "Lowercase (a-z)", icon: "aa" },
-          { key: "numbers", label: "Numbers (0-9)", icon: "12" },
-          { key: "symbols", label: "Symbols (!@#)", icon: "#$" },
-        ].map(({ key, label, icon }) => (
+        {optionRows.map(({ key, label, icon }) => (
           <button
             key={key}
             onClick={() => toggleOption(key as keyof typeof options)}
@@ -207,7 +215,7 @@ export default function PasswordGenerator() {
         className="w-full flex items-center justify-center gap-2 py-4 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-xl font-bold text-lg hover:shadow-lg transition-all"
       >
         <FaRedo className="w-5 h-5" />
-        Generate Password
+        {t("tools.password.generate")}
       </motion.button>
     </div>
   );

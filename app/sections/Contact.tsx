@@ -12,6 +12,7 @@ import {
   FaLinkedin,
 } from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
+import { useProfile } from "../lib/data";
 import SectionHeader from "../components/SectionHeader";
 import { mailtoHref, site } from "../site";
 
@@ -37,6 +38,7 @@ type Status = "idle" | "sending" | "sent" | "openedEmail" | "error";
 
 export default function Contact() {
   const { t } = useLanguage();
+  const profile = useProfile();
   const {
     register,
     handleSubmit,
@@ -100,7 +102,7 @@ export default function Contact() {
     {
       icon: FaMapMarkerAlt,
       label: t("contact.location"),
-      value: site.location,
+      value: profile.location,
       href: null,
     },
   ];
@@ -192,7 +194,7 @@ export default function Contact() {
                     id="name"
                     type="text"
                     autoComplete="name"
-                    placeholder="Ayesha Khan"
+                    placeholder={t("contact.form.namePlaceholder")}
                     aria-invalid={Boolean(errors.name)}
                     className="field"
                     {...register("name", {
@@ -217,7 +219,7 @@ export default function Contact() {
                     id="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="you@company.com"
+                    placeholder={t("contact.form.emailPlaceholder")}
                     aria-invalid={Boolean(errors.email)}
                     className="field"
                     {...register("email", {
@@ -246,7 +248,7 @@ export default function Contact() {
                 <input
                   id="subject"
                   type="text"
-                  placeholder="Project enquiry"
+                  placeholder={t("contact.form.subjectPlaceholder")}
                   aria-invalid={Boolean(errors.subject)}
                   className="field"
                   {...register("subject", {
@@ -270,7 +272,7 @@ export default function Contact() {
                 <textarea
                   id="message"
                   rows={5}
-                  placeholder="Tell me about the project, your timeline and the stack you have in mind."
+                  placeholder={t("contact.form.messagePlaceholder")}
                   aria-invalid={Boolean(errors.message)}
                   className="field resize-none"
                   {...register("message", {

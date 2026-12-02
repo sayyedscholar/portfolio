@@ -86,7 +86,7 @@ export default function Payment() {
                       Math.max(MIN_AMOUNT, Number(event.target.value) || MIN_AMOUNT),
                     )
                   }
-                  aria-label="Custom amount in rupees"
+                  aria-label={t("payment.customAmount")}
                   className="w-16 bg-transparent py-2 text-sm font-semibold outline-none"
                 />
               </div>

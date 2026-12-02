@@ -50,7 +50,7 @@ export default function Journey() {
                 <div className="flex items-center gap-3 sm:block">
                   <span dir="ltr"
                     className="inline-flex items-center gap-2 rounded-full bg-primary-500/10 px-3 py-1 text-xs font-semibold text-primary-700 dark:text-primary-300">
-                    {item.year}
+                    {item.year.replace(/Present/g, t("journey.present"))}
                   </span>
                 </div>
 
@@ -74,7 +74,7 @@ export default function Journey() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-ink-500 hover:text-primary-600 dark:text-ink-400 dark:hover:text-primary-300"
                       >
-                        Website
+                        {t("journey.website")}
                         <FaArrowUpRightFromSquare className="h-3 w-3" aria-hidden />
                       </a>
                     )}
@@ -85,7 +85,7 @@ export default function Journey() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-ink-500 hover:text-primary-600 dark:text-ink-400 dark:hover:text-primary-300"
                       >
-                        E-commerce
+                        {t("journey.ecommerce")}
                         <FaArrowUpRightFromSquare className="h-3 w-3" aria-hidden />
                       </a>
                     )}

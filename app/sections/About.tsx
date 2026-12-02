@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { FaCode, FaDatabase, FaGlobe, FaLaptop } from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
-import { useAbout, getSkills } from "../lib/data";
+import { useAbout, useSkills } from "../lib/data";
 import SectionHeader from "../components/SectionHeader";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -16,7 +16,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 export default function About() {
   const { t } = useLanguage();
   const about = useAbout();
-  const stats = getSkills().stats;
+  const { stats } = useSkills();
   const reduceMotion = useReducedMotion();
 
   const reveal = reduceMotion
