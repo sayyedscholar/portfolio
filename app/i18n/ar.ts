@@ -241,6 +241,23 @@ export const ar = {
     skills: "المهارات",
     education: "التعليم والشهادات",
     gate: {
+      upiNote: "الوصول إلى السيرة الذاتية",
+      receiptSubject: "الوصول إلى السيرة الذاتية — إيصال الدفع",
+      receiptBody:
+        "مرحباً Amaanullah،\n\nدفعت ₹{price} للوصول إلى السيرة الذاتية.\nمرجع UPI: \n\nشكراً،",
+      gatewayBody:
+        "ادفع ₹{price} بأمان. يُفتح هذا المتصفح تلقائياً بعد تأكيد الدفع.",
+      gatewayButton: "ادفع ₹{price} بأمان",
+      gatewayNote:
+        "تتم معالجة الدفع عبر Razorpay. ستعود إلى هنا تلقائياً.",
+      gatewayOpening: "جارٍ فتح Razorpay…",
+      gatewayFailed:
+        "تعذّر بدء الدفع. حاول مرة أخرى، أو ادفع عبر UPI أدناه.",
+      manualToggle: "الدفع عبر UPI بدلاً من ذلك",
+      paymentPending:
+        "لم يتم تأكيد هذا الدفع بعد. إذا خُصم المبلغ، انتظر دقيقة وحدّث الصفحة، أو أرسل الإيصال بالبريد.",
+      paymentInvalid:
+        "تعذّر التحقق من هذا الدفع. أرسل الإيصال وسأعالجه.",
       kicker: "مستند خاص",
       title: "السيرة الذاتية مقفلة",
       body: "افتحها بكلمة المرور، أو ادفع ₹{price} لطلب الوصول.",
@@ -260,6 +277,7 @@ export const ar = {
       showPassword: "إظهار كلمة المرور",
       hidePassword: "إخفاء كلمة المرور",
       openHint: "مقفلة — أدخل كلمة المرور",
+      openHintPay: "مقفلة — ادفع ₹{price} للفتح",
       lockedAria: "كتاب سيرة ذاتية مقفل",
       unlocking: "جارٍ فتح السيرة الذاتية…",
       payBody:

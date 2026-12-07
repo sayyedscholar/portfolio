@@ -47,6 +47,9 @@ All of these are optional; the site degrades gracefully without them.
 | --------------------------------- | --------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`            | Canonical URL for metadata, Open Graph, robots and sitemap |
 | `NEXT_PUBLIC_RESUME_PASSWORD_HASH`| SHA-256 hash of the `/resume` password (see below)         |
+| `RAZORPAY_KEY_ID`                 | Razorpay key ID — switches the pay tab to automatic checkout |
+| `RAZORPAY_KEY_SECRET`             | Razorpay key secret — verifies the payment signature server-side |
+| `RESUME_ACCESS_SECRET`            | Optional secret for the access cookie (defaults to the Razorpay secret) |
 | `NEXT_PUBLIC_EMAILJS_SERVICE_ID`  | EmailJS service — enables direct contact-form sending      |
 | `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template with `from_name`, `from_email`, `subject`, `message`, `to_name` |
 | `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`  | EmailJS public key                                        |
@@ -61,12 +64,15 @@ app/
   site.ts                 single source of truth: identity, contact, SEO
   layout.tsx              metadata, JSON-LD, theme bootstrap, chrome
   page.tsx                section composition
-  resume/page.tsx         locked résumé: gate + document
-  resume/ResumeGate.tsx   3D book cover, password form, UPI option
+  resume/page.tsx         locked résumé: gate + document, reads the paid cookie
+  resume/ResumeGate.tsx   3D book cover, password form, Razorpay / UPI options
+  resume/payments.ts      server-only: signature checks and access-cookie tokens
+  resume/unlock/route.ts  Razorpay callback → verifies signature → sets cookie
+  api/resume/checkout     creates a ₹100 Razorpay payment link
+  api/qr/route.ts         server-generated UPI QR code
   work/[slug]/            one case study per project, statically generated
   playground/             interactive tools, kept off the home page
   lib/projects.ts         project slugs, platform groups
-  api/qr/route.ts         server-generated UPI QR code
   robots.ts, sitemap.ts, manifest.ts, not-found.tsx
   sections/               Hero, About, Journey, Projects, Skills,
                           Testimonials, Contact, Payment
@@ -106,7 +112,8 @@ redraws the social card.
 ## Locked résumé
 
 `/resume` is presented as a book: the cover opens once the visitor enters the
-password or pays ₹100 through UPI. It is `noindex` either way.
+password, pays ₹100 through Razorpay, or sends a UPI transfer. It is `noindex`
+either way.
 
 **Set your password.** Only a SHA-256 hash ships to the browser, so the
 password itself is never in the bundle. Generate a hash and paste it into
@@ -116,17 +123,38 @@ password itself is never in the bundle. Generate a hash and paste it into
 npm run password:hash -- "your new password"
 ```
 
-The repo ships with the temporary password `open-sesame` so the flow can be
-tested. Change it before sharing the site.
+The hash committed in `app/resume/access.ts` is the default gate. Regenerate it
+with the command above and replace it before sharing the site — the password
+itself is never written down anywhere.
 
-**Paid access.** The pay tab opens a UPI intent for ₹100 (or shows a QR) and an
-"email the receipt" link. Payments are verified by hand, then the password is
-sent to the payer. There is no payment gateway and no automatic verification.
+**Paid access.** There are two ways to pay, and the site picks whichever is
+configured:
 
-Unlocking lasts for the browser tab (`sessionStorage`, key `resume:unlocked`);
-a new tab asks again. This is a presentation gate, not real security — the
-résumé is built from `data/portfolio.json`, which is public in this repo. It
-keeps casual visitors, crawlers and link previews out, nothing more.
+1. **Razorpay (automatic).** With `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`
+   set, the pay tab creates a ₹100 payment link
+   (`POST /api/resume/checkout`) and redirects to it. Razorpay returns the
+   visitor to `/resume/unlock`, where the server verifies
+   `HMAC-SHA256(link_id|reference_id|status|payment_id, key_secret)` before
+   setting a signed, `HttpOnly` cookie (`resume_paid`, seven days). No database
+   and no manual step: the signature is the proof.
+2. **UPI (manual, the fallback).** Without those keys the pay tab opens a UPI
+   intent for ₹100 (or shows a QR) plus an "email the receipt" link. Payments
+   are checked by hand and the password is sent to the payer.
+
+Both options stay available: the manual UPI block is collapsed under "Pay by UPI
+instead" when the gateway is live. A `pending` or `invalid` return from Razorpay
+shows a notice instead of opening the document.
+
+To go live, create a Razorpay account, complete KYC (PAN, Aadhaar, bank
+account), then add the two keys above in Vercel — test keys work end to end
+before KYC clears. Keep `RESUME_ACCESS_SECRET` set if you want paid cookies to
+survive a key rotation.
+
+The password only ever ships as a SHA-256 hash and unlocks for the browser tab
+(`sessionStorage`, key `resume:unlocked`); a verified payment unlocks for a week
+in that browser. Both are presentation gates, not real security — the résumé is
+built from `data/portfolio.json`, which is public in this repo. They keep casual
+visitors, crawlers and link previews out, nothing more.
 
 ## Localization
 

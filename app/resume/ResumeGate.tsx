@@ -14,6 +14,7 @@ import {
   FaLock,
   FaLockOpen,
   FaQrcode,
+  FaShieldAlt,
 } from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
 import { useProfile } from "../lib/data";
@@ -27,6 +28,16 @@ import ResumeDocument from "./ResumeDocument";
 
 type Phase = "checking" | "locked" | "opening" | "unlocked";
 type Mode = "password" | "pay";
+
+export type PaymentNotice = "pending" | "invalid";
+
+type Props = {
+  /** Verified gateway payment, resolved from the signed cookie on the server. */
+  paid?: boolean;
+  /** True when Razorpay keys are configured; falls back to manual UPI. */
+  gateway?: boolean;
+  paymentNotice?: PaymentNotice | null;
+};
 
 const OPEN_DURATION = 1050;
 
@@ -53,7 +64,11 @@ function hashesMatch(a: string, b: string) {
   return diff === 0;
 }
 
-export default function ResumeGate() {
+export default function ResumeGate({
+  paid = false,
+  gateway = false,
+  paymentNotice = null,
+}: Props) {
   const { t, isRTL } = useLanguage();
   const profile = useProfile();
   const reduceMotion = useReducedMotion();
@@ -68,6 +83,8 @@ export default function ResumeGate() {
   const [shake, setShake] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [payBusy, setPayBusy] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<number | null>(null);
@@ -89,7 +106,7 @@ export default function ResumeGate() {
       pn: site.upiPayee,
       am: price,
       cu: "INR",
-      tn: `${t("resume.documentTitle")} access`,
+      tn: t("resume.gate.upiNote"),
     });
     // UPI apps expect a literal "@" in the handle, not "%40".
     return `upi://pay?${params.toString().replace(/%40/g, "@")}`;
@@ -98,20 +115,18 @@ export default function ResumeGate() {
   const qrSrc = `/api/qr?data=${encodeURIComponent(upiLink)}`;
 
   const receiptHref = useMemo(() => {
-    const subject = `${t("resume.documentTitle")} access — payment receipt`;
-    const body = [
-      "Hi Amaanullah,",
-      "",
-      `I paid ₹${RESUME_PRICE} for résumé access.`,
-      "UPI reference: ",
-      "",
-      "Thanks,",
-    ].join("\n");
+    const subject = t("resume.gate.receiptSubject");
+    const body = t("resume.gate.receiptBody").replace("{price}", price);
     return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }, [t]);
+  }, [price, t]);
 
-  // A refresh inside the same tab keeps the document open.
+  // A verified payment outranks the per-tab password unlock.
   useEffect(() => {
+    if (paid) {
+      focusOnUnlock.current = true;
+      setPhase("unlocked");
+      return;
+    }
     try {
       if (sessionStorage.getItem(RESUME_UNLOCK_KEY) === "1") {
         setPhase("unlocked");
@@ -121,7 +136,7 @@ export default function ResumeGate() {
       // Safari private mode and friends — fall through to the lock.
     }
     setPhase("locked");
-  }, []);
+  }, [paid]);
 
   useEffect(() => {
     if (phase !== "unlocked" || !focusOnUnlock.current) return;
@@ -230,6 +245,103 @@ export default function ResumeGate() {
       setCopied(false);
     }
   };
+
+  const startCheckout = async () => {
+    if (payBusy) return;
+    setPayBusy(true);
+    setPayError(null);
+    try {
+      const response = await fetch("/api/resume/checkout", { method: "POST" });
+      if (!response.ok) throw new Error(String(response.status));
+      const data = (await response.json()) as { url?: string };
+      if (!data.url) throw new Error("missing_url");
+      window.location.assign(data.url);
+    } catch {
+      setPayError(t("resume.gate.gatewayFailed"));
+      setPayBusy(false);
+    }
+  };
+
+  const manualActions = (
+    <>
+      <a
+        href={upiLink}
+        className={`btn w-full ${
+          gateway ? "btn-secondary text-sm" : "btn-primary mt-4"
+        }`}
+        aria-label={t("resume.gate.payButton").replace("{price}", price)}
+      >
+        {t("resume.gate.payButton").replace("{price}", price)}
+      </a>
+
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={() => setShowQr((open) => !open)}
+          aria-expanded={showQr}
+          className="btn btn-secondary text-sm"
+        >
+          <FaQrcode className="h-3.5 w-3.5" aria-hidden />
+          {showQr ? t("resume.gate.hideQr") : t("resume.gate.showQr")}
+        </button>
+        <button
+          type="button"
+          onClick={copyUpi}
+          className="btn btn-secondary text-sm"
+        >
+          {copied ? (
+            <FaCheck className="h-3.5 w-3.5 text-emerald-500" aria-hidden />
+          ) : (
+            <FaCopy className="h-3.5 w-3.5" aria-hidden />
+          )}
+          {copied ? t("resume.gate.copied") : t("resume.gate.copyUpi")}
+        </button>
+      </div>
+
+      <p className="mt-2 text-center">
+        <code className="font-mono text-xs text-ink-500 dark:text-ink-400">
+          {site.upiId}
+        </code>
+      </p>
+
+      <AnimatePresence initial={false}>
+        {showQr && (
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+            className="mt-3 flex flex-col items-center gap-2"
+          >
+            <div className="rounded-2xl border border-black/[0.06] bg-white p-3 shadow-sm dark:border-white/10">
+              <Image
+                src={qrSrc}
+                alt={t("resume.gate.qrAlt").replace("{price}", price)}
+                width={180}
+                height={180}
+                unoptimized
+                className="h-[180px] w-[180px]"
+              />
+            </div>
+            <p className="text-xs text-ink-500 dark:text-ink-400">
+              {t("resume.gate.scanQr")}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <a
+        href={receiptHref}
+        className="btn btn-secondary mt-3 w-full text-sm"
+      >
+        <FaEnvelope className="h-3.5 w-3.5" aria-hidden />
+        {t("resume.gate.emailReceipt")}
+      </a>
+
+      <p className="mt-3 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
+        {t("resume.gate.manualNote")}
+      </p>
+    </>
+  );
 
   // Avoid flashing the lock for a tab that has already unlocked this session.
   if (phase === "checking") {
@@ -401,7 +513,12 @@ export default function ResumeGate() {
 
                           <p className="flex items-center gap-2 text-[0.6rem] font-medium uppercase tracking-[0.18em] text-white/35">
                             <span className="h-1 w-1 rounded-full bg-primary-300" />
-                            {t("resume.gate.openHint")}
+                            {mode === "pay"
+                              ? t("resume.gate.openHintPay").replace(
+                                  "{price}",
+                                  price,
+                                )
+                              : t("resume.gate.openHint")}
                           </p>
                         </div>
 
@@ -438,6 +555,19 @@ export default function ResumeGate() {
                 <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
                   {t("resume.gate.body").replace("{price}", price)}
                 </p>
+
+                {paymentNotice && (
+                  <p
+                    role="alert"
+                    className="mt-4 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:text-amber-200"
+                  >
+                    {t(
+                      paymentNotice === "pending"
+                        ? "resume.gate.paymentPending"
+                        : "resume.gate.paymentInvalid",
+                    )}
+                  </p>
+                )}
 
                 <div
                   role="group"
@@ -555,97 +685,58 @@ export default function ResumeGate() {
                         exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
                         transition={{ duration: 0.18 }}
                       >
-                        <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                          {t("resume.gate.payBody").replace("{price}", price)}
-                        </p>
+                        {gateway ? (
+                          <>
+                            <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                              {t("resume.gate.gatewayBody").replace(
+                                "{price}",
+                                price,
+                              )}
+                            </p>
 
-                        <a
-                          href={upiLink}
-                          className="btn btn-primary mt-4 w-full"
-                          aria-label={t("resume.gate.payButton").replace(
-                            "{price}",
-                            price,
-                          )}
-                        >
-                          {t("resume.gate.payButton").replace("{price}", price)}
-                        </a>
-
-                        <div className="mt-2 grid grid-cols-2 gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setShowQr((open) => !open)}
-                            aria-expanded={showQr}
-                            className="btn btn-secondary text-sm"
-                          >
-                            <FaQrcode className="h-3.5 w-3.5" aria-hidden />
-                            {showQr
-                              ? t("resume.gate.hideQr")
-                              : t("resume.gate.showQr")}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={copyUpi}
-                            className="btn btn-secondary text-sm"
-                          >
-                            {copied ? (
-                              <FaCheck
-                                className="h-3.5 w-3.5 text-emerald-500"
-                                aria-hidden
-                              />
-                            ) : (
-                              <FaCopy className="h-3.5 w-3.5" aria-hidden />
-                            )}
-                            {copied ? t("resume.gate.copied") : t("resume.gate.copyUpi")}
-                          </button>
-                        </div>
-
-                        <p className="mt-2 text-center">
-                          <code className="font-mono text-xs text-ink-500 dark:text-ink-400">
-                            {site.upiId}
-                          </code>
-                        </p>
-
-                        <AnimatePresence initial={false}>
-                          {showQr && (
-                            <motion.div
-                              initial={
-                                reduceMotion ? false : { opacity: 0, y: -6 }
-                              }
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                              className="mt-3 flex flex-col items-center gap-2"
+                            <button
+                              type="button"
+                              onClick={startCheckout}
+                              disabled={payBusy}
+                              className="btn btn-primary mt-4 w-full disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                              <div className="rounded-2xl border border-black/[0.06] bg-white p-3 shadow-sm dark:border-white/10">
-                                <Image
-                                  src={qrSrc}
-                                  alt={t("resume.gate.qrAlt").replace(
+                              <FaShieldAlt className="h-4 w-4" aria-hidden />
+                              {payBusy
+                                ? t("resume.gate.gatewayOpening")
+                                : t("resume.gate.gatewayButton").replace(
                                     "{price}",
                                     price,
                                   )}
-                                  width={180}
-                                  height={180}
-                                  unoptimized
-                                  className="h-[180px] w-[180px]"
-                                />
-                              </div>
-                              <p className="text-xs text-ink-500 dark:text-ink-400">
-                                {t("resume.gate.scanQr")}
+                            </button>
+
+                            <p className="mt-2 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
+                              {t("resume.gate.gatewayNote")}
+                            </p>
+
+                            {payError && (
+                              <p
+                                role="alert"
+                                className="mt-2 text-sm text-rose-600 dark:text-rose-400"
+                              >
+                                {payError}
                               </p>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
+                            )}
 
-                        <a
-                          href={receiptHref}
-                          className="btn btn-secondary mt-3 w-full text-sm"
-                        >
-                          <FaEnvelope className="h-3.5 w-3.5" aria-hidden />
-                          {t("resume.gate.emailReceipt")}
-                        </a>
-
-                        <p className="mt-3 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
-                          {t("resume.gate.manualNote")}
-                        </p>
+                            <details className="mt-4 border-t border-black/[0.06] pt-3 dark:border-white/10">
+                              <summary className="cursor-pointer text-sm font-medium text-ink-600 transition-colors hover:text-ink-900 dark:text-ink-300 dark:hover:text-white">
+                                {t("resume.gate.manualToggle")}
+                              </summary>
+                              <div className="mt-3">{manualActions}</div>
+                            </details>
+                          </>
+                        ) : (
+                          <>
+                            <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                              {t("resume.gate.payBody").replace("{price}", price)}
+                            </p>
+                            {manualActions}
+                          </>
+                        )}
                       </motion.div>
                     )}
                   </AnimatePresence>

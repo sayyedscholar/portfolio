@@ -242,6 +242,23 @@ export const en = {
     skills: "Skills",
     education: "Education & certifications",
     gate: {
+      upiNote: "Résumé access",
+      receiptSubject: "Résumé access — payment receipt",
+      receiptBody:
+        "Hi Amaanullah,\n\nI paid ₹{price} for résumé access.\nUPI reference: \n\nThanks,",
+      gatewayBody:
+        "Pay ₹{price} securely. Access unlocks in this browser once the payment is confirmed.",
+      gatewayButton: "Pay ₹{price} securely",
+      gatewayNote:
+        "Payments are processed by Razorpay. You'll come back here automatically.",
+      gatewayOpening: "Opening Razorpay…",
+      gatewayFailed:
+        "Couldn't start the payment. Try again, or pay by UPI below.",
+      manualToggle: "Pay by UPI instead",
+      paymentPending:
+        "That payment isn't confirmed yet. If money left your account, give it a minute and refresh, or email the receipt.",
+      paymentInvalid:
+        "We couldn't verify that payment. Email the receipt and I'll sort it out.",
       kicker: "Private document",
       title: "This résumé is locked",
       body: "Open it with the password, or pay ₹{price} to request access.",
@@ -261,6 +278,7 @@ export const en = {
       showPassword: "Show password",
       hidePassword: "Hide password",
       openHint: "Locked — enter the password",
+      openHintPay: "Locked — pay ₹{price} to open",
       lockedAria: "A locked résumé book",
       unlocking: "Opening the résumé…",
       payBody:

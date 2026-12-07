@@ -15,11 +15,17 @@
  */
 export const RESUME_PASSWORD_HASH =
   process.env.NEXT_PUBLIC_RESUME_PASSWORD_HASH ??
-  // Temporary password: "open-sesame" — change this before you share the site.
-  "d7ecdf25eaf3deba0f2628771dbdd22d4138ab6cf38f91ed02a2ca0dec7c8ab7";
+  // Hash of your chosen password. Change it with `npm run password:hash -- "..."`.
+  "c199ac8873cc5eb5bc3f1c4f958fac982e0ba24ac83f8e9cb91419d01bca39cf";
 
 /** Amount in rupees for the paid-access option. */
 export const RESUME_PRICE = 100;
 
 /** sessionStorage flag so a refresh does not re-lock the page. */
 export const RESUME_UNLOCK_KEY = "resume:unlocked";
+
+/** Cookie set after a verified gateway payment. */
+export const RESUME_ACCESS_COOKIE = "resume_paid";
+
+/** Paid access lasts a week; the password flow still lasts one tab. */
+export const RESUME_ACCESS_TTL_SECONDS = 60 * 60 * 24 * 7;
