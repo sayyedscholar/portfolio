@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "password:hash": "node scripts/hash-password.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

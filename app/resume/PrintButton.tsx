@@ -1,8 +1,11 @@
 "use client";
 
 import { FaPrint } from "react-icons/fa";
+import { useLanguage } from "../lib/LanguageContext";
 
 export default function PrintButton() {
+  const { t } = useLanguage();
+
   return (
     <button
       type="button"
@@ -10,7 +13,7 @@ export default function PrintButton() {
       className="btn btn-primary no-print"
     >
       <FaPrint className="h-4 w-4" aria-hidden />
-      Print / save as PDF
+      {t("resume.print")}
     </button>
   );
 }
