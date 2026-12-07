@@ -46,6 +46,7 @@ All of these are optional; the site degrades gracefully without them.
 | Variable                          | Purpose                                                   |
 | --------------------------------- | --------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`            | Canonical URL for metadata, Open Graph, robots and sitemap |
+| `NEXT_PUBLIC_RESUME_PASSWORD_HASH`| SHA-256 hash of the `/resume` password (see below)         |
 | `NEXT_PUBLIC_EMAILJS_SERVICE_ID`  | EmailJS service — enables direct contact-form sending      |
 | `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template with `from_name`, `from_email`, `subject`, `message`, `to_name` |
 | `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`  | EmailJS public key                                        |
@@ -60,7 +61,8 @@ app/
   site.ts                 single source of truth: identity, contact, SEO
   layout.tsx              metadata, JSON-LD, theme bootstrap, chrome
   page.tsx                section composition
-  resume/page.tsx         printable résumé built from data/portfolio.json
+  resume/page.tsx         locked résumé: gate + document
+  resume/ResumeGate.tsx   3D book cover, password form, UPI option
   api/qr/route.ts         server-generated UPI QR code
   robots.ts, sitemap.ts, manifest.ts, not-found.tsx
   sections/               Hero, About, Journey, Projects, Skills,
@@ -95,8 +97,33 @@ Identity, phone, email, social URLs and the canonical site URL live only in
 `app/site.ts` so they cannot drift out of sync.
 
 The résumé page and `public/og.jpg` both derive from that data:
-`/resume` is generated at build time, and `scripts/build-assets.ps1` redraws the
-social card.
+`/resume` is assembled from the same JSON, and `scripts/build-assets.ps1`
+redraws the social card.
+
+## Locked résumé
+
+`/resume` is presented as a book: the cover opens once the visitor enters the
+password or pays ₹100 through UPI. It is `noindex` either way.
+
+**Set your password.** Only a SHA-256 hash ships to the browser, so the
+password itself is never in the bundle. Generate a hash and paste it into
+`app/resume/access.ts`, or set `NEXT_PUBLIC_RESUME_PASSWORD_HASH` in Vercel:
+
+```bash
+npm run password:hash -- "your new password"
+```
+
+The repo ships with the temporary password `open-sesame` so the flow can be
+tested. Change it before sharing the site.
+
+**Paid access.** The pay tab opens a UPI intent for ₹100 (or shows a QR) and an
+"email the receipt" link. Payments are verified by hand, then the password is
+sent to the payer. There is no payment gateway and no automatic verification.
+
+Unlocking lasts for the browser tab (`sessionStorage`, key `resume:unlocked`);
+a new tab asks again. This is a presentation gate, not real security — the
+résumé is built from `data/portfolio.json`, which is public in this repo. It
+keeps casual visitors, crawlers and link previews out, nothing more.
 
 ## Localization
 
@@ -117,6 +144,7 @@ npm run dev        # development server
 npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # tsc --noEmit
+npm run password:hash -- "new password"   # hash for /resume access
 ```
 
 ## Continuous integration
