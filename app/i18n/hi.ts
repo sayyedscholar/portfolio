@@ -12,6 +12,7 @@ export const hi = {
     optional: "वैकल्पिक",
   },
   nav: {
+    playground: "प्लेग्राउंड",
     home: "होम",
     about: "परिचय",
     journey: "यात्रा",

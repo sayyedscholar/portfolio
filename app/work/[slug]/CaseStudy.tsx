@@ -180,7 +180,7 @@ export default function CaseStudy({ index }: { index: number }) {
         </Link>
       </nav>
 
-      <section className="card mt-12 bg-[linear-gradient(135deg,rgba(14,165,233,0.06),transparent_55%,rgba(139,92,246,0.07))] p-6 sm:p-8">
+      <section className="card mt-12 border-primary-500/15 bg-primary-50/40 p-6 dark:border-primary-500/20 dark:bg-primary-500/[0.05] sm:p-8">
         <h2 className="text-xl font-semibold tracking-tight">
           {t("caseStudy.ctaTitle")}
         </h2>

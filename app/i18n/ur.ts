@@ -12,6 +12,7 @@ export const ur = {
     optional: "اختیاری",
   },
   nav: {
+    playground: "پلے گراؤنڈ",
     home: "ہوم",
     about: "تعارف",
     journey: "سفر",

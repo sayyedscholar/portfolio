@@ -166,7 +166,7 @@ export default function ColorPicker() {
           whileTap={{ scale: 0.95 }}
           onClick={generateRandomColor}
           aria-label={t("tools.colour.random")}
-          className="px-4 py-2 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-xl font-semibold hover:shadow-lg transition-all"
+          className="px-4 py-2 bg-primary-600 text-white rounded-xl font-semibold hover:bg-primary-500 transition-colors"
         >
           <FaRedo className="w-5 h-5" />
         </motion.button>

@@ -146,7 +146,7 @@ export default function CalculatorAllInOne() {
           onClick={() => setMode("calculator")}
           className={`flex-1 py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2 ${
             mode === "calculator"
-              ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white"
+              ? "bg-primary-600 text-white"
               : "bg-gray-200 dark:bg-gray-700"
           }`}
         >
@@ -159,7 +159,7 @@ export default function CalculatorAllInOne() {
           onClick={() => setMode("converter")}
           className={`flex-1 py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2 ${
             mode === "converter"
-              ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white"
+              ? "bg-primary-600 text-white"
               : "bg-gray-200 dark:bg-gray-700"
           }`}
         >

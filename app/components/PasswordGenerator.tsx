@@ -212,7 +212,7 @@ export default function PasswordGenerator() {
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         onClick={generatePassword}
-        className="w-full flex items-center justify-center gap-2 py-4 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-xl font-bold text-lg hover:shadow-lg transition-all"
+        className="w-full flex items-center justify-center gap-2 py-4 bg-primary-600 text-white rounded-xl font-bold text-lg hover:bg-primary-500 transition-colors"
       >
         <FaRedo className="w-5 h-5" />
         {t("tools.password.generate")}

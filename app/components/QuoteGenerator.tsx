@@ -371,7 +371,7 @@ export default function QuoteGenerator() {
             }}
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition-all ${
               selectedCategory === category
-                ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white"
+                ? "bg-primary-600 text-white"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700"
             }`}
           >
@@ -388,7 +388,7 @@ export default function QuoteGenerator() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="w-full rounded-2xl border border-primary-200 bg-gradient-to-br from-primary-50 to-accent-50 p-8 dark:border-primary-800 dark:from-primary-900/20 dark:to-accent-900/20"
+          className="w-full rounded-2xl border border-primary-200 bg-primary-50/50 p-8 dark:border-primary-500/20 dark:bg-primary-500/[0.06]"
         >
           <div className="mb-4 flex justify-center">
             <FaQuoteLeft className="h-8 w-8 text-primary-500 opacity-50" />
@@ -420,7 +420,7 @@ export default function QuoteGenerator() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={generateQuote}
-          className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-6 py-3 font-semibold text-white transition-all hover:shadow-lg"
+          className="flex items-center gap-2 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-500"
         >
           <FaRedo className="h-5 w-5" />
           {t("tools.quotes.newQuote")}

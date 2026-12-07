@@ -37,10 +37,9 @@ If a visual effect competes with those answers, remove the effect.
 
 ## Tokens
 
-Current palette lives in `app/globals.css` (`@theme`): sky `primary-*`, violet
-`accent-*`, slate `ink-*`, page surfaces `--page` / `--page-raised`.
-
-If a full rebrand is undertaken, the target neutral system is:
+The palette lives in `app/globals.css` (`@theme`): indigo `primary-*`, cyan
+`accent-*` (small areas only), zinc `ink-*`, page surfaces `--page` /
+`--page-raised`.
 
 | Role        | Light     | Dark      |
 | ----------- | --------- | --------- |
@@ -51,8 +50,11 @@ If a full rebrand is undertaken, the target neutral system is:
 | Secondary   | `#0891B2` | `#22D3EE` |
 | Body text   | `#18181B` | `#F4F4F5` |
 
-Never mix the two identities. A rebrand is a token change in `globals.css`, not
-per-component overrides.
+Never mix identities. A rebrand is a token change in `globals.css`, not
+per-component overrides. Avoid `bg-gradient-to-*` on buttons and surfaces: use
+solid `primary-600` with a hover shift. Gradient text (`.gradient-text`) is
+reserved for section highlights and the hero name. `emerald`, `amber` and
+`rose` stay semantic (available, warning, error).
 
 **Type:** Inter or Geist for UI; JetBrains Mono only for metadata, metrics,
 versions and code. Two families total. Headings `tracking-tight`, body
@@ -61,7 +63,9 @@ versions and code. Two families total. Headings `tracking-tight`, body
 ## Layout
 
 - Container: `.shell` (72rem, 20/28/32px gutters). Do not invent new widths.
-- Home: hero → proof strip → selected work → toolkit → journey → contact.
+- Home: hero → about → journey → selected work (bento) → skills →
+  testimonials → contact → payment. Tools live on `/playground`, case studies
+  on `/work/[slug]`; neither interrupts the home narrative.
 - **Bento** only when tiles carry different weights: a 2-span case study next to
   a 1-span stat, not a uniform grid of six identical cards. Maximum ~6 tiles per
   viewport; every tile must justify its size.

@@ -31,7 +31,7 @@ export default function Skills() {
               className="card p-5"
             >
               <h3 className="flex items-center gap-2 text-sm font-semibold">
-                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-primary-500 to-accent-500" />
+                <span className="h-1.5 w-1.5 rounded-full bg-primary-500" />
                 {category.category}
               </h3>
               <ul className="mt-4 flex flex-wrap gap-1.5">

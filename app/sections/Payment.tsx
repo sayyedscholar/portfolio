@@ -68,7 +68,7 @@ export default function Payment() {
                   aria-pressed={amount === value}
                   className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
                     amount === value
-                      ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white"
+                      ? "bg-primary-600 text-white"
                       : "border border-black/[0.06] bg-white/60 text-ink-600 hover:text-ink-900 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300 dark:hover:text-white"
                   }`}
                 >

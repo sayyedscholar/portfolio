@@ -5,7 +5,6 @@ import { useState } from "react";
 import { MdCalculate, MdFormatQuote, MdGamepad, MdPalette } from "react-icons/md";
 import { FaWrench } from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
-import SectionHeader from "../components/SectionHeader";
 
 const TicTacToe = dynamic(() => import("../components/TicTacToe"), {
   ssr: false,
@@ -57,7 +56,7 @@ const tools = [
   },
 ] as const;
 
-export default function Tools() {
+export default function Playground() {
   const { t } = useLanguage();
   const [activeTool, setActiveTool] =
     useState<(typeof tools)[number]["id"]>("tictactoe");
@@ -66,14 +65,18 @@ export default function Tools() {
     tools.find((tool) => tool.id === activeTool)?.component ?? TicTacToe;
 
   return (
-    <section id="tools" className="scroll-mt-24 py-20 sm:py-24">
+    <section id="playground" className="pb-24 pt-28">
       <div className="shell">
-        <SectionHeader
-          kicker={t("kicker.playground")}
-          title={t("tools.title")}
-          highlight={t("tools.titleHighlight")}
-          subtitle={t("tools.subtitle")}
-        />
+        <header className="max-w-2xl">
+          <p className="eyebrow mb-3">{t("kicker.playground")}</p>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            {t("tools.title")}{" "}
+            <span className="gradient-text">{t("tools.titleHighlight")}</span>
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-ink-500 dark:text-ink-400">
+            {t("tools.subtitle")}
+          </p>
+        </header>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[15rem_1fr]">
           <div
@@ -94,7 +97,7 @@ export default function Tools() {
                   onClick={() => setActiveTool(tool.id)}
                   className={`flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors lg:w-full ${
                     isActive
-                      ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-md"
+                      ? "bg-primary-600 text-white"
                       : "border border-black/[0.06] bg-white/60 text-ink-600 hover:text-ink-900 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300 dark:hover:text-white"
                   }`}
                 >

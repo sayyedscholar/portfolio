@@ -4,41 +4,42 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Primary — sky */
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-200: #bae6fd;
-  --color-primary-300: #7dd3fc;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-primary-800: #075985;
-  --color-primary-900: #0c4a6e;
+  /* Primary — indigo */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
 
-  /* Accent — violet */
-  --color-accent-50: #f5f3ff;
-  --color-accent-100: #ede9fe;
-  --color-accent-200: #ddd6fe;
-  --color-accent-300: #c4b5fd;
-  --color-accent-400: #a78bfa;
-  --color-accent-500: #8b5cf6;
-  --color-accent-600: #7c3aed;
-  --color-accent-700: #6d28d9;
-  --color-accent-800: #5b21b6;
-  --color-accent-900: #4c1d95;
+  /* Accent — cyan, used sparingly */
+  --color-accent-50: #ecfeff;
+  --color-accent-100: #cffafe;
+  --color-accent-200: #a5f3fc;
+  --color-accent-300: #67e8f9;
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+  --color-accent-600: #0891b2;
+  --color-accent-700: #0e7490;
+  --color-accent-800: #155e75;
+  --color-accent-900: #164e63;
 
-  --color-ink-50: #f8fafc;
-  --color-ink-100: #f1f5f9;
-  --color-ink-200: #e2e8f0;
-  --color-ink-300: #cbd5e1;
-  --color-ink-400: #94a3b8;
-  --color-ink-500: #64748b;
-  --color-ink-600: #475569;
-  --color-ink-700: #334155;
-  --color-ink-800: #1e293b;
-  --color-ink-900: #0f172a;
-  --color-ink-950: #060b16;
+  /* Neutral — zinc */
+  --color-ink-50: #fafafa;
+  --color-ink-100: #f4f4f5;
+  --color-ink-200: #e4e4e7;
+  --color-ink-300: #d4d4d8;
+  --color-ink-400: #a1a1aa;
+  --color-ink-500: #71717a;
+  --color-ink-600: #52525b;
+  --color-ink-700: #3f3f46;
+  --color-ink-800: #27272a;
+  --color-ink-900: #18181b;
+  --color-ink-950: #09090b;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
@@ -46,16 +47,16 @@
 @layer base {
   :root {
     color-scheme: light;
-    --page: #fbfcff;
+    --page: #fafafa;
     --page-raised: #ffffff;
-    --hairline: rgba(15, 23, 42, 0.08);
+    --hairline: #e4e4e7;
   }
 
   .dark {
     color-scheme: dark;
-    --page: #070b14;
-    --page-raised: #0d1424;
-    --hairline: rgba(148, 163, 184, 0.14);
+    --page: #09090b;
+    --page-raised: #18181b;
+    --hairline: #27272a;
   }
 
   * {
@@ -81,7 +82,7 @@
     color: var(--color-ink-100);
   }
 
-  /* Soft ambient light instead of a wall of animated icons. */
+  /* A single, very quiet ambient light. */
   body::before {
     content: "";
     position: fixed;
@@ -89,18 +90,18 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(60rem 40rem at 12% -8%, rgba(14, 165, 233, 0.12), transparent 60%),
-      radial-gradient(50rem 36rem at 92% 8%, rgba(139, 92, 246, 0.1), transparent 62%);
+      radial-gradient(52rem 34rem at 18% -6%, rgba(99, 102, 241, 0.08), transparent 62%),
+      radial-gradient(40rem 30rem at 88% 2%, rgba(6, 182, 212, 0.05), transparent 64%);
   }
 
   .dark body::before {
     background:
-      radial-gradient(60rem 40rem at 12% -8%, rgba(14, 165, 233, 0.16), transparent 60%),
-      radial-gradient(50rem 36rem at 92% 8%, rgba(139, 92, 246, 0.14), transparent 62%);
+      radial-gradient(52rem 34rem at 18% -6%, rgba(99, 102, 241, 0.14), transparent 62%),
+      radial-gradient(40rem 30rem at 88% 2%, rgba(34, 211, 238, 0.07), transparent 64%);
   }
 
   ::selection {
-    background: rgba(14, 165, 233, 0.22);
+    background: rgba(99, 102, 241, 0.25);
   }
 
   :focus-visible {
@@ -165,20 +166,28 @@
   .gradient-text {
     background-image: linear-gradient(
       100deg,
-      var(--color-primary-500) 0%,
-      var(--color-accent-500) 55%,
-      var(--color-primary-600) 100%
+      var(--color-primary-700) 0%,
+      var(--color-primary-500) 55%,
+      var(--color-accent-600) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
+  .dark .gradient-text {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-primary-300) 0%,
+      var(--color-primary-400) 55%,
+      var(--color-accent-300) 100%
+    );
+  }
+
   .card {
     border-radius: 1rem;
     border: 1px solid var(--hairline);
-    background-color: color-mix(in oklab, var(--page-raised) 88%, transparent);
-    backdrop-filter: blur(6px);
+    background-color: var(--page-raised);
   }
 
   .eyebrow {
@@ -215,13 +224,14 @@
   }
 
   .btn-primary {
-    background-image: linear-gradient(100deg, var(--color-primary-500), var(--color-accent-500));
+    background-color: var(--color-primary-600);
     color: #fff;
-    box-shadow: 0 10px 24px -12px rgba(14, 165, 233, 0.65);
+    box-shadow: 0 10px 24px -16px rgba(79, 70, 229, 0.8);
   }
 
   .btn-primary:hover {
-    box-shadow: 0 16px 32px -14px rgba(139, 92, 246, 0.6);
+    background-color: var(--color-primary-500);
+    box-shadow: 0 16px 32px -18px rgba(79, 70, 229, 0.75);
   }
 
   .btn-secondary {
@@ -259,7 +269,7 @@
   .field:focus {
     outline: none;
     border-color: var(--color-primary-500);
-    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
   }
 
   .chip {

@@ -12,6 +12,7 @@ export const ar = {
     optional: "اختياري",
   },
   nav: {
+    playground: "الملعب",
     home: "الرئيسية",
     about: "عني",
     journey: "الرحلة",

@@ -30,10 +30,11 @@ export default function Footer() {
   ).toUpperCase();
 
   const links = [
-    { href: "#about", label: t("nav.about") },
-    { href: "#journey", label: t("nav.journey") },
-    { href: "#projects", label: t("nav.projects") },
-    { href: "#contact", label: t("nav.contact") },
+    { href: "/#about", label: t("nav.about") },
+    { href: "/#journey", label: t("nav.journey") },
+    { href: "/#projects", label: t("nav.projects") },
+    { href: "/playground", label: t("nav.playground") },
+    { href: "/#contact", label: t("nav.contact") },
     { href: "/resume", label: t("hero.resume") },
   ];
 
@@ -42,8 +43,8 @@ export default function Footer() {
       <div className="shell py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <a href="#home" className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 text-sm font-bold text-white">
+            <a href="/" className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary-600 text-sm font-bold text-white">
                 {initials.split("").join(language === "en" ? "" : " ")}
               </span>
               <span className="font-semibold tracking-tight">

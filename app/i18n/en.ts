@@ -12,6 +12,7 @@ export const en = {
     optional: "Optional",
   },
   nav: {
+    playground: "Playground",
     home: "Home",
     about: "About",
     journey: "Journey",

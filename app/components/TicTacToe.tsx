@@ -156,7 +156,7 @@ export default function TicTacToe() {
         className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl font-bold text-3xl sm:text-4xl flex items-center justify-center transition-all duration-300 ${
           value
             ? isWinningCell
-              ? "bg-gradient-to-br from-primary-500 to-accent-500 text-white shadow-lg"
+              ? "bg-primary-600 text-white shadow-lg"
               : "bg-white dark:bg-gray-800 shadow-md"
             : "bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800 shadow-sm hover:shadow-md"
         }`}
@@ -256,7 +256,7 @@ export default function TicTacToe() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={resetGame}
-        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-lg font-semibold hover:shadow-lg transition-all"
+        className="flex items-center gap-2 px-6 py-3 bg-primary-600 text-white rounded-lg font-semibold transition-colors hover:bg-primary-500"
       >
         <FaRedo className="w-5 h-5" />
         {t("tools.tictactoe.newGame")}

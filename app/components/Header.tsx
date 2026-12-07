@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { FiMenu, FiX } from "react-icons/fi";
 import { HiOutlineMoon, HiOutlineSun } from "react-icons/hi2";
 import { useTheme } from "./ThemeProvider";
@@ -9,11 +10,12 @@ import { useProfile } from "../lib/data";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const links = [
-  { href: "#about", key: "nav.about" },
-  { href: "#journey", key: "nav.journey" },
-  { href: "#projects", key: "nav.projects" },
-  { href: "#skills", key: "nav.skills" },
-  { href: "#contact", key: "nav.contact" },
+  { href: "/#about", id: "about", key: "nav.about" },
+  { href: "/#journey", id: "journey", key: "nav.journey" },
+  { href: "/#projects", id: "projects", key: "nav.projects" },
+  { href: "/playground", id: "playground", key: "nav.playground" },
+  { href: "/#skills", id: "skills", key: "nav.skills" },
+  { href: "/#contact", id: "contact", key: "nav.contact" },
 ];
 
 export default function Header() {
@@ -28,6 +30,13 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const activeId = onHome
+    ? active
+    : pathname === "/playground"
+      ? "playground"
+      : "home";
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8);
@@ -73,10 +82,10 @@ export default function Header() {
     >
       <div className="shell flex h-16 items-center justify-between gap-3">
         <a
-          href="#home"
+          href="/"
           className="flex shrink-0 items-center gap-2.5 rounded-lg"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 text-sm font-bold text-white shadow-sm">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary-600 text-sm font-bold text-white shadow-sm">
             {initials.split("").join(language === "en" ? "" : " ")}
           </span>
           <span className="hidden text-[0.95rem] font-semibold tracking-tight sm:block">
@@ -89,10 +98,10 @@ export default function Header() {
 
         <nav
           aria-label={t("header.mainNav")}
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {links.map((link) => {
-            const isActive = active === link.href.slice(1);
+            const isActive = activeId === link.id;
             return (
               <a
                 key={link.href}
@@ -134,7 +143,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsOpen((open) => !open)}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-black/[0.06] bg-white/70 text-ink-700 md:hidden dark:border-white/10 dark:bg-white/5 dark:text-ink-200"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-black/[0.06] bg-white/70 text-ink-700 lg:hidden dark:border-white/10 dark:bg-white/5 dark:text-ink-200"
             aria-label={isOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
@@ -151,7 +160,7 @@ export default function Header() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-black/[0.06] bg-white/95 px-5 pb-6 pt-3 backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-ink-950/95"
+          className="border-t border-black/[0.06] bg-white/95 px-5 pb-6 pt-3 backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-ink-950/95"
         >
           <nav aria-label={t("header.mobileNav")} className="flex flex-col">
             {links.map((link) => (

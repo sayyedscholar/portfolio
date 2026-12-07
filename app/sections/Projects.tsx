@@ -120,21 +120,10 @@ export default function Projects() {
               >
                 <Link
                   href={`/work/${slug}`}
-                  className={`card group relative flex h-full flex-col overflow-hidden p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary-300/70 hover:shadow-[0_18px_40px_-30px_rgba(2,132,199,0.7)] dark:hover:border-primary-400/40 sm:p-6 ${
-                    featured
-                      ? "bg-[linear-gradient(135deg,rgba(14,165,233,0.06),transparent_45%,rgba(139,92,246,0.06))]"
-                      : ""
+                  className={`card group relative flex h-full flex-col overflow-hidden p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-[0_18px_40px_-30px_rgba(24,24,27,0.35)] dark:hover:border-primary-500/40 dark:hover:shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)] sm:p-6 ${
+                    featured ? "bg-primary-50/50 dark:bg-primary-500/[0.05]" : ""
                   }`}
                 >
-                  <span
-                    aria-hidden
-                    className={`pointer-events-none absolute -top-4 end-3 select-none font-mono text-[5.5rem] font-bold leading-none text-ink-900/[0.035] dark:text-white/[0.045] ${
-                      featured ? "hidden" : ""
-                    }`}
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
                   <div className="relative flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-ink-500 dark:text-ink-400">
                       {project.platform}

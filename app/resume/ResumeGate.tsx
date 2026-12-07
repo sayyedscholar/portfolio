@@ -294,7 +294,7 @@ export default function ResumeGate() {
               >
                 <div
                   aria-hidden
-                  className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(14,165,233,0.22),transparent_72%)] blur-2xl dark:bg-[radial-gradient(closest-side,rgba(56,189,248,0.28),transparent_72%)]"
+                  className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.2),transparent_72%)] blur-2xl dark:bg-[radial-gradient(closest-side,rgba(129,140,248,0.26),transparent_72%)]"
                 />
 
                 <div

@@ -37,7 +37,7 @@ export default function Testimonials() {
               <figcaption className="mt-6 flex items-center gap-3 border-t border-black/[0.06] pt-5 dark:border-white/10">
                 <span
                   aria-hidden
-                  className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-primary-500 to-accent-500 text-sm font-bold text-white"
+                  className="grid h-10 w-10 place-items-center rounded-full bg-primary-600 text-sm font-bold text-white"
                 >
                   {testimonial.name.charAt(0)}
                 </span>

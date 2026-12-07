@@ -137,9 +137,9 @@ export default function Hero() {
           >
             <div
               aria-hidden
-              className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-primary-400/25 via-accent-400/20 to-transparent blur-2xl"
+              className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgba(99,102,241,0.22),transparent_75%)] blur-2xl dark:bg-[radial-gradient(closest-side,rgba(99,102,241,0.3),transparent_75%)]"
             />
-            <div className="overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white/60 p-2 shadow-[0_30px_60px_-30px_rgba(2,132,199,0.45)] backdrop-blur dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white p-2 shadow-[0_30px_60px_-34px_rgba(24,24,27,0.35)] dark:border-white/10 dark:bg-white/[0.04]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-ink-100 dark:bg-ink-800">
                 <Image
                   src={profile.image}
