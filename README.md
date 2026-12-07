@@ -63,6 +63,8 @@ app/
   page.tsx                section composition
   resume/page.tsx         locked résumé: gate + document
   resume/ResumeGate.tsx   3D book cover, password form, UPI option
+  work/[slug]/            one case study per project, statically generated
+  lib/projects.ts         project slugs, platform groups
   api/qr/route.ts         server-generated UPI QR code
   robots.ts, sitemap.ts, manifest.ts, not-found.tsx
   sections/               Hero, About, Journey, Projects, Skills,

@@ -80,7 +80,7 @@ export default function Tools() {
             role="tablist"
             aria-label={t("tools.tablist")}
             aria-orientation="vertical"
-            className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+            className="flex min-w-0 gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
           >
             {tools.map((tool) => {
               const Icon = tool.icon;
@@ -107,7 +107,7 @@ export default function Tools() {
 
           <div
             role="tabpanel"
-            className="card min-h-[22rem] p-5 sm:p-6"
+            className="card min-h-[22rem] min-w-0 p-5 sm:p-6"
             aria-label={
               tools.find((tool) => tool.id === activeTool)
                 ? t(tools.find((tool) => tool.id === activeTool)!.nameKey)
