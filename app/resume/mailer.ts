@@ -60,8 +60,12 @@ async function sendViaEmailJs({ to, link, expiresInSeconds }: AccessEmail) {
       user_id: emailjsPublicKey,
       ...(emailjsPrivateKey ? { accessToken: emailjsPrivateKey } : {}),
       template_params: {
+        // EmailJS starter templates use {{email}} for the recipient and
+        // {{link}} for the URL; both spellings are sent so either works.
         to_email: to,
+        email: to,
         access_link: link,
+        link,
         days: Math.max(1, Math.round(expiresInSeconds / 86_400)),
         site_name: site.name,
       },

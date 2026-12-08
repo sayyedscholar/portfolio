@@ -165,10 +165,11 @@ emailed links to survive a key rotation.
 EmailJS, and the access link reuses that account. Create one more template in
 the EmailJS dashboard:
 
-1. **To Email:** `{{to_email}}`
+1. **To Email:** `{{to_email}}` (EmailJS starter templates often use
+   `{{email}}` — both are sent, so either works)
 2. **Subject:** for example `Your résumé access link`
-3. **Body:** a short message with `{{access_link}}`; `{{days}}` and
-   `{{site_name}}` are available too.
+3. **Body:** a short message with `{{access_link}}` (or `{{link}}` in the
+   starter template); `{{days}}` and `{{site_name}}` are available too.
 
 Then set `EMAILJS_RESUME_TEMPLATE_ID` in Vercel. The service ID and public key
 from the contact form are reused, so nothing else is needed. Optionally enable
