@@ -4,11 +4,13 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaRedo, FaTrophy, FaUser, FaRobot } from "react-icons/fa";
 import { FaXmark, FaCircle } from "react-icons/fa6";
+import { useLanguage } from "../lib/LanguageContext";
 
 type Player = "X" | "O" | null;
 type Board = Player[];
 
 export default function TicTacToe() {
+  const { t } = useLanguage();
   const [board, setBoard] = useState<Board>(Array(9).fill(null));
   const [isXNext, setIsXNext] = useState(true);
   const [winner, setWinner] = useState<Player>(null);
@@ -148,10 +150,13 @@ export default function TicTacToe() {
         whileHover={{ scale: value ? 1 : 1.05 }}
         whileTap={{ scale: value ? 1 : 0.95 }}
         onClick={() => handleCellClick(index)}
+        aria-label={`${t("tools.tictactoe.cell")} ${index + 1}${
+          value ? `, ${value}` : `, ${t("tools.tictactoe.empty")}`
+        }`}
         className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl font-bold text-3xl sm:text-4xl flex items-center justify-center transition-all duration-300 ${
           value
             ? isWinningCell
-              ? "bg-gradient-to-br from-primary-500 to-accent-500 text-white shadow-lg"
+              ? "bg-primary-600 text-white shadow-lg"
               : "bg-white dark:bg-gray-800 shadow-md"
             : "bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800 shadow-sm hover:shadow-md"
         }`}
@@ -182,15 +187,15 @@ export default function TicTacToe() {
       <div className="flex gap-4 sm:gap-6">
         <div className="flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/30 rounded-lg">
           <FaXmark className="w-8 h-8 sm:w-10 sm:h-10 text-primary-600 dark:text-primary-400" />
-          <span className="font-semibold text-primary-700 dark:text-primary-300">You: {scores.player}</span>
+          <span className="font-semibold text-primary-700 dark:text-primary-300">{t("tools.tictactoe.you")}: {scores.player}</span>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-lg">
-          <span className="font-semibold text-gray-700 dark:text-gray-300">Draw: {scores.draw}</span>
+          <span className="font-semibold text-gray-700 dark:text-gray-300">{t("tools.tictactoe.draw")}: {scores.draw}</span>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 bg-accent-100 dark:bg-accent-900/30 rounded-lg">
           <FaCircle className="w-8 h-8 sm:w-10 sm:h-10 text-accent-600 dark:text-accent-400" />
           <FaRobot className="w-5 h-5 text-accent-600 dark:text-accent-400" />
-          <span className="font-semibold text-accent-700 dark:text-accent-300">AI: {scores.ai}</span>
+          <span className="font-semibold text-accent-700 dark:text-accent-300">{t("tools.tictactoe.ai")}: {scores.ai}</span>
         </div>
       </div>
 
@@ -206,7 +211,7 @@ export default function TicTacToe() {
             >
               <FaTrophy className="w-6 h-6 text-yellow-500" />
               <span className={winner === "X" ? "text-primary-500" : "text-accent-500"}>
-                {winner === "X" ? "You Win!" : "AI Wins!"}
+                {winner === "X" ? t("tools.tictactoe.youWin") : t("tools.tictactoe.aiWins")}
               </span>
             </motion.div>
           ) : isBoardFull(board) ? (
@@ -217,7 +222,7 @@ export default function TicTacToe() {
               exit={{ opacity: 0 }}
               className="text-xl font-bold text-gray-600 dark:text-gray-400"
             >
-              It is a Draw!
+              {t("tools.tictactoe.drawResult")}
             </motion.span>
           ) : isThinking ? (
             <motion.span
@@ -227,7 +232,7 @@ export default function TicTacToe() {
               exit={{ opacity: 0 }}
               className="text-lg text-gray-500 dark:text-gray-400"
             >
-              AI is thinking...
+              {t("tools.tictactoe.thinking")}
             </motion.span>
           ) : (
             <motion.span
@@ -237,7 +242,7 @@ export default function TicTacToe() {
               exit={{ opacity: 0 }}
               className="text-lg text-gray-600 dark:text-gray-400"
             >
-              Your turn (X)
+              {t("tools.tictactoe.yourTurn")}
             </motion.span>
           )}
         </AnimatePresence>
@@ -251,10 +256,10 @@ export default function TicTacToe() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={resetGame}
-        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-lg font-semibold hover:shadow-lg transition-all"
+        className="flex items-center gap-2 px-6 py-3 bg-primary-600 text-white rounded-lg font-semibold transition-colors hover:bg-primary-500"
       >
         <FaRedo className="w-5 h-5" />
-        New Game
+        {t("tools.tictactoe.newGame")}
       </motion.button>
     </div>
   );

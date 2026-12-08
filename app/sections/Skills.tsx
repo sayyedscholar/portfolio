@@ -1,133 +1,49 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "../lib/LanguageContext";
-import { getSkills } from "../lib/data";
+import { useSkills } from "../lib/data";
+import SectionHeader from "../components/SectionHeader";
 
 export default function Skills() {
   const { t } = useLanguage();
-  const skills = getSkills();
-
-  // Use skills directly from portfolio.json
-  const skillsCategories = skills.categories;
+  const { categories } = useSkills();
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section
-      id="skills"
-      className="py-20 px-4 bg-white/30 dark:bg-gray-900/30 backdrop-blur-sm relative overflow-hidden"
-    >
-      {/* Cool Developer Background */}
-      <div className="absolute inset-0 -z-10 opacity-10 dark:opacity-5">
-        <div className="absolute top-10 left-10 text-6xl font-mono text-primary-500 rotate-12">
-          {"<code>"}
-        </div>
-        <div className="absolute top-32 right-20 text-5xl font-mono text-accent-500 -rotate-12">
-          {"{ }"}
-        </div>
-        <div className="absolute bottom-40 left-1/4 text-7xl font-mono text-primary-600">
-          {"</>"}
-        </div>
-        <div className="absolute top-1/3 right-10 text-4xl font-mono text-accent-600 rotate-45">
-          {"( )"}
-        </div>
-        <div className="absolute bottom-20 right-1/3 text-6xl font-mono text-primary-400 -rotate-6">
-          {"[ ]"}
-        </div>
-        <div className="absolute top-1/2 left-16 text-5xl font-mono text-accent-400 rotate-12">
-          {"</ >"}
-        </div>
-        <div className="absolute bottom-32 left-1/2 text-4xl font-mono text-primary-500">
-          {"=>"}
-        </div>
-        <div className="absolute top-20 right-1/3 text-3xl font-mono text-accent-500 -rotate-12">
-          {"/* */"}
-        </div>
+    <section id="skills" className="scroll-mt-24 py-20 sm:py-24">
+      <div className="shell">
+        <SectionHeader
+          kicker={t("kicker.toolkit")}
+          title={t("skills.title")}
+          highlight={t("skills.titleHighlight")}
+          subtitle={t("skills.subtitle")}
+        />
 
-        {/* Binary code pattern */}
-        <div className="absolute top-0 left-0 w-full h-full font-mono text-xs text-gray-400 dark:text-gray-600 leading-loose">
-          <div className="absolute top-5 left-5">
-            01001000 01100101 01101100 01101100 01101111
-          </div>
-          <div className="absolute top-16 right-10">
-            11000101 10101010 11110000 10010101
-          </div>
-          <div className="absolute bottom-10 left-20">
-            01000011 01101111 01100100 01100101
-          </div>
-          <div className="absolute bottom-24 right-32">
-            10101010 11001100 01010101 11110000
-          </div>
-        </div>
-
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px)",
-            backgroundSize: "50px 50px",
-          }}
-        ></div>
-      </div>
-
-      <div className="container mx-auto max-w-6xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white">
-            {t("skills.title")}{" "}
-            <span className="gradient-text">{t("skills.titleHighlight")}</span>
-          </h2>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-16 max-w-2xl mx-auto">
-            {t("skills.subtitle")}
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillsCategories.map((item, index) => (
+        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {categories.map((category, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] group"
+              key={category.category}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: (index % 3) * 0.05 }}
+              className="card p-5"
             >
-              <h3 className="text-xl font-bold mb-4 gradient-text group-hover:scale-105 transition-transform duration-300">
-                {item.category}
+              <h3 className="flex items-center gap-2 text-sm font-semibold">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary-500" />
+                {category.category}
               </h3>
-              <div className="flex flex-wrap gap-2">
-                {item.skills.map((skill: string, skillIndex: number) => (
-                  <span
-                    key={skillIndex}
-                    className="px-3 py-1.5 bg-gradient-to-r from-primary-50 to-accent-50 dark:from-primary-900/30 dark:to-accent-900/30 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium border border-primary-200 dark:border-primary-700 hover:scale-110 hover:shadow-md transition-all duration-200 cursor-default"
-                  >
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {category.skills.map((skill) => (
+                  <li key={skill} className="chip">
                     {skill}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </motion.div>
           ))}
         </div>
-
-        {/* Additional Highlights */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-12 grid md:grid-cols-3 gap-6"
-        >
-          {skills.stats.map((stat, index) => (
-            <div key={index} className="text-center p-6 bg-white dark:bg-gray-900 rounded-xl shadow-lg">
-              <div className="text-4xl font-bold gradient-text mb-2">{stat.value}</div>
-              <div className="text-gray-600 dark:text-gray-400">{stat.label}</div>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );

@@ -1,285 +1,245 @@
-# Amaanullah Sayyed - Portfolio Website
+# Amaanullah Sayyed — Portfolio
 
-A modern, responsive portfolio website built with Next.js, React, TypeScript, and TailwindCSS. Features SEO optimization, image optimization, accessibility enhancements, and a functional contact form.
+Personal portfolio for Amaanullah Sayyed, a full stack developer working in
+Java, PHP, .NET and modern JavaScript. Live at
+[portfolio-amaanullah.vercel.app](https://portfolio-amaanullah.vercel.app/).
 
-## ✨ Features
+The site is available in **English, Hindi, Urdu and Arabic**, with automatic
+right-to-left layout for Urdu and Arabic.
 
-### 🎨 Visual Effects
-- 🌈 **Animated Profile Photo** with rotating rainbow ring and floating particles
-- 💫 **25+ Floating Technology Icons** visible throughout the entire page
-- 🚀 **Programming-Themed Loading Screen** with typing code animations
-- 🎭 **Smooth Animations** with Framer Motion (60 FPS performance)
-- 🌓 **Dark/Light Mode** toggle with persistent preferences
+![Portfolio preview](public/og.jpg)
 
-### 🌐 Internationalization
-- 🌍 Multi-language support (English, Hindi, Urdu, Arabic)
-- 📝 RTL (Right-to-Left) support for Arabic and Urdu
+## Stack
 
-### 💻 Technical Features
-- 📱 Fully responsive design for all devices
-- ⚡ Performance optimized with Next.js Image component
-- 📧 Functional contact form with EmailJS integration
-- 🔍 SEO optimized with meta tags and Open Graph
-- ♿ Accessibility enhanced with ARIA labels and semantic HTML
-- 🚀 Easy to deploy to Vercel, Netlify, or any hosting service
+| Layer        | Choice                                              |
+| ------------ | --------------------------------------------------- |
+| Framework    | Next.js 16.4 (App Router, Turbopack)                |
+| Language     | TypeScript (strict)                                 |
+| Styling      | Tailwind CSS 4 with a small custom design layer     |
+| Motion       | Framer Motion, gated by `prefers-reduced-motion`    |
+| Icons        | React Icons                                         |
+| Forms        | React Hook Form + EmailJS (optional)                |
+| QR codes     | `qrcode` served from `/api/qr`                      |
+| Localization | Localized JSON content + `app/i18n` dictionaries    |
 
-## 📋 Sections
+## Requirements
 
-- **Loading Screen** - Programming-themed loader with cycling tech icons and typing code effect
-- **Hero** - Animated profile with rotating ring, floating particles, and 25+ technology icons
-- **About** - Professional background, journey, and core qualities
-- **Journey** - Interactive timeline of experience and education with company links
-- **Skills** - Technical expertise organized by category with hover effects
-- **Projects** - Featured projects including Afri Investment (Senior role), with live demos and tech stacks
-- **Testimonials** - Client feedback and reviews section
-- **Tools** - Interactive utilities (Password Generator, Color Picker, Quote Generator, Tic-Tac-Toe, Calculator)
-- **Payment** - Support/donation section with UPI and international options
-- **Contact** - Contact information and functional email form
+- Node.js 20.9 or newer
+- npm 10 or newer (the project ships a `package-lock.json`)
 
-## 🛠️ Tech Stack
+## Getting started
 
-- **Framework**: Next.js 16 (App Router)
-- **UI Library**: React 19
-- **Language**: TypeScript
-- **Styling**: TailwindCSS 4
-- **Animations**: Framer Motion
-- **Icons**: React Icons (FontAwesome, Material Design, Weather Icons)
-- **Forms**: React Hook Form
-- **Email Service**: EmailJS
-- **Image Optimization**: Next.js Image component
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ and npm installed
-- EmailJS account (for contact form functionality)
-
-### Installation
-
-1. **Clone the repository**
 ```bash
-git clone <repository-url>
-cd portfolio
-```
-
-2. **Install dependencies**
-```bash
-npm install
-```
-
-3. **Set up environment variables**
-
-Copy the example environment file:
-```bash
-cp .env.local.example .env.local
-```
-
-Edit `.env.local` and add your EmailJS credentials:
-```env
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-### EmailJS Setup
-
-1. Create a free account at [EmailJS](https://www.emailjs.com/)
-2. Add an email service (Gmail, Outlook, etc.)
-3. Create an email template with these variables:
-   - `{{from_name}}` - Sender's name
-   - `{{from_email}}` - Sender's email
-   - `{{subject}}` - Email subject
-   - `{{message}}` - Message content
-   - `{{to_name}}` - Your name (Amaanullah Sayyed)
-4. Get your credentials:
-   - Service ID from the Email Services page
-   - Template ID from the Email Templates page
-   - Public Key from Account > API Keys
-
-### Development
-
-Run the development server:
-```bash
+npm ci       # or: npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Copy `.env.local.example` to `.env.local` if you want to enable the EmailJS
+contact form; everything else works without configuration.
 
-## 🏗️ Build for Production
+Open <http://localhost:3000>.
+
+### Environment variables
+
+All of these are optional; the site degrades gracefully without them.
+
+| Variable                          | Purpose                                                   |
+| --------------------------------- | --------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`            | Canonical URL for metadata, Open Graph, robots and sitemap |
+| `NEXT_PUBLIC_RESUME_PASSWORD_HASH`| SHA-256 hash of the `/resume` password (see below)         |
+| `RAZORPAY_KEY_ID`                 | Razorpay key ID — switches the pay tab to automatic checkout |
+| `RAZORPAY_KEY_SECRET`             | Razorpay key secret — verifies the payment signature server-side |
+| `RESUME_ACCESS_SECRET`            | Optional secret for access cookies and emailed links (defaults to the Razorpay secret) |
+| `EMAILJS_RESUME_TEMPLATE_ID`      | EmailJS template that delivers the access link (To Email `{{to_email}}`) |
+| `EMAILJS_PRIVATE_KEY`             | Optional EmailJS private key for server-side sending       |
+| `EMAILJS_SERVICE_ID` / `EMAILJS_PUBLIC_KEY` | Optional server-side copies; the `NEXT_PUBLIC_` values are reused |
+| `SMTP_HOST` / `SMTP_PORT`         | Optional fallback mail server (defaults to Gmail, port 465) |
+| `SMTP_USER` / `SMTP_PASS`         | SMTP login — for Gmail, an App Password |
+| `RESUME_EMAIL_FROM`               | From address on the SMTP access email (defaults to `SMTP_USER`) |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID`  | EmailJS service — enables direct contact-form sending      |
+| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template with `from_name`, `from_email`, `subject`, `message`, `to_name` |
+| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`  | EmailJS public key                                        |
+
+Without the EmailJS trio the contact form falls back to opening the visitor's
+mail client with the message pre-filled — it never shows a broken state.
+
+## Project structure
+
+```
+app/
+  site.ts                 single source of truth: identity, contact, SEO
+  layout.tsx              metadata, JSON-LD, theme bootstrap, chrome
+  page.tsx                section composition
+  resume/page.tsx         locked résumé: gate + document, reads the paid cookie
+  resume/ResumeGate.tsx   3D book cover, password form, Razorpay / UPI options
+  resume/payments.ts      server-only: signature checks and access-cookie tokens
+  resume/mailer.ts        server-only: SMTP delivery of the access link
+  resume/unlock/route.ts  payment callback + emailed links → access cookie
+  api/resume/checkout     creates a ₹100 Razorpay payment link
+  api/qr/route.ts         server-generated UPI QR code
+  work/[slug]/            one case study per project, statically generated
+  playground/             interactive tools, kept off the home page
+  lib/projects.ts         project slugs, platform groups
+  robots.ts, sitemap.ts, manifest.ts, not-found.tsx
+  sections/               Hero, About, Journey, Projects, Skills,
+                          Testimonials, Contact, Payment
+  components/             Header, Footer, theme, language, shared UI
+  i18n/                   en, hi, ur, ar dictionaries
+data/portfolio.json       all content (profile, journey, skills, projects)
+docs/archive/             older upgrade notes, kept for reference
+scripts/build-assets.ps1  regenerates public/og.jpg and PWA icons
+```
+
+### Editing content
+
+Almost every visible string lives in `data/portfolio.json`. Content that needs
+translating is stored as a localized object:
+
+```json
+{ "en": "Full Stack Developer", "hi": "फुल स्टैक डेवलपर", "ur": "فل اسٹیک ڈویلپر", "ar": "مطور Full Stack" }
+```
+
+This covers the profile, stats, core qualities, journey entries, skill
+categories, projects and testimonials. Plain strings are used only for things
+that should not change between languages — technology names, company names and
+URLs. `app/lib/data.ts` resolves each field against the active language and
+falls back to English when a translation is missing.
+
+UI chrome (navigation, buttons, form labels, accessibility text and the built-in
+tools) lives in `app/i18n/en.ts`, `hi.ts`, `ur.ts` and `ar.ts`. Add a key to all
+four files when introducing new interface text.
+
+Identity, phone, email, social URLs and the canonical site URL live only in
+`app/site.ts` so they cannot drift out of sync.
+
+The résumé page and `public/og.jpg` both derive from that data:
+`/resume` is assembled from the same JSON, and `scripts/build-assets.ps1`
+redraws the social card.
+
+## Locked résumé
+
+`/resume` is presented as a book: the cover opens once the visitor enters the
+password, pays ₹100 through Razorpay, or sends a UPI transfer. It is `noindex`
+either way.
+
+**The password is yours alone.** Only a SHA-256 hash ships to the browser, so
+the password itself is never in the bundle, and it is never emailed to a buyer.
+Generate your own and paste it into `app/resume/access.ts`, or set
+`NEXT_PUBLIC_RESUME_PASSWORD_HASH` in Vercel:
 
 ```bash
-npm run build
-npm start
+npm run password:hash -- "your new password"
 ```
 
-## 🌐 Deployment
+**Buyers get a temporary link, not the password.** There are two ways to pay:
 
-### Deploy to Vercel (Recommended)
+1. **Razorpay (automatic).** With `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`
+   set, the pay tab creates a ₹100 payment link
+   (`POST /api/resume/checkout`) and redirects to it. Razorpay returns the
+   visitor to `/resume/unlock`, where the server verifies
+   `HMAC-SHA256(link_id|reference_id|status|payment_id, key_secret)` before
+   setting a signed, `HttpOnly` cookie (`resume_paid`, seven days). With
+   EmailJS or SMTP configured, the payer's address from the payment is also
+   sent a signed link that works on any device. No database and no manual step:
+   the signature is the proof.
+2. **UPI (manual, the fallback).** Without those keys the pay tab opens a UPI
+   intent for ₹100 (or shows a QR) plus an "email the receipt" link. After the
+   money arrives, generate a link and send it to the buyer:
 
-1. Push your code to GitHub
-2. Visit [Vercel](https://vercel.com) and import your repository
-3. Add environment variables in Vercel dashboard:
-   - `NEXT_PUBLIC_EMAILJS_SERVICE_ID`
-   - `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`
-   - `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`
-4. Deploy!
+   ```bash
+   npm run access:link -- 7   # days of access
+   ```
 
-### Deploy to Netlify
+   The link expires by itself and reveals nothing about your password.
 
-1. Push your code to GitHub
-2. Visit [Netlify](https://netlify.com) and import your repository
-3. Build settings:
-   - Build command: `npm run build`
-   - Publish directory: `.next`
-4. Add environment variables in Netlify dashboard
-5. Deploy!
+Both options stay available: the manual UPI block is collapsed under "Pay by UPI
+instead" when the gateway is live. A `pending` or `invalid` return from Razorpay
+shows a notice instead of opening the document.
 
-## 🎯 Custom Domain Setup
+To go live, create a Razorpay account, complete KYC (PAN, Aadhaar, bank
+account), then add the two keys above in Vercel — test keys work end to end
+before KYC clears. Keep `RESUME_ACCESS_SECRET` set if you want paid cookies and
+emailed links to survive a key rotation.
 
-### Option 1: Using Vercel
+**Sending the access email.** The site already sends the contact form through
+EmailJS, and the access link reuses that account. Create one more template in
+the EmailJS dashboard:
 
-1. Go to your project settings in Vercel
-2. Navigate to "Domains"
-3. Add your custom domain (e.g., `amaanullah.dev`)
-4. Update your domain's DNS settings:
-   - Add an A record pointing to Vercel's IP: `76.76.21.21`
-   - Or add a CNAME record pointing to `cname.vercel-dns.com`
-5. Wait for DNS propagation (can take up to 48 hours)
+1. **To Email:** `{{to_email}}` (EmailJS starter templates often use
+   `{{email}}` — both are sent, so either works)
+2. **Subject:** for example `Your résumé access link`
+3. **Body:** a short message with `{{access_link}}` (or `{{link}}` in the
+   starter template); `{{days}}` and `{{site_name}}` are available too.
 
-### Option 2: Using Netlify
+Then set `EMAILJS_RESUME_TEMPLATE_ID` in Vercel. The service ID and public key
+from the contact form are reused, so nothing else is needed. Optionally enable
+**Use Private Key** under Account → Security and set `EMAILJS_PRIVATE_KEY` for
+server-only sending.
 
-1. Go to your site settings in Netlify
-2. Navigate to "Domain management"
-3. Add your custom domain
-4. Update DNS settings as instructed by Netlify
-5. Enable HTTPS (automatic with Netlify)
+A dedicated template is required because the contact-form template delivers to
+you, not to the visitor. Keep its **To Email** fixed unless you intend to email
+buyers: a variable recipient can be aimed at any address by anyone holding the
+public key. If you would rather not expose that, SMTP (`SMTP_USER`,
+`SMTP_PASS`) is supported as a fallback and EmailJS stays optional.
 
-### Recommended Domain Registrars
+Without either channel, payments still unlock the paying browser and the manual
+link flow above still works.
 
-- [Namecheap](https://www.namecheap.com) - Affordable and reliable
-- [Google Domains](https://domains.google) - Easy integration
-- [Cloudflare](https://www.cloudflare.com) - Free DNS and CDN
+The password unlocks for the browser tab (`sessionStorage`, key
+`resume:unlocked`); a verified payment unlocks for a week in that browser, and
+the emailed link can be opened elsewhere within its seven days. These are
+presentation gates, not real security — the résumé is built from
+`data/portfolio.json`, which is public in this repo. They keep casual visitors,
+crawlers and link previews out, nothing more.
 
-### Update SEO Settings
+## Localization
 
-After setting up your custom domain, update these files:
+- Four locales: `en` (default), `hi`, `ur` and `ar`.
+- The selected language is stored in `localStorage` under `language` and
+  restored on the next visit. English is rendered first so crawlers and
+  no-JS visitors always get readable content.
+- `<html lang>` and `<html dir>` are updated on every switch; Urdu and Arabic
+  render right-to-left.
+- The theme follows the same pattern and is stored under `theme`.
+- Every UI string has an English fallback, so a partial dictionary never breaks
+  the page.
 
-1. **`app/layout.tsx`** - Update the `url` in OpenGraph metadata:
-```typescript
-openGraph: {
-  url: 'https://yourdomain.com',
-  // ...
-}
+## Scripts
+
+```bash
+npm run dev        # development server
+npm run build      # production build
+npm run start      # serve the production build
+npm run typecheck  # tsc --noEmit
+npm run password:hash -- "new password"   # hash for /resume access
+npm run access:link -- 7                  # send a buyer a 7-day access link
 ```
 
-2. **`app/layout.tsx`** - Update canonical URL:
-```typescript
-alternates: {
-  canonical: 'https://yourdomain.com',
-}
-```
+## Continuous integration
 
-## 🔧 Customization
+`.github/workflows/ci.yml` runs `npm ci`, `npm run typecheck` and `npm run build`
+on every push and pull request to `main`.
 
-### Update Personal Information
+## Accessibility & performance notes
 
-1. **Contact Details** - Edit `app/sections/Contact.tsx`
-2. **Social Links** - Edit `app/sections/Hero.tsx`
-3. **Projects** - Edit `app/sections/Projects.tsx`
-4. **Experience** - Edit `app/sections/Journey.tsx`
-5. **Skills** - Edit `app/sections/Skills.tsx`
+- Server-rendered content never depends on client-side i18n initialisation.
+- The language switch updates `lang` and `dir`, and every control has a
+  translated accessible name.
+- Every animation respects `prefers-reduced-motion`.
+- Single `<h1>`, ordered headings, labelled controls and a translated skip link.
+- Print stylesheet on `/resume` produces a clean PDF via the browser.
+- Images are served through `next/image` with AVIF/WebP.
 
-### Update Profile Picture
+## Deployment
 
-Replace `public/profile.jpg` with your own image (recommended size: 400x400px)
+Any host that supports Next.js works; the repo is set up for Vercel.
 
-### Update Favicon
+1. Import the repository into Vercel.
+2. Add the environment variables above (Production and Preview).
+3. Deploy — `robots.txt`, `sitemap.xml` and the web manifest are generated
+   automatically from the App Router routes.
 
-Replace `public/favicon.svg` with your own icon
+## License
 
-### Translations
-
-Edit translation files in `app/i18n/`:
-- `en.ts` - English
-- `hi.ts` - Hindi
-- `ur.ts` - Urdu
-- `ar.ts` - Arabic
-
-## 📚 Documentation
-
-Detailed documentation is available in the `/docs` folder:
-- **HERO_ENHANCEMENT.md** - Animated profile photo and floating technologies
-- **COOL_LOADING_SCREEN.md** - Programming-themed loading screen
-- **ENHANCED_VISIBILITY_UPDATE.md** - Technology icons and global visibility
-- **LAUNCH_CHECKLIST.md** - Pre-launch checklist and testing guide
-
-## 📊 SEO Optimization
-
-The portfolio includes:
-- ✅ Meta tags (title, description, keywords)
-- ✅ Open Graph tags for social media previews
-- ✅ Twitter Card tags
-- ✅ Canonical URLs
-- ✅ Structured data ready
-- ✅ Semantic HTML
-- ✅ Image optimization with Next.js Image
-- ✅ Sitemap ready (add `sitemap.xml` in public folder)
-
-### Add Google Analytics (Optional)
-
-1. Get your GA4 Measurement ID
-2. Add to `app/layout.tsx`:
-```typescript
-<Script
-  src={`https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID`}
-  strategy="afterInteractive"
-/>
-```
-
-## ♿ Accessibility Features
-
-- Semantic HTML structure
-- ARIA labels on interactive elements
-- Alt text on all images
-- Keyboard navigation support
-- Color contrast compliance
-- Screen reader friendly
-
-## 📝 License
-
-© 2024 Amaanullah Sayyed. All rights reserved.
-
-## 📧 Contact
-
-- **Email**: sayyedscholar@gmail.com
-- **Phone**: +91 9503240195
-- **GitHub**: [@sayyedscholar](https://github.com/sayyedscholar)
-- **LinkedIn**: [Amaanullah Sayyed](https://in.linkedin.com/in/amaanullah-sayyed-aa320ab0)
-- **Location**: Mumbai, India | Dubai, UAE
-
-## 🌟 Special Features
-
-### Animated Hero Section
-- Rotating rainbow ring around profile photo (360° every 20 seconds)
-- 8 floating particles orbiting the photo
-- 25+ technology icons floating across the page with smooth animations
-- Code symbols (`</>`, `{}`, `[]`, `()`) decorating the background
-- All animations optimized for 60 FPS performance
-
-### Loading Screen
-- Cycles through 8 major technologies (PHP, Java, JavaScript, React, Flutter, Node.js, MySQL, Git)
-- Real-time code typing animation with developer messages
-- Technology grid highlighting current tech
-- Gradient progress bar with shimmer effect
-- Floating code symbols and animated corner brackets
-
-### Global Technology Visibility
-- Technologies visible throughout entire page (not just hero section)
-- Fixed position background that follows scrolling
-- Each technology has its own brand-accurate icon and color
-- Creates an immersive, professional experience
-
----
-
-Built with ❤️ using Next.js, TypeScript, and TailwindCSS
+Content and photographs are © Amaanullah Sayyed. The code is available for
+reference; please don't republish the site wholesale as your own.

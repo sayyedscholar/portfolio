@@ -31,6 +31,7 @@ export const useProfile = () => {
     name: getLocalizedText(p.name as MultiLangText, language),
     title: getLocalizedText(p.title as MultiLangText, language),
     description: getLocalizedText(p.description as MultiLangText, language),
+    location: getLocalizedText(p.location as MultiLangText, language),
   };
 };
 
@@ -42,6 +43,9 @@ export const useAbout = () => {
     subtitle: getLocalizedText(a.subtitle as MultiLangText, language),
     journeyTitle: getLocalizedText(a.journeyTitle as MultiLangText, language),
     descriptions: a.descriptions.map(d => getLocalizedText(d as MultiLangText, language)),
+    coreQualities: a.coreQualities.map(q =>
+      getLocalizedText(q as MultiLangText, language)
+    ),
     highlights: a.highlights.map(h => ({
       ...h,
       title: getLocalizedText(h.title as MultiLangText, language),
@@ -81,6 +85,10 @@ export const useSkills = () => {
   const s = data.skills;
   return {
     ...s,
+    stats: s.stats.map(stat => ({
+      ...stat,
+      label: getLocalizedText(stat.label as MultiLangText, language),
+    })),
     categories: s.categories.map(c => ({
       ...c,
       category: getLocalizedText(c.category as MultiLangText, language),
@@ -88,12 +96,23 @@ export const useSkills = () => {
   };
 };
 
+export const useTestimonials = () => {
+  const { language } = useLanguage();
+  return data.testimonials.map((testimonial) => ({
+    ...testimonial,
+    role: getLocalizedText(testimonial.role as MultiLangText, language),
+    content: getLocalizedText(testimonial.content as MultiLangText, language),
+  }));
+};
+
 export const useProjects = () => {
   const { language } = useLanguage();
   return data.projects.map(p => ({
     ...p,
     title: getLocalizedText(p.title as MultiLangText, language),
+    platform: getLocalizedText(p.platform as MultiLangText, language),
     description: getLocalizedText(p.description as MultiLangText, language),
+    role: getLocalizedText(p.role as MultiLangText, language),
     features: p.features?.map((f: MultiLangText) =>
       typeof f === 'string' ? f : getLocalizedText(f, language)
     ) || [],

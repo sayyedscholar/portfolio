@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaCopy, FaCheck, FaPalette, FaRedo } from "react-icons/fa";
+import { useLanguage } from "../lib/LanguageContext";
 
 export default function ColorPicker() {
+  const { t } = useLanguage();
   const [color, setColor] = useState("#6366f1");
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -149,7 +151,7 @@ export default function ColorPicker() {
           value={color}
           onChange={(e) => setColor(e.target.value)}
           className="w-16 h-12 rounded-xl cursor-pointer border-2 border-gray-200 dark:border-gray-700"
-          aria-label="Choose color"
+          aria-label={t("tools.colour.choose")}
         />
         <input
           type="text"
@@ -157,13 +159,14 @@ export default function ColorPicker() {
           onChange={(e) => setColor(e.target.value)}
           className="flex-1 px-4 py-2 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 font-mono text-gray-800 dark:text-gray-200 outline-none focus:border-primary-500"
           maxLength={7}
-          aria-label="Color hex value"
+          aria-label={t("tools.colour.hexValue")}
         />
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={generateRandomColor}
-          className="px-4 py-2 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-xl font-semibold hover:shadow-lg transition-all"
+          aria-label={t("tools.colour.random")}
+          className="px-4 py-2 bg-primary-600 text-white rounded-xl font-semibold hover:bg-primary-500 transition-colors"
         >
           <FaRedo className="w-5 h-5" />
         </motion.button>
@@ -171,7 +174,7 @@ export default function ColorPicker() {
 
       {/* Color Shades */}
       <div className="w-full">
-        <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Shades</h4>
+        <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">{t("tools.colour.shades")}</h4>
         <div className="grid grid-cols-11 gap-1">
           {generateShades().map((shade, index) => (
             <button
@@ -185,7 +188,7 @@ export default function ColorPicker() {
               }}
               className="h-10 rounded-lg relative group"
               style={{ backgroundColor: shade.color }}
-              title={`Lightness: ${shade.lightness}%`}
+              title={`${t("tools.colour.lightness")}: ${shade.lightness}%`}
             >
               <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 text-xs font-bold bg-black/50 text-white rounded-lg">
                 {shade.lightness}%
@@ -197,7 +200,7 @@ export default function ColorPicker() {
 
       {/* Preset Colors */}
       <div className="w-full">
-        <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Presets</h4>
+        <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">{t("tools.colour.presets")}</h4>
         <div className="flex flex-wrap gap-2">
           {[
             "#ef4444", "#f97316", "#f59e0b", "#84cc16", "#22c55e",
@@ -210,7 +213,7 @@ export default function ColorPicker() {
               onClick={() => setColor(presetColor)}
               className="w-10 h-10 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:scale-110 transition-transform"
               style={{ backgroundColor: presetColor }}
-              aria-label={`Select color ${presetColor}`}
+              aria-label={`${t("tools.colour.choose")} ${presetColor}`}
             />
           ))}
         </div>

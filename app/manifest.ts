@@ -1,19 +1,33 @@
 import type { MetadataRoute } from "next";
+import { site } from "./site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Amaanullah Sayyed - Portfolio",
-    short_name: "AS Portfolio",
-    description: "Full Stack Developer Portfolio - PHP, Java, JavaScript, Flutter, and more",
+    name: `${site.name} — ${site.role}`,
+    short_name: "Amaanullah",
+    description: `Portfolio of ${site.name}, ${site.role}.`,
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#3b82f6",
+    background_color: "#070b14",
+    theme_color: "#0ea5e9",
     icons: [
       {
-        src: "/favicon.svg",
-        sizes: "32x32 48x48 64x64 96x96 128x128 192x192 256x256 512x512",
-        type: "image/svg+xml",
+        src: "/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
       },
     ],
   };

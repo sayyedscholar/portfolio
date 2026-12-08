@@ -1,75 +1,108 @@
-'use client'
+"use client";
 
-import { createContext, useContext, useEffect, useState } from 'react'
-import { translations } from '../i18n/translations'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { translations } from "../i18n/translations";
 
-type Language = 'en' | 'hi' | 'ur' | 'ar'
+export type Language = "en" | "hi" | "ur" | "ar";
 
-type LanguageContextType = {
-  language: Language
-  setLanguage: (lang: Language) => void
-  t: (key: string) => string
-  isRTL: boolean
+export const LANGUAGES: Language[] = ["en", "hi", "ur", "ar"];
+export const RTL_LANGUAGES: Language[] = ["ur", "ar"];
+
+type LanguageContextValue = {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+  isRTL: boolean;
+};
+
+const isLanguage = (value: string | null): value is Language =>
+  value !== null && (LANGUAGES as string[]).includes(value);
+
+/**
+ * Resolve a dotted key against a dictionary. Missing keys fall back to
+ * English and then to the key itself, so a partial translation never
+ * renders an empty element.
+ */
+function translate(language: Language, key: string): string {
+  const read = (dictionary: unknown): unknown =>
+    key.split(".").reduce<unknown>((value, part) => {
+      if (value && typeof value === "object" && part in value) {
+        return (value as Record<string, unknown>)[part];
+      }
+      return undefined;
+    }, dictionary);
+
+  const localized = read(translations[language]);
+  if (typeof localized === "string") return localized;
+
+  const fallback = read(translations.en);
+  if (typeof fallback === "string") return fallback;
+
+  if (process.env.NODE_ENV !== "production") {
+    console.warn(`[i18n] Missing translation key: ${key}`);
+  }
+  return key;
 }
 
-const LanguageContext = createContext<LanguageContextType>({
-  language: 'en',
+const LanguageContext = createContext<LanguageContextValue>({
+  language: "en",
   setLanguage: () => {},
-  t: (key: string) => key,
+  t: (key: string) => translate("en", key),
   isRTL: false,
-})
+});
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en')
-  const [mounted, setMounted] = useState(false)
+  // English on the server and on first paint, so the prerendered HTML is
+  // readable to crawlers, social previews and no-JS visitors.
+  const [language, setLanguageState] = useState<Language>("en");
+
+  const applyDocumentLanguage = useCallback((lang: Language) => {
+    const root = document.documentElement;
+    root.lang = lang;
+    root.dir = RTL_LANGUAGES.includes(lang) ? "rtl" : "ltr";
+  }, []);
 
   useEffect(() => {
-    setMounted(true)
-    const savedLang = localStorage.getItem('language') as Language
-    if (savedLang && ['en', 'hi', 'ur', 'ar'].includes(savedLang)) {
-      setLanguageState(savedLang)
-      updateDirection(savedLang)
+    const saved = localStorage.getItem("language");
+    if (isLanguage(saved) && saved !== "en") {
+      setLanguageState(saved);
+      applyDocumentLanguage(saved);
     }
-  }, [])
+  }, [applyDocumentLanguage]);
 
-  const updateDirection = (lang: Language) => {
-    const isRTL = lang === 'ar' || lang === 'ur'
-    document.documentElement.dir = isRTL ? 'rtl' : 'ltr'
-    document.documentElement.lang = lang
-  }
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang)
-    localStorage.setItem('language', lang)
-    updateDirection(lang)
-  }
-
-  const t = (key: string): string => {
-    const keys = key.split('.')
-    let value: any = translations[language]
-    
-    for (const k of keys) {
-      if (value && typeof value === 'object' && k in value) {
-        value = value[k]
-      } else {
-        return key
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      setLanguageState(lang);
+      try {
+        localStorage.setItem("language", lang);
+      } catch {
+        // Private mode / storage disabled — language still applies for the visit.
       }
-    }
-    
-    return typeof value === 'string' ? value : key
-  }
+      applyDocumentLanguage(lang);
+    },
+    [applyDocumentLanguage],
+  );
 
-  const isRTL = language === 'ar' || language === 'ur'
-
-  if (!mounted) {
-    return <>{children}</>
-  }
+  const value = useMemo<LanguageContextValue>(
+    () => ({
+      language,
+      setLanguage,
+      t: (key: string) => translate(language, key),
+      isRTL: RTL_LANGUAGES.includes(language),
+    }),
+    [language, setLanguage],
+  );
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t, isRTL }}>
-      {children}
-    </LanguageContext.Provider>
-  )
+    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
+  );
 }
 
-export const useLanguage = () => useContext(LanguageContext)
+export const useLanguage = () => useContext(LanguageContext);

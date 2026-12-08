@@ -1,9 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { FaBriefcase, FaGraduationCap, FaAward, FaExternalLinkAlt } from "react-icons/fa";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  FaBriefcase,
+  FaGraduationCap,
+  FaAward,
+  FaArrowUpRightFromSquare,
+} from "react-icons/fa6";
 import { useLanguage } from "../lib/LanguageContext";
 import { useJourney } from "../lib/data";
+import SectionHeader from "../components/SectionHeader";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   work: FaBriefcase,
@@ -14,132 +20,114 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 export default function Journey() {
   const { t } = useLanguage();
   const timeline = useJourney();
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section id="journey" className="py-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white">
-            {t("journey.title")}{" "}
-            <span className="gradient-text">{t("journey.titleHighlight")}</span>
-          </h2>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-16 max-w-2xl mx-auto">
-            {t("journey.subtitle")}
-          </p>
-        </motion.div>
+    <section
+      id="journey"
+      className="scroll-mt-24 border-y border-black/[0.06] bg-white/40 py-20 sm:py-24 dark:border-white/10 dark:bg-white/[0.02]"
+    >
+      <div className="shell">
+        <SectionHeader
+          kicker={t("kicker.experience")}
+          title={t("journey.title")}
+          highlight={t("journey.titleHighlight")}
+          subtitle={t("journey.subtitle")}
+        />
 
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 to-accent-500"></div>
+        <ol className="mt-12 space-y-3">
+          {timeline.map((item, index) => {
+            const Icon = iconMap[item.type] ?? FaBriefcase;
+            return (
+              <motion.li
+                key={`${item.title}-${index}`}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: index * 0.04 }}
+                className="grid gap-4 rounded-2xl border border-transparent px-1 py-6 sm:grid-cols-[7.5rem_1fr] sm:gap-6 sm:px-4 sm:hover:border-black/[0.06] sm:hover:bg-white/60 dark:sm:hover:border-white/10 dark:sm:hover:bg-white/[0.03]"
+              >
+                <div className="flex items-center gap-3 sm:block">
+                  <span dir="ltr"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary-500/10 px-3 py-1 text-xs font-semibold text-primary-700 dark:text-primary-300">
+                    {item.year.replace(/Present/g, t("journey.present"))}
+                  </span>
+                </div>
 
-          <div className="space-y-12">
-            {timeline.map((item, index) => {
-              const IconComponent = iconMap[item.type];
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative flex items-start gap-8"
-                >
-                  {/* Timeline Dot */}
-                  <div className="absolute left-0 w-16 h-16 bg-white dark:bg-gray-900 rounded-full border-4 border-primary-500 flex items-center justify-center z-10 flex-shrink-0">
-                    {IconComponent && <IconComponent className="w-8 h-8 text-primary-500" />}
+                <div className="relative border-s border-black/[0.08] ps-6 dark:border-white/10">
+                  <span className="absolute -start-[13px] top-1 grid h-6 w-6 place-items-center rounded-full border border-black/[0.06] bg-white text-primary-500 dark:border-white/10 dark:bg-ink-900">
+                    <Icon className="h-3 w-3" aria-hidden />
+                  </span>
+
+                  <h3 className="text-lg font-semibold leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-primary-700 dark:text-primary-300">
+                    {item.organization}
+                  </p>
+
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    {item.website && (
+                      <a
+                        href={item.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-ink-500 hover:text-primary-600 dark:text-ink-400 dark:hover:text-primary-300"
+                      >
+                        {t("journey.website")}
+                        <FaArrowUpRightFromSquare className="h-3 w-3" aria-hidden />
+                      </a>
+                    )}
+                    {"ecomSite" in item && item.ecomSite && (
+                      <a
+                        href={item.ecomSite as string}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-ink-500 hover:text-primary-600 dark:text-ink-400 dark:hover:text-primary-300"
+                      >
+                        {t("journey.ecommerce")}
+                        <FaArrowUpRightFromSquare className="h-3 w-3" aria-hidden />
+                      </a>
+                    )}
                   </div>
 
-                  {/* Content Card */}
-                  <div className="w-full ml-24">
-                    <div className="bg-white dark:bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow">
-                      <span className="inline-block px-4 py-1 bg-gradient-to-r from-primary-500 to-accent-500 text-white text-sm font-semibold rounded-full mb-3">
-                        {item.year}
-                      </span>
-                      <h3 className="text-xl font-bold mb-2 dark:text-white">{item.title}</h3>
-                      <p className="text-primary-600 dark:text-primary-400 font-medium mb-2">
-                        {item.organization}
-                      </p>
+                  {item.description && (
+                    <p className="mt-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
+                      {item.description}
+                    </p>
+                  )}
 
-                      {/* Website Links */}
-                      {item.website && (
-                        <div className="flex flex-wrap gap-2 mb-3">
-                          <a
-                            href={item.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-sm text-primary-500 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-300 transition-colors"
+                  {item.highlights && item.highlights.length > 0 && (
+                    <ul className="mt-3 space-y-1.5">
+                      {item.highlights.map((highlight, i) => {
+                        const isGovernment = highlight.includes("ZRA Smart Invoice");
+                        return (
+                          <li
+                            key={i}
+                            className="flex gap-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300"
                           >
-                            <FaExternalLinkAlt className="w-4 h-4" />
-                            <span>Website</span>
-                          </a>
-                          {'altWebsite' in item && item.altWebsite && (
-                            <a
-                              href={item.altWebsite}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-sm text-primary-500 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-300 transition-colors"
-                            >
-                              <FaExternalLinkAlt className="w-4 h-4" />
-                              <span>Alt Site</span>
-                            </a>
-                          )}
-                          {'ecomSite' in item && item.ecomSite && (
-                            <a
-                              href={item.ecomSite}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-sm text-accent-500 hover:text-accent-600 dark:text-accent-400 dark:hover:text-accent-300 transition-colors"
-                            >
-                              <FaExternalLinkAlt className="w-4 h-4" />
-                              <span>E-commerce</span>
-                            </a>
-                          )}
-                        </div>
-                      )}
-
-                      <p className="text-gray-600 dark:text-gray-400 mb-3">
-                        {item.description}
-                      </p>
-                      {item.highlights && item.highlights.length > 0 && (
-                        <div className="mt-4">
-                          <h4 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
-                            Key Achievements
-                          </h4>
-                          <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                            {item.highlights.map((highlight, i) => {
-                              const isZRA =
-                                highlight.includes("ZRA Smart Invoice");
-                              return (
-                                <li key={i} className="flex items-start gap-2">
-                                  <span className="text-primary-500 mt-1 flex-shrink-0">
-                                    •
-                                  </span>
-                                  <span className="flex-1">
-                                    {highlight}
-                                    {isZRA && (
-                                      <span className="ml-2 inline-block px-2 py-0.5 text-xs font-semibold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded">
-                                        Gov Integration
-                                      </span>
-                                    )}
-                                  </span>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
+                            <span
+                              aria-hidden
+                              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary-400"
+                            />
+                            <span>
+                              {highlight}
+                              {isGovernment && (
+                                <span className="ms-2 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[0.7rem] font-semibold text-emerald-700 dark:text-emerald-300">
+                                  {t("journey.government")}
+                                </span>
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              </motion.li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

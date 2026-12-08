@@ -1,9 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { FaCode, FaDatabase, FaGlobe, FaLaptop } from "react-icons/fa";
 import { useLanguage } from "../lib/LanguageContext";
-import { useAbout } from "../lib/data";
+import { useAbout, useSkills } from "../lib/data";
+import SectionHeader from "../components/SectionHeader";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Code2: FaCode,
@@ -15,73 +16,63 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 export default function About() {
   const { t } = useLanguage();
   const about = useAbout();
+  const { stats } = useSkills();
+  const reduceMotion = useReducedMotion();
 
-  // Use localized data directly from portfolio.json
-  const aboutMe = about.descriptions.join(" ");
-  const experienceYears = "10+";
-  const projectsCompleted = "15+";
+  const reveal = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 20 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: "-80px" },
+        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
+      };
 
   return (
-    <section
-      id="about"
-      className="py-20 px-4 bg-white/30 dark:bg-gray-900/30 backdrop-blur-sm"
-    >
-      <div className="container mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white">
-            {t("about.title")}{" "}
-            <span className="gradient-text">{t("about.titleHighlight")}</span>
-          </h2>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
-            {about.subtitle}
-          </p>
-        </motion.div>
+    <section id="about" className="scroll-mt-24 py-20 sm:py-24">
+      <div className="shell">
+        <SectionHeader
+          kicker={t("nav.about")}
+          title={t("about.title")}
+          highlight={t("about.titleHighlight")}
+          subtitle={about.subtitle}
+        />
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h2 className="text-2xl font-bold mb-4 dark:text-white">{about.journeyTitle}</h2>
-            <p className="text-gray-600 dark:text-gray-300 mb-4">
-              {aboutMe}
-            </p>
-            <div className="flex gap-4 mt-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold gradient-text">{experienceYears}</div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">Years Experience</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold gradient-text">{projectsCompleted}</div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">Projects</div>
-              </div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+          <motion.div {...reveal}>
+            <div className="space-y-4 text-[0.975rem] leading-relaxed text-ink-600 dark:text-ink-300">
+              {about.descriptions.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
+
+            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-black/[0.06] pt-6 dark:border-white/10">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+                    {stat.label}
+                  </dt>
+                  <dd className="mt-1 text-2xl font-bold tracking-tight text-ink-900 dark:text-white">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="grid grid-cols-2 gap-4"
-          >
+          <motion.div {...reveal} className="grid gap-3 sm:grid-cols-2">
             {about.highlights.map((item, index) => {
-              const IconComponent = iconMap[item.icon];
+              const Icon = iconMap[item.icon];
               return (
                 <div
-                  key={index}
-                  className="p-6 bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-xl transition-shadow"
+                  key={`${item.title}-${index}`}
+                  className="card p-5 transition-colors hover:border-primary-300 dark:hover:border-primary-700"
                 >
-                  {IconComponent && <IconComponent className="w-10 h-10 text-primary-500 mb-3" />}
-                  <h3 className="font-semibold mb-2 dark:text-white">{item.title}</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  {Icon && (
+                    <Icon className="mb-3 h-5 w-5 text-primary-500" aria-hidden />
+                  )}
+                  <h3 className="text-sm font-semibold">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
                     {item.description}
                   </p>
                 </div>
@@ -91,25 +82,17 @@ export default function About() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="bg-gradient-to-r from-primary-500 to-accent-500 rounded-2xl p-8 text-white text-center"
+          {...reveal}
+          className="mt-10 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-8 dark:border-white/10"
         >
-          <h2 className="text-2xl font-bold mb-4">
+          <h3 className="me-2 text-sm font-semibold text-ink-500 dark:text-ink-400">
             {t("about.coreQualities")}
-          </h2>
-          <div className="flex flex-wrap justify-center gap-4">
-            {about.coreQualities.map((quality) => (
-              <span
-                key={quality}
-                className="px-6 py-2 bg-white/20 backdrop-blur-sm rounded-full font-medium"
-              >
-                {quality}
-              </span>
-            ))}
-          </div>
+          </h3>
+          {about.coreQualities.map((quality) => (
+            <span key={quality} className="chip">
+              {quality}
+            </span>
+          ))}
         </motion.div>
       </div>
     </section>

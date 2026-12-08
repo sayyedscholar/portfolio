@@ -146,12 +146,12 @@ export default function CalculatorAllInOne() {
           onClick={() => setMode("calculator")}
           className={`flex-1 py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2 ${
             mode === "calculator"
-              ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white"
+              ? "bg-primary-600 text-white"
               : "bg-gray-200 dark:bg-gray-700"
           }`}
         >
           <FaCalculator className="w-5 h-5" />
-          {t("calculator.calculator") || "Calculator"}
+          {t("calculator.calculator")}
         </motion.button>
         <motion.button
           whileHover={{ scale: 1.02 }}
@@ -159,12 +159,12 @@ export default function CalculatorAllInOne() {
           onClick={() => setMode("converter")}
           className={`flex-1 py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2 ${
             mode === "converter"
-              ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white"
+              ? "bg-primary-600 text-white"
               : "bg-gray-200 dark:bg-gray-700"
           }`}
         >
           <FaArrowRightArrowLeft className="w-5 h-5" />
-          {t("calculator.converter") || "Converter"}
+          {t("calculator.converter")}
         </motion.button>
       </div>
 
@@ -229,7 +229,7 @@ export default function CalculatorAllInOne() {
                   }`}
                 >
                   <IconComponent className="w-5 h-5" />
-                  <span className="text-xs font-medium">{t(`calculator.${cat.id}`) || cat.id}</span>
+                  <span className="text-xs font-medium">{t(`calculator.${cat.id}`)}</span>
                 </motion.button>
               );
             })}
@@ -238,20 +238,20 @@ export default function CalculatorAllInOne() {
           {/* Conversion Input */}
           <div className="space-y-4">
             <div className="bg-white dark:bg-gray-900 rounded-xl p-4">
-                <label className="text-sm text-gray-600 dark:text-gray-400">From</label>
+                <label className="text-sm text-gray-600 dark:text-gray-400">{t("calculator.from")}</label>
                 <div className="flex gap-2">
                   <input
                     type="number"
                     value={fromValue}
                     onChange={(e) => setFromValue(e.target.value)}
-                    placeholder={t("calculator.value") || "Value"}
+                    placeholder={t("calculator.value")}
                     className="flex-1 p-3 bg-gray-100 dark:bg-gray-800 rounded-lg text-lg font-medium"
                   />
                   <select
   value={fromUnit}
   onChange={(e) => setFromUnit(e.target.value)}
   className="p-3 bg-white dark:bg-gray-800 rounded-lg font-medium border"
-  aria-label="From unit"
+  aria-label={t("calculator.fromUnit")}
 >
                   {Object.keys(units[conversionType]).map((unit) => (
                     <option key={unit} value={unit}>
@@ -267,13 +267,14 @@ export default function CalculatorAllInOne() {
                 whileHover={{ scale: 1.1, rotate: 180 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={handleConvert}
+                aria-label={t("calculator.convert")}
                 className="bg-primary-500 text-white p-3 rounded-full"
               >
                 <FaArrowRightArrowLeft className="w-5 h-5" />
               </motion.button>
             </div>
 
-            <label className="text-sm text-gray-600 dark:text-gray-400">To</label>
+            <label className="text-sm text-gray-600 dark:text-gray-400">{t("calculator.to")}</label>
             <div className="bg-white dark:bg-gray-900 rounded-xl p-4">
               <div className="flex gap-2">
                 <div className="flex-1 p-3 bg-gray-100 dark:bg-gray-800 rounded-lg text-lg font-medium">
@@ -283,7 +284,7 @@ export default function CalculatorAllInOne() {
                   value={toUnit}
                   onChange={(e) => setToUnit(e.target.value)}
                   className="p-3 bg-white dark:bg-gray-800 rounded-lg font-medium border"
-                  aria-label="To unit"
+                  aria-label={t("calculator.toUnit")}
                 >
                   {Object.keys(units[conversionType]).map((unit) => (
                     <option key={unit} value={unit}>

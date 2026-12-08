@@ -29,7 +29,7 @@ export default function ReadingProgressBar() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-accent-500 to-primary-500 z-[100] origin-left"
+      className="fixed top-0 left-0 right-0 h-1 bg-primary-500 z-[100] origin-left rtl:origin-right"
       style={{ scaleX }}
       initial={{ opacity: 0 }}
       animate={{ opacity: isVisible ? 1 : 0 }}
