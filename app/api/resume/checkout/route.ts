@@ -46,7 +46,9 @@ export async function POST(request: NextRequest) {
         currency: "INR",
         accept_partial: false,
         description: "Resume access",
-        reference_id: `resume-${randomUUID()}`,
+        // Razorpay caps reference_id at 40 characters; a UUID with dashes
+        // plus the prefix is 43 and is rejected with "amount: cannot be blank".
+        reference_id: `resume-${randomUUID().replaceAll("-", "")}`,
         callback_url: callbackUrl.toString(),
         callback_method: "get",
         notes: { product: "resume-access" },
