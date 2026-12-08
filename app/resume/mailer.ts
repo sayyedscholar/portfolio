@@ -1,41 +1,46 @@
-import nodemailer, { type Transporter } from "nodemailer";
 import { site } from "@/app/site";
 
 /**
  * Server-only email delivery for résumé access links.
  *
- * Credentials are optional. Without them the site still unlocks after a
- * verified payment (the cookie is the proof); the email is a convenience so
- * the buyer can open the résumé on their phone or another browser later.
+ * EmailJS is the primary sender because the site already uses it for the
+ * contact form. It needs one more template whose "To Email" is `{{to_email}}`
+ * and whose body prints `{{access_link}}` — the contact-form template delivers
+ * to the owner, so it cannot be reused here.
  *
- * Works with any SMTP provider. For Gmail, create an App Password:
- * https://myaccount.google.com/apppasswords
+ * Plain SMTP stays as an optional fallback. Without either, payments still
+ * unlock the paying browser; the email is a convenience.
  */
 
-const host = process.env.SMTP_HOST ?? "smtp.gmail.com";
-const port = Number(process.env.SMTP_PORT ?? 465);
-const user = process.env.SMTP_USER ?? "";
-const pass = process.env.SMTP_PASS ?? "";
-const from =
+const emailjsService =
+  process.env.EMAILJS_SERVICE_ID ??
+  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ??
+  "";
+const emailjsPublicKey =
+  process.env.EMAILJS_PUBLIC_KEY ??
+  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ??
+  "";
+const emailjsTemplate = process.env.EMAILJS_RESUME_TEMPLATE_ID ?? "";
+const emailjsPrivateKey = process.env.EMAILJS_PRIVATE_KEY ?? "";
+const emailjsEndpoint =
+  process.env.EMAILJS_API_URL ?? "https://api.emailjs.com/api/v1.0/email/send";
+
+const emailjsConfigured = Boolean(
+  emailjsService && emailjsPublicKey && emailjsTemplate,
+);
+
+const smtpHost = process.env.SMTP_HOST ?? "smtp.gmail.com";
+const smtpPort = Number(process.env.SMTP_PORT ?? 465);
+const smtpUser = process.env.SMTP_USER ?? "";
+const smtpPass = process.env.SMTP_PASS ?? "";
+const smtpFrom =
   process.env.RESUME_EMAIL_FROM ??
-  (user ? `${site.name} <${user}>` : "");
+  (smtpUser ? `${site.name} <${smtpUser}>` : "");
 
-export const emailConfigured = Boolean(user && pass && from);
+const smtpConfigured = Boolean(smtpUser && smtpPass && smtpFrom);
 
-let transport: Transporter | null = null;
-
-function getTransport() {
-  transport ??= nodemailer.createTransport({
-    host,
-    port: Number.isFinite(port) ? port : 465,
-    secure: port === 465,
-    auth: { user, pass },
-    connectionTimeout: 8000,
-    greetingTimeout: 8000,
-    socketTimeout: 15000,
-  });
-  return transport;
-}
+/** True when at least one channel can deliver the access link. */
+export const emailConfigured = emailjsConfigured || smtpConfigured;
 
 type AccessEmail = {
   to: string;
@@ -44,6 +49,31 @@ type AccessEmail = {
   /** TTL in seconds, shown to the buyer in days. */
   expiresInSeconds: number;
 };
+
+async function sendViaEmailJs({ to, link, expiresInSeconds }: AccessEmail) {
+  const response = await fetch(emailjsEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: emailjsService,
+      template_id: emailjsTemplate,
+      user_id: emailjsPublicKey,
+      ...(emailjsPrivateKey ? { accessToken: emailjsPrivateKey } : {}),
+      template_params: {
+        to_email: to,
+        access_link: link,
+        days: Math.max(1, Math.round(expiresInSeconds / 86_400)),
+        site_name: site.name,
+      },
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
+
+  if (!response.ok) {
+    throw new Error(`EmailJS ${response.status}: ${await response.text()}`);
+  }
+}
 
 const escapeHtml = (value: string) =>
   value.replace(
@@ -58,12 +88,9 @@ const escapeHtml = (value: string) =>
       })[char] ?? char,
   );
 
-export async function sendResumeAccessEmail({
-  to,
-  link,
-  expiresInSeconds,
-}: AccessEmail) {
-  if (!emailConfigured) return false;
+async function sendViaSmtp({ to, link, expiresInSeconds }: AccessEmail) {
+  // Loaded only when SMTP is actually configured.
+  const { default: nodemailer } = await import("nodemailer");
 
   const days = Math.max(1, Math.round(expiresInSeconds / 86_400));
   const subject = `Your résumé access link — ${site.name}`;
@@ -109,6 +136,38 @@ export async function sendResumeAccessEmail({
   </body>
 </html>`;
 
-  await getTransport().sendMail({ from, to, subject, text, html });
-  return true;
+  const transport = nodemailer.createTransport({
+    host: smtpHost,
+    port: Number.isFinite(smtpPort) ? smtpPort : 465,
+    secure: smtpPort === 465,
+    auth: { user: smtpUser, pass: smtpPass },
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 15000,
+  });
+
+  await transport.sendMail({ from: smtpFrom, to, subject, text, html });
+}
+
+export async function sendResumeAccessEmail(email: AccessEmail) {
+  if (emailjsConfigured) {
+    try {
+      await sendViaEmailJs(email);
+      return "emailjs" as const;
+    } catch (error) {
+      console.error("[resume] EmailJS delivery failed:", error);
+      if (!smtpConfigured) return false;
+    }
+  }
+
+  if (smtpConfigured) {
+    try {
+      await sendViaSmtp(email);
+      return "smtp" as const;
+    } catch (error) {
+      console.error("[resume] SMTP delivery failed:", error);
+    }
+  }
+
+  return false;
 }

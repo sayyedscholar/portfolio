@@ -50,9 +50,12 @@ All of these are optional; the site degrades gracefully without them.
 | `RAZORPAY_KEY_ID`                 | Razorpay key ID — switches the pay tab to automatic checkout |
 | `RAZORPAY_KEY_SECRET`             | Razorpay key secret — verifies the payment signature server-side |
 | `RESUME_ACCESS_SECRET`            | Optional secret for access cookies and emailed links (defaults to the Razorpay secret) |
-| `SMTP_HOST` / `SMTP_PORT`         | Mail server for the access email (defaults to Gmail, port 465) |
+| `EMAILJS_RESUME_TEMPLATE_ID`      | EmailJS template that delivers the access link (To Email `{{to_email}}`) |
+| `EMAILJS_PRIVATE_KEY`             | Optional EmailJS private key for server-side sending       |
+| `EMAILJS_SERVICE_ID` / `EMAILJS_PUBLIC_KEY` | Optional server-side copies; the `NEXT_PUBLIC_` values are reused |
+| `SMTP_HOST` / `SMTP_PORT`         | Optional fallback mail server (defaults to Gmail, port 465) |
 | `SMTP_USER` / `SMTP_PASS`         | SMTP login — for Gmail, an App Password |
-| `RESUME_EMAIL_FROM`               | From address on the access email (defaults to `SMTP_USER`) |
+| `RESUME_EMAIL_FROM`               | From address on the SMTP access email (defaults to `SMTP_USER`) |
 | `NEXT_PUBLIC_EMAILJS_SERVICE_ID`  | EmailJS service — enables direct contact-form sending      |
 | `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template with `from_name`, `from_email`, `subject`, `message`, `to_name` |
 | `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`  | EmailJS public key                                        |
@@ -135,10 +138,10 @@ npm run password:hash -- "your new password"
    (`POST /api/resume/checkout`) and redirects to it. Razorpay returns the
    visitor to `/resume/unlock`, where the server verifies
    `HMAC-SHA256(link_id|reference_id|status|payment_id, key_secret)` before
-   setting a signed, `HttpOnly` cookie (`resume_paid`, seven days). With SMTP
-   configured, the payer's address from the payment is also sent a signed link
-   that works on any device. No database and no manual step: the signature is
-   the proof.
+   setting a signed, `HttpOnly` cookie (`resume_paid`, seven days). With
+   EmailJS or SMTP configured, the payer's address from the payment is also
+   sent a signed link that works on any device. No database and no manual step:
+   the signature is the proof.
 2. **UPI (manual, the fallback).** Without those keys the pay tab opens a UPI
    intent for ₹100 (or shows a QR) plus an "email the receipt" link. After the
    money arrives, generate a link and send it to the buyer:
@@ -158,10 +161,28 @@ account), then add the two keys above in Vercel — test keys work end to end
 before KYC clears. Keep `RESUME_ACCESS_SECRET` set if you want paid cookies and
 emailed links to survive a key rotation.
 
-For the access email, set `SMTP_USER` and `SMTP_PASS` in Vercel. Gmail needs an
-[App Password](https://myaccount.google.com/apppasswords); any other SMTP
-provider works too. Without those values payments still unlock the paying
-browser and the manual link flow above still works.
+**Sending the access email.** The site already sends the contact form through
+EmailJS, and the access link reuses that account. Create one more template in
+the EmailJS dashboard:
+
+1. **To Email:** `{{to_email}}`
+2. **Subject:** for example `Your résumé access link`
+3. **Body:** a short message with `{{access_link}}`; `{{days}}` and
+   `{{site_name}}` are available too.
+
+Then set `EMAILJS_RESUME_TEMPLATE_ID` in Vercel. The service ID and public key
+from the contact form are reused, so nothing else is needed. Optionally enable
+**Use Private Key** under Account → Security and set `EMAILJS_PRIVATE_KEY` for
+server-only sending.
+
+A dedicated template is required because the contact-form template delivers to
+you, not to the visitor. Keep its **To Email** fixed unless you intend to email
+buyers: a variable recipient can be aimed at any address by anyone holding the
+public key. If you would rather not expose that, SMTP (`SMTP_USER`,
+`SMTP_PASS`) is supported as a fallback and EmailJS stays optional.
+
+Without either channel, payments still unlock the paying browser and the manual
+link flow above still works.
 
 The password unlocks for the browser tab (`sessionStorage`, key
 `resume:unlocked`); a verified payment unlocks for a week in that browser, and
