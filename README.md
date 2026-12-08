@@ -49,7 +49,10 @@ All of these are optional; the site degrades gracefully without them.
 | `NEXT_PUBLIC_RESUME_PASSWORD_HASH`| SHA-256 hash of the `/resume` password (see below)         |
 | `RAZORPAY_KEY_ID`                 | Razorpay key ID — switches the pay tab to automatic checkout |
 | `RAZORPAY_KEY_SECRET`             | Razorpay key secret — verifies the payment signature server-side |
-| `RESUME_ACCESS_SECRET`            | Optional secret for the access cookie (defaults to the Razorpay secret) |
+| `RESUME_ACCESS_SECRET`            | Optional secret for access cookies and emailed links (defaults to the Razorpay secret) |
+| `SMTP_HOST` / `SMTP_PORT`         | Mail server for the access email (defaults to Gmail, port 465) |
+| `SMTP_USER` / `SMTP_PASS`         | SMTP login — for Gmail, an App Password |
+| `RESUME_EMAIL_FROM`               | From address on the access email (defaults to `SMTP_USER`) |
 | `NEXT_PUBLIC_EMAILJS_SERVICE_ID`  | EmailJS service — enables direct contact-form sending      |
 | `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template with `from_name`, `from_email`, `subject`, `message`, `to_name` |
 | `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`  | EmailJS public key                                        |
@@ -67,7 +70,8 @@ app/
   resume/page.tsx         locked résumé: gate + document, reads the paid cookie
   resume/ResumeGate.tsx   3D book cover, password form, Razorpay / UPI options
   resume/payments.ts      server-only: signature checks and access-cookie tokens
-  resume/unlock/route.ts  Razorpay callback → verifies signature → sets cookie
+  resume/mailer.ts        server-only: SMTP delivery of the access link
+  resume/unlock/route.ts  payment callback + emailed links → access cookie
   api/resume/checkout     creates a ₹100 Razorpay payment link
   api/qr/route.ts         server-generated UPI QR code
   work/[slug]/            one case study per project, statically generated
@@ -115,31 +119,35 @@ redraws the social card.
 password, pays ₹100 through Razorpay, or sends a UPI transfer. It is `noindex`
 either way.
 
-**Set your password.** Only a SHA-256 hash ships to the browser, so the
-password itself is never in the bundle. Generate a hash and paste it into
-`app/resume/access.ts`, or set `NEXT_PUBLIC_RESUME_PASSWORD_HASH` in Vercel:
+**The password is yours alone.** Only a SHA-256 hash ships to the browser, so
+the password itself is never in the bundle, and it is never emailed to a buyer.
+Generate your own and paste it into `app/resume/access.ts`, or set
+`NEXT_PUBLIC_RESUME_PASSWORD_HASH` in Vercel:
 
 ```bash
 npm run password:hash -- "your new password"
 ```
 
-The hash committed in `app/resume/access.ts` is the default gate. Regenerate it
-with the command above and replace it before sharing the site — the password
-itself is never written down anywhere.
-
-**Paid access.** There are two ways to pay, and the site picks whichever is
-configured:
+**Buyers get a temporary link, not the password.** There are two ways to pay:
 
 1. **Razorpay (automatic).** With `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`
    set, the pay tab creates a ₹100 payment link
    (`POST /api/resume/checkout`) and redirects to it. Razorpay returns the
    visitor to `/resume/unlock`, where the server verifies
    `HMAC-SHA256(link_id|reference_id|status|payment_id, key_secret)` before
-   setting a signed, `HttpOnly` cookie (`resume_paid`, seven days). No database
-   and no manual step: the signature is the proof.
+   setting a signed, `HttpOnly` cookie (`resume_paid`, seven days). With SMTP
+   configured, the payer's address from the payment is also sent a signed link
+   that works on any device. No database and no manual step: the signature is
+   the proof.
 2. **UPI (manual, the fallback).** Without those keys the pay tab opens a UPI
-   intent for ₹100 (or shows a QR) plus an "email the receipt" link. Payments
-   are checked by hand and the password is sent to the payer.
+   intent for ₹100 (or shows a QR) plus an "email the receipt" link. After the
+   money arrives, generate a link and send it to the buyer:
+
+   ```bash
+   npm run access:link -- 7   # days of access
+   ```
+
+   The link expires by itself and reveals nothing about your password.
 
 Both options stay available: the manual UPI block is collapsed under "Pay by UPI
 instead" when the gateway is live. A `pending` or `invalid` return from Razorpay
@@ -147,14 +155,20 @@ shows a notice instead of opening the document.
 
 To go live, create a Razorpay account, complete KYC (PAN, Aadhaar, bank
 account), then add the two keys above in Vercel — test keys work end to end
-before KYC clears. Keep `RESUME_ACCESS_SECRET` set if you want paid cookies to
-survive a key rotation.
+before KYC clears. Keep `RESUME_ACCESS_SECRET` set if you want paid cookies and
+emailed links to survive a key rotation.
 
-The password only ever ships as a SHA-256 hash and unlocks for the browser tab
-(`sessionStorage`, key `resume:unlocked`); a verified payment unlocks for a week
-in that browser. Both are presentation gates, not real security — the résumé is
-built from `data/portfolio.json`, which is public in this repo. They keep casual
-visitors, crawlers and link previews out, nothing more.
+For the access email, set `SMTP_USER` and `SMTP_PASS` in Vercel. Gmail needs an
+[App Password](https://myaccount.google.com/apppasswords); any other SMTP
+provider works too. Without those values payments still unlock the paying
+browser and the manual link flow above still works.
+
+The password unlocks for the browser tab (`sessionStorage`, key
+`resume:unlocked`); a verified payment unlocks for a week in that browser, and
+the emailed link can be opened elsewhere within its seven days. These are
+presentation gates, not real security — the résumé is built from
+`data/portfolio.json`, which is public in this repo. They keep casual visitors,
+crawlers and link previews out, nothing more.
 
 ## Localization
 
@@ -176,6 +190,7 @@ npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # tsc --noEmit
 npm run password:hash -- "new password"   # hash for /resume access
+npm run access:link -- 7                  # send a buyer a 7-day access link
 ```
 
 ## Continuous integration

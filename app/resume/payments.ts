@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { RESUME_ACCESS_TTL_SECONDS } from "./access";
+import { RESUME_ACCESS_TTL_SECONDS, RESUME_PRICE } from "./access";
 
 /**
  * Server-only payment helpers.
@@ -79,4 +79,47 @@ export function verifyPaymentLinkCallback({
 
   const payload = [paymentLinkId, referenceId, status, paymentId].join("|");
   return sameSignature(hmac(payload, razorpayKeySecret), signature);
+}
+
+type RazorpayPayment = {
+  status?: string;
+  amount?: number;
+  currency?: string;
+  email?: string;
+};
+
+/**
+ * Reads the payer's email back from Razorpay. The callback only carries a
+ * payment id, and the buyer's address lives on the payment itself. Matching
+ * amount and currency keeps a call from any other link out of this flow.
+ */
+export async function fetchPaidPayment(paymentId: string) {
+  if (!paymentsConfigured || !paymentId) return null;
+
+  const authorization = `Basic ${Buffer.from(
+    `${razorpayKeyId}:${razorpayKeySecret}`,
+  ).toString("base64")}`;
+
+  try {
+    const response = await fetch(
+      `https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`,
+      {
+        headers: { Authorization: authorization },
+        cache: "no-store",
+        signal: AbortSignal.timeout(6000),
+      },
+    );
+    if (!response.ok) return null;
+
+    const payment = (await response.json()) as RazorpayPayment;
+    if (payment.status !== "captured") return null;
+    if (payment.currency !== "INR" || payment.amount !== RESUME_PRICE * 100) {
+      return null;
+    }
+
+    const email = payment.email?.trim().toLowerCase();
+    return { email: email && email.includes("@") ? email : null };
+  } catch {
+    return null;
+  }
 }
