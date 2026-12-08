@@ -142,6 +142,11 @@ npm run password:hash -- "your new password"
    EmailJS or SMTP configured, the payer's address from the payment is also
    sent a signed link that works on any device. No database and no manual step:
    the signature is the proof.
+
+   The pay tab asks for an email before checkout and the server prefills it as
+   `customer.email` on the payment link, with `notify.email` on. Razorpay does
+   not prompt for an address by itself, so without this the payment arrives
+   with an empty email and there is nowhere to send the link.
 2. **UPI (manual, the fallback).** Without those keys the pay tab opens a UPI
    intent for ₹100 (or shows a QR) plus an "email the receipt" link. After the
    money arrives, generate a link and send it to the buyer:
@@ -172,9 +177,19 @@ the EmailJS dashboard:
    starter template); `{{days}}` and `{{site_name}}` are available too.
 
 Then set `EMAILJS_RESUME_TEMPLATE_ID` in Vercel. The service ID and public key
-from the contact form are reused, so nothing else is needed. Optionally enable
-**Use Private Key** under Account → Security and set `EMAILJS_PRIVATE_KEY` for
-server-only sending.
+from the contact form are reused.
+
+Three dashboard settings are required, all under Account → Security:
+
+1. **Domains** — add the site's origin, e.g.
+   `https://portfolio-amaanullah.vercel.app`. Browser calls from an origin that
+   is not listed are rejected, which breaks the contact form.
+2. **API Settings → Hybrid** — the only mode that accepts both browser calls
+   (contact form, public key) and server calls (access email). **Server-side**
+   rejects every unauthenticated request, so it breaks the contact form.
+3. **Require Private Key for server-side requests** — keep it checked and set
+   `EMAILJS_PRIVATE_KEY` (Account → API Keys) in Vercel. It is sent as
+   `accessToken` and never reaches the browser bundle.
 
 A dedicated template is required because the contact-form template delivers to
 you, not to the visitor. Keep its **To Email** fixed unless you intend to email
