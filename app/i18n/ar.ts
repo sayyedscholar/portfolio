@@ -247,6 +247,11 @@ export const ar = {
         "مرحباً Amaanullah،\n\nدفعت ₹{price} للوصول إلى السيرة الذاتية.\nمرجع UPI: \n\nشكراً،",
       gatewayBody:
         "ادفع ₹{price} بأمان. يُفتح هذا المتصفح تلقائياً بعد تأكيد الدفع.",
+      emailLabel: "البريد الإلكتروني (رابط الوصول)",
+      emailPlaceholder: "you@example.com",
+      emailHint:
+        "سنرسل رابطًا يفتح السيرة الذاتية على أي جهاز لمدة سبعة أيام.",
+      emailInvalid: "أدخل بريدًا إلكترونيًا صالحًا.",
       gatewayButton: "ادفع ₹{price} بأمان",
       gatewayNote:
         "تتم معالجة الدفع عبر Razorpay. ستعود إلى هنا تلقائياً.",

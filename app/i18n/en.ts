@@ -248,6 +248,11 @@ export const en = {
         "Hi Amaanullah,\n\nI paid ₹{price} for résumé access.\nUPI reference: \n\nThanks,",
       gatewayBody:
         "Pay ₹{price} securely. Access unlocks in this browser once the payment is confirmed.",
+      emailLabel: "Email for your access link",
+      emailPlaceholder: "you@example.com",
+      emailHint:
+        "We’ll email a link that opens the résumé on any device for seven days.",
+      emailInvalid: "Enter a valid email address.",
       gatewayButton: "Pay ₹{price} securely",
       gatewayNote:
         "Payments are processed by Razorpay. You'll come back here automatically.",
