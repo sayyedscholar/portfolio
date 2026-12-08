@@ -28,6 +28,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "bad_origin" }, { status: 403 });
   }
 
+  // Razorpay does not ask for an address on a payment link, so the buyer types
+  // one on our gate and it is prefilled on the checkout page. Without it there
+  // is nowhere to email the access link, and the payment arrives with no email.
+  const payload = (await request.json().catch(() => null)) as {
+    email?: unknown;
+  } | null;
+  const email = typeof payload?.email === "string" ? payload.email.trim() : "";
+  const emailValid =
+    email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
   const callbackUrl = new URL("/resume/unlock", request.nextUrl.origin);
   const authorization = `Basic ${Buffer.from(
     `${razorpayKeyId}:${razorpayKeySecret}`,
@@ -52,6 +62,9 @@ export async function POST(request: NextRequest) {
         callback_url: callbackUrl.toString(),
         callback_method: "get",
         notes: { product: "resume-access" },
+        ...(emailValid
+          ? { customer: { email }, notify: { email: true } }
+          : {}),
       }),
       cache: "no-store",
     });

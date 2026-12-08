@@ -247,6 +247,11 @@ export const ur = {
         "السلام علیکم Amaanullah،\n\nمیں نے ریزیومے تک رسائی کے لیے ₹{price} ادا کیے۔\nUPI حوالہ: \n\nشکریہ،",
       gatewayBody:
         "₹{price} محفوظ طریقے سے ادا کریں۔ ادائیگی کی تصدیق ہوتے ہی یہ صفحہ خود کھل جائے گا۔",
+      emailLabel: "ای میل (رسائی لنک کے لیے)",
+      emailPlaceholder: "aap@example.com",
+      emailHint:
+        "ہم ایسا لنک ای میل کریں گے جو سات دن تک کسی بھی ڈیوائس پر ریزیومے کھولے گا۔",
+      emailInvalid: "درست ای میل پتہ درج کریں۔",
       gatewayButton: "₹{price} محفوظ ادائیگی کریں",
       gatewayNote:
         "ادائیگی Razorpay کے ذریعے ہوتی ہے۔ آپ خودبخود یہاں واپس آ جائیں گے۔",

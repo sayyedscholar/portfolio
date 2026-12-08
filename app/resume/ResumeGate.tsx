@@ -85,6 +85,8 @@ export default function ResumeGate({
   const [copied, setCopied] = useState(false);
   const [payBusy, setPayBusy] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [emailTouched, setEmailTouched] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<number | null>(null);
@@ -246,12 +248,23 @@ export default function ResumeGate({
     }
   };
 
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
   const startCheckout = async () => {
     if (payBusy) return;
+    setEmailTouched(true);
+    if (!emailValid) {
+      setPayError(t("resume.gate.emailInvalid"));
+      return;
+    }
     setPayBusy(true);
     setPayError(null);
     try {
-      const response = await fetch("/api/resume/checkout", { method: "POST" });
+      const response = await fetch("/api/resume/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
       if (!response.ok) throw new Error(String(response.status));
       const data = (await response.json()) as { url?: string };
       if (!data.url) throw new Error("missing_url");
@@ -694,10 +707,51 @@ export default function ResumeGate({
                               )}
                             </p>
 
+                            <label
+                              htmlFor="resume-email"
+                              className="mt-4 block text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400"
+                            >
+                              {t("resume.gate.emailLabel")}
+                            </label>
+                            <input
+                              id="resume-email"
+                              type="email"
+                              dir="ltr"
+                              inputMode="email"
+                              autoComplete="email"
+                              spellCheck={false}
+                              value={email}
+                              onChange={(event) => {
+                                setEmail(event.target.value);
+                                setEmailTouched(false);
+                                if (payError) setPayError(null);
+                              }}
+                              onBlur={() => setEmailTouched(true)}
+                              placeholder={t("resume.gate.emailPlaceholder")}
+                              aria-invalid={
+                                emailTouched && !emailValid ? true : undefined
+                              }
+                              aria-describedby="resume-email-hint"
+                              className="field mt-2"
+                              disabled={payBusy}
+                            />
+                            <p
+                              id="resume-email-hint"
+                              className={`mt-2 text-xs leading-relaxed ${
+                                emailTouched && !emailValid
+                                  ? "text-rose-600 dark:text-rose-400"
+                                  : "text-ink-500 dark:text-ink-400"
+                              }`}
+                            >
+                              {emailTouched && !emailValid
+                                ? t("resume.gate.emailInvalid")
+                                : t("resume.gate.emailHint")}
+                            </p>
+
                             <button
                               type="button"
                               onClick={startCheckout}
-                              disabled={payBusy}
+                              disabled={payBusy || !emailValid}
                               className="btn btn-primary mt-4 w-full disabled:cursor-not-allowed disabled:opacity-60"
                             >
                               <FaShieldAlt className="h-4 w-4" aria-hidden />
